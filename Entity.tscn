@@ -109,6 +109,8 @@ shape = SubResource("RectangleShape2D_ctcih")
 [node name="EffectsPlayer" type="AnimationPlayer" parent="." unique_id=1752406426]
 libraries/ = SubResource("AnimationLibrary_ctcih")
 
+[node name="AudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1503711309]
+
 [node name="StatusTimer" type="Timer" parent="." unique_id=775011476]
 one_shot = true
 

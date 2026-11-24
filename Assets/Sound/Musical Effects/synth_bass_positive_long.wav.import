@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cwf7ajoodnfca"
+path="res://.godot/imported/synth_bass_positive_long.wav-4f4722791a75972438e532dfc9d57573.sample"
+
+[deps]
+
+source_file="res://Assets/Sound/Musical Effects/synth_bass_positive_long.wav"
+dest_files=["res://.godot/imported/synth_bass_positive_long.wav-4f4722791a75972438e532dfc9d57573.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

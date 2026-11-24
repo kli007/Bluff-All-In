@@ -95,7 +95,7 @@ offset_bottom = 332.0
 [node name="EnemyGroup" type="Node" parent="." unique_id=1992130886]
 
 [node name="ChargerEnemy2" parent="EnemyGroup" unique_id=737281285 instance=ExtResource("2_w48qg")]
-position = Vector2(683, -4)
+position = Vector2(262, 21)
 
 [node name="ChargerEnemy" parent="EnemyGroup" unique_id=688067766 instance=ExtResource("2_w48qg")]
 position = Vector2(787, -76)
@@ -107,4 +107,4 @@ position = Vector2(931, 34)
 position = Vector2(1232, 34)
 
 [node name="EnemyTemplate" parent="EnemyGroup" unique_id=877029463 instance=ExtResource("14_w48qg")]
-position = Vector2(446, -20)
+position = Vector2(336, -61)
