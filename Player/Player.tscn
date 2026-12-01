@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://daaqo57ngxba6"]
+[gd_scene format=4 uid="uid://daaqo57ngxba6"]
 
 [ext_resource type="PackedScene" uid="uid://bbab152wypwbs" path="res://Entity.tscn" id="1_vlldt"]
 [ext_resource type="Texture2D" uid="uid://udm78ito0yap" path="res://Assets/Sprite/Player/spriteSheet.png" id="2_kpjcp"]
@@ -6,14 +6,15 @@
 [ext_resource type="Script" uid="uid://ws0antd52kaf" path="res://Cards/deck_manager.gd" id="3_kne1u"]
 [ext_resource type="Script" uid="uid://dos6c6reryimp" path="res://Projectiles/Player/projectile_manager.gd" id="4_8g4oa"]
 [ext_resource type="Shape2D" uid="uid://dx0kln6elb2qg" path="res://Assets/Polygon/up_attack_polygon.tres" id="6_6ysni"]
+[ext_resource type="AudioStream" uid="uid://bqt3cipeh26wr" path="res://Assets/Sound/Selected SFX/DSGNMisc_MELEE-Sword Slash_HY_PC-001.wav" id="6_j23h2"]
 [ext_resource type="Shape2D" uid="uid://67dpk84cat4v" path="res://Assets/Polygon/down_attack_polygon.tres" id="6_vlldt"]
-[ext_resource type="AudioStream" uid="uid://xdsoh2dminve" path="res://Assets/Sound/Card and Board/card_draw_1.wav" id="7_0j2ni"]
-[ext_resource type="AudioStream" uid="uid://b0a8ypqfw8ugi" path="res://Assets/Sound/Card and Board/card_fan_2.wav" id="7_5wa8t"]
-[ext_resource type="AudioStream" uid="uid://3tjkd8ca1j2x" path="res://Assets/Sound/Retro/hurt.wav" id="7_s1rgi"]
-[ext_resource type="AudioStream" uid="uid://djauav870oiyv" path="res://Assets/Sound/Card and Board/card_draw_2.wav" id="8_v0k0e"]
-[ext_resource type="AudioStream" uid="uid://dd32n1jxhb7gl" path="res://Assets/Sound/Card and Board/card_draw_3.wav" id="9_5wa8t"]
-[ext_resource type="AudioStream" uid="uid://dodc2baurn5kg" path="res://Assets/Sound/Card and Board/chips_place_1.wav" id="11_p7tob"]
-[ext_resource type="AudioStream" uid="uid://bn2yhr8ossffy" path="res://Assets/Sound/Card and Board/card_fan.wav" id="12_p7tob"]
+[ext_resource type="AudioStream" uid="uid://lexfmm1wwalk" path="res://Assets/Sound/Selected SFX/DSGNMisc_MELEE-Sword Slash_HY_PC-002.wav" id="7_0j2ni"]
+[ext_resource type="AudioStream" uid="uid://b12byry87omnh" path="res://Assets/Sound/Selected SFX/FGHTImpt_HIT-Strong Smack_HY_PC-005.wav" id="9_0j2ni"]
+[ext_resource type="AudioStream" uid="uid://bowiub1jakpyv" path="res://Assets/Sound/Selected SFX/DSGNMisc_MELEE-Sword Slash_HY_PC-005.wav" id="9_7v5gs"]
+[ext_resource type="AudioStream" uid="uid://crm1aj7xw1je8" path="res://Assets/Sound/Selected SFX/DSGNMisc_MELEE-Sword Slash_HY_PC-003.wav" id="9_v0k0e"]
+[ext_resource type="AudioStream" uid="uid://bbruc6e17l6me" path="res://Assets/Sound/Selected SFX/DSGNMisc_MOVEMENT-Jump Sparkle_HY_PC-004.wav" id="11_5wa8t"]
+[ext_resource type="AudioStream" uid="uid://uf5dl8sn46k" path="res://Assets/Sound/Selected SFX/DSGNMisc_PROJECTILE-Laser Shot_HY_PC-003.wav" id="12_p7tob"]
+[ext_resource type="AudioStream" uid="uid://btj32uxdjx2pf" path="res://Assets/Sound/Selected SFX/DSGNMisc_MELEE-Sword Slash_HY_PC-004.wav" id="16_3nb2p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wfklh"]
 size = Vector2(19, 19.76)
@@ -76,6 +77,21 @@ tracks/3/keys = {
 "update": 0,
 "values": [Vector2(1, 1), Vector2(1.5, 1.75), Vector2(1, 1)]
 }
+tracks/4/type = "audio"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioPlayer")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("6_j23h2")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/4/use_blend = true
 
 [sub_resource type="Animation" id="Animation_3nb2p"]
 resource_name = "A_Attack_2"
@@ -129,6 +145,21 @@ tracks/3/keys = {
 "update": 0,
 "values": [Vector2(1, 1), Vector2(1.5, 1.75), Vector2(1, 1)]
 }
+tracks/4/type = "audio"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioPlayer")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("7_0j2ni")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/4/use_blend = true
 
 [sub_resource type="Animation" id="Animation_5wa8t"]
 resource_name = "Dash"
@@ -246,7 +277,7 @@ tracks/5/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("7_5wa8t")
+"stream": ExtResource("9_7v5gs")
 }],
 "times": PackedFloat32Array(0)
 }
@@ -338,9 +369,29 @@ tracks/0/keys = {
 "values": [88]
 }
 
+[sub_resource type="AudioStreamWAV" id="AudioStreamWAV_5wa8t"]
+data = PackedByteArray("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")
+format = 3
+stereo = true
+
 [sub_resource type="Animation" id="Animation_dm7nj"]
 resource_name = "GRAPPLE"
-length = 0.2
+length = 0.4
+tracks/0/type = "audio"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AudioPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": SubResource("AudioStreamWAV_5wa8t")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/0/use_blend = true
 
 [sub_resource type="Animation" id="Animation_dtqjt"]
 resource_name = "G_Attack_1"
@@ -404,7 +455,7 @@ tracks/4/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("7_0j2ni")
+"stream": ExtResource("6_j23h2")
 }],
 "times": PackedFloat32Array(0)
 }
@@ -472,9 +523,9 @@ tracks/4/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("8_v0k0e")
+"stream": ExtResource("7_0j2ni")
 }],
-"times": PackedFloat32Array(0)
+"times": PackedFloat32Array(0.019999862)
 }
 tracks/4/use_blend = true
 
@@ -540,7 +591,7 @@ tracks/4/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("9_5wa8t")
+"stream": ExtResource("9_v0k0e")
 }],
 "times": PackedFloat32Array(0)
 }
@@ -569,9 +620,9 @@ tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "clips": [{
-"end_offset": 0.0,
+"end_offset": 1.8299997,
 "start_offset": 0.0,
-"stream": ExtResource("7_s1rgi")
+"stream": ExtResource("9_0j2ni")
 }],
 "times": PackedFloat32Array(0)
 }
@@ -608,6 +659,21 @@ tracks/0/keys = {
 "update": 1,
 "values": [84, 85, 86]
 }
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("11_5wa8t")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/1/use_blend = true
 
 [sub_resource type="Animation" id="Animation_3mea3"]
 resource_name = "JUMPING"
@@ -641,6 +707,21 @@ tracks/0/keys = {
 "update": 1,
 "values": [108, 109, 110, 111, 112, 113, 114]
 }
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": null
+}],
+"times": PackedFloat32Array(0.13333334)
+}
+tracks/1/use_blend = true
 
 [sub_resource type="Animation" id="Animation_kne1u"]
 length = 0.001
@@ -707,7 +788,7 @@ tracks/4/keys = {
 
 [sub_resource type="Animation" id="Animation_v0k0e"]
 resource_name = "Shoot_Projectile"
-length = 0.2
+length = 0.5
 step = 0.0
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -716,7 +797,7 @@ tracks/0/path = NodePath("VisualManager/Sprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [61, 62, 63, 64, 65]
@@ -731,7 +812,7 @@ tracks/1/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("11_p7tob")
+"stream": ExtResource("12_p7tob")
 }],
 "times": PackedFloat32Array(0)
 }
@@ -767,6 +848,17 @@ tracks/1/keys = {
 "update": 1,
 "values": [false, true]
 }
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioPlayer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [],
+"times": PackedFloat32Array()
+}
+tracks/2/use_blend = true
 
 [sub_resource type="Animation" id="Animation_evw08"]
 resource_name = "SLIDE"
@@ -847,7 +939,7 @@ tracks/5/keys = {
 "clips": [{
 "end_offset": 0.0,
 "start_offset": 0.0,
-"stream": ExtResource("12_p7tob")
+"stream": ExtResource("16_3nb2p")
 }],
 "times": PackedFloat32Array(0)
 }

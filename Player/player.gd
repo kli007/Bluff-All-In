@@ -238,6 +238,7 @@ func movement(deltaTime: float) -> void:
 	
 	if Input.is_action_just_pressed("Trick") and isActioning in [State.IDLE, State.JUMP, State.FALL]:
 		if burnActive and (CardData.checkSpace(Global.playedNodes) < MAX_PLAYED_CARDS):
+			clearStatus()
 			BurnManager.mainManager("grap", self)
 			burnActive = false
 			animNode.play("GRAPPLE")
