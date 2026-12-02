@@ -27,6 +27,10 @@ position = Vector2(154, -12)
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=919362061]
 position = Vector2(1, 4)
 zoom = Vector2(1.5, 1.5)
+limit_left = -10000011
+limit_top = -420
+limit_right = 9999989
+limit_bottom = 195
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="Player" unique_id=226148389]
 position = Vector2(1, 4)
