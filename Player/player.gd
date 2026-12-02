@@ -8,6 +8,8 @@ extends Entity
 @onready var baseCollisonLayer = collision_layer
 @onready var baseCollisonMask = collision_mask
 
+var land_sfx := preload("res://Assets/Sound/Selected SFX/FEETMisc_STEP-Boots on Grass_HY_PC-005.wav") 
+
 @export var currentAttack: String
 
 signal needMultiplier
@@ -69,7 +71,7 @@ func _physics_process(delta: float) -> void:
 			airAction = true
 			if animNode.current_animation in ["Down_Attack", "Down_Attack_2", "SLIDE"]:
 				animNode.stop()
-				switchState(State.IDLE)
+				switchState(State.FALL)
 			if gravityCond:
 				activeJumps = MAX_JUMP_AVAILABLE
 			
@@ -327,6 +329,10 @@ func switchState(newState: State) -> void:
 			gScalar = 1.0
 		State.GRAPPLE:
 			grapple_signal.emit()
+		State.FALL:
+			if is_on_floor():
+				audioNode.stream = land_sfx
+				audioNode.play()
 	
 func on_save_capture(data: SaveData) -> void:
 	data.player_health = healthNode.health
