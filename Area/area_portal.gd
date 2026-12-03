@@ -12,5 +12,5 @@ func activate() -> void:
 	enabled = true
 	$AnimatedSprite2D.play()
 	
-func _ready() -> void:
-	activate()
+'func _ready() -> void:
+	activate()'
