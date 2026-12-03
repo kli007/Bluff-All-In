@@ -23,3 +23,7 @@ func hitProjectile() -> void:
 		projectileLanded += 1
 	proj_changed.emit(projectileLanded)
 	
+func setProjectiles(newAmount: int) -> void:
+	projectileLanded = newAmount
+	proj_changed.emit(projectileLanded)
+	

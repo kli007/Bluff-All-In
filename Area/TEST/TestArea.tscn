@@ -16,6 +16,10 @@ distance = 1.0
 [node name="TestArea" type="Node2D" unique_id=512090307]
 physics_interpolation_mode = 1
 
+[node name="AreaPortal" parent="." unique_id=1314676127 instance=ExtResource("9_el4u1")]
+position = Vector2(293, 23)
+next_room_path = "uid://dm0k0frfk2y85"
+
 [node name="TestArea" type="TileMapLayer" parent="." unique_id=590009857]
 use_parent_material = true
 position = Vector2(-16, 48)
@@ -129,7 +133,3 @@ collision_mask = 0
 position = Vector2(1063, -311)
 rotation = -4.712389
 shape = SubResource("WorldBoundaryShape2D_5sqx0")
-
-[node name="AreaPortal" parent="Boundaries/TopBoundary" unique_id=1314676127 instance=ExtResource("9_el4u1")]
-position = Vector2(91, 141)
-next_room_path = "uid://dm0k0frfk2y85"

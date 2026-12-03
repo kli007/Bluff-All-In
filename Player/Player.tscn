@@ -997,6 +997,7 @@ script = ExtResource("3_kne1u")
 
 [node name="ProjectileManager" type="Node" parent="." index="2" unique_id=1622810732]
 script = ExtResource("4_8g4oa")
+projectileLanded = null
 
 [node name="Sprite" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="0" unique_id=97275318]
 texture = ExtResource("2_kpjcp")

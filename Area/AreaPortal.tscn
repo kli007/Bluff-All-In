@@ -57,6 +57,7 @@ animations = [{
 size = Vector2(20, 30)
 
 [node name="AreaPortal" type="Area2D" unique_id=1314676127]
+visible = false
 collision_layer = 0
 collision_mask = 6
 script = ExtResource("1_1ja0v")

@@ -9,6 +9,7 @@ extends Entity
 @onready var baseCollisonMask = collision_mask
 
 var land_sfx := preload("res://Assets/Sound/Selected SFX/FEETMisc_STEP-Boots on Grass_HY_PC-005.wav") 
+#@onready var connect = get_node("/root/Main/TestArea/AreaPortal")
 
 @export var currentAttack: String
 
@@ -79,7 +80,7 @@ func checkAction() -> void:
 	match isActioning:
 		State.DASH:
 			direction.x = lastDirection.x
-			velocity.x = ceil(direction.x) * DASH_SPEED
+			velocity.x = signf(direction.x) * DASH_SPEED
 			gravityCond = false
 		State.JUMP:
 			if velocity.y < 0:
@@ -95,7 +96,8 @@ func checkAction() -> void:
 			velocity = Vector2.ZERO
 			helperCond = false
 		State.GRAPPLE:
-			helperCond = isStatus != STATUS.GRAPPLE
+			#helperCond = isStatus != STATUS.GRAPPLE
+			pass
 		State.SLIDE:
 			gScalar = WALL_SLIDE_MULT
 			airAction = true
@@ -288,6 +290,8 @@ func movement(deltaTime: float) -> void:
 		
 	if Input.is_action_just_pressed("DEBUG"):
 		toggleDEBUG()
+		#connect.activate()
+		
 
 func DEBUGMovement() -> void:
 	direction.x = Input.get_axis("Move_Left", "Move_Right")
@@ -337,7 +341,7 @@ func switchState(newState: State) -> void:
 func on_save_capture(data: SaveData) -> void:
 	data.player_health = healthNode.health
 	data.player_location = global_position
-	data.player_projectiles = projNode.projectileCount
+	data.player_projectiles = projNode.projectileLanded
 	data.current_deck = deckNode.activeArray
 	data.pend_cards = CardData.exportCardList(Global.pendNodes)
 	data.played_cards = CardData.exportCardList(Global.playedNodes)

@@ -4,44 +4,44 @@
 
 [resource]
 script = ExtResource("1_seo37")
-player_health = 94.0
-player_location = Vector2(544.2368, 36.925243)
-current_deck = ["Hearts4", "Spades4", "ClubsK", "Hearts5", "Spades6", "Clubs10", "ClubsA", "Clubs7", "SpadesK", "Clubs3", "DiamondsK", "HeartsQ", "Clubs9", "Hearts10", "Clubs8", "HeartsK", "Diamonds8", "Diamonds5", "Clubs2", "ClubsQ", "Hearts3", "Clubs4", "Clubs5", "Hearts9", "Hearts7", "Diamonds10", "Spades10", "Spades3", "Spades8", "Diamonds7", "SpadesA", "DiamondsA", "Diamonds4", "Spades2", "Diamonds6", "Spades7", "Spades5", "DiamondsJ", "Hearts2", "DiamondsQ"]
+player_location = Vector2(1599.3483, -251.07477)
+player_projectiles = 2
+current_deck = ["Clubs4", "HeartsJ", "Clubs3", "Diamonds2", "Clubs5", "Spades8", "Hearts6", "SpadesK", "ClubsJ", "Diamonds9", "Hearts8", "Spades2", "Spades10", "Hearts5", "ClubsA", "Clubs7", "Hearts2", "Spades7"]
 pend_cards = [{
 "rank": "6",
 "suit": "Clubs"
 }, {
-"rank": "2",
-"suit": "Diamonds"
-}, {
-"rank": "J",
-"suit": "Hearts"
-}, {
-"rank": "3",
-"suit": "Diamonds"
-}, {
-"rank": "9",
-"suit": "Spades"
-}, {
-"rank": "6",
-"suit": "Hearts"
-}, {
 "rank": "8",
-"suit": "Hearts"
-}]
-played_cards = [{
-"rank": "Q",
-"suit": "Spades"
-}, {
-"rank": "9",
 "suit": "Diamonds"
 }, {
-"rank": "A",
-"suit": "Hearts"
-}, {
-"rank": "J",
+"rank": "2",
 "suit": "Clubs"
 }, {
-"rank": "J",
+"rank": "4",
+"suit": "Hearts"
+}, {
+"rank": "7",
+"suit": "Diamonds"
+}, {
+"rank": "6",
+"suit": "Diamonds"
+}, {
+"rank": "4",
 "suit": "Spades"
+}]
+played_cards = [{
+"rank": "",
+"suit": ""
+}, {
+"rank": "",
+"suit": ""
+}, {
+"rank": "",
+"suit": ""
+}, {
+"rank": "",
+"suit": ""
+}, {
+"rank": "",
+"suit": ""
 }]
