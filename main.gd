@@ -1,5 +1,6 @@
 extends Node
 @onready var player: CharacterBody2D = $Player
+@onready var camera: Camera2D = $Player/Camera2D
 @onready var projGroup: Node = $ProjectileGroup
 @onready var itemGroup: Node = $ItemGroup
 @onready var enemyGroup: Node = $EnemyGroup
@@ -7,10 +8,12 @@ var current_room: Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _enter_tree() -> void:
-	current_room = $TestArea
 	Global.mainNode = self
 	Global.pendNodes = get_node("HUD/PendCardsControl/PendCards").get_children()
 	Global.playedNodes = get_node("HUD/UserUIControl/PlayedCards").get_children()
+	
+func _ready() -> void:
+	change_room("res://Area/TEST/TestArea2.tscn")
 	
 func change_room(path: String) -> void:
 	freeGroup(projGroup)
@@ -21,6 +24,7 @@ func change_room(path: String) -> void:
 		current_room.call_deferred("queue_free")
 	current_room = load(path).instantiate()
 	add_child(current_room)
+	setCameraLimits(current_room.get_meta("Limits"))
 	var spawn: Area2D = current_room.get_node_or_null("PlayerSpawn")
 	if spawn:
 		player.global_position = spawn.global_position
@@ -29,3 +33,9 @@ func change_room(path: String) -> void:
 func freeGroup(group: Node) -> void:
 	for child in group.get_children():
 		child.call_deferred("queue_free")
+		
+func setCameraLimits(limits: Dictionary) -> void:
+	camera.limit_bottom = limits.Bottom
+	camera.limit_left = limits.Left
+	camera.limit_top = limits.Top
+	camera.limit_right = limits.Right

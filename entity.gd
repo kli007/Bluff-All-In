@@ -57,9 +57,10 @@ func physics(delta: float) -> void:
 	var friction: float
 	if not is_on_floor():
 		velocity += get_gravity() * delta * gScalar
-		friction = Global.air_friction
-	elif groundRay.is_colliding() and "friction" in groundRay.get_collider():
-		friction = groundRay.get_collider().friction
+		friction = Global.default_air_friction
+	else:
+		friction = getGroundFriction()
+		print(friction)
 	if not direction:
 		velocity.x = move_toward(velocity.x, 0, friction)
 	
@@ -185,6 +186,21 @@ func startHovering() -> void:
 func respawn(new_location: Vector2) -> void:
 	global_position = new_location
 	healthNode.resetAllValues()
+	
+func getGroundFriction() -> float:
+	var result: float = Global.default_ground_friction 
+	if not groundRay.is_colliding():
+		return result
+	var collider: Object = groundRay.get_collider()
+	if collider is TileMapLayer:
+		var point: Vector2 = groundRay.get_collision_point() - groundRay.get_collision_normal()
+		var coords: Vector2i = collider.local_to_map(collider.to_local(point))
+		var data: TileData = collider.get_cell_tile_data(coords)
+		if data:
+			result = data.get_custom_data("Friction")
+	elif "Friction" in collider:
+		result = collider.Friction
+	return result
 	
 func death() -> void:
 	pass

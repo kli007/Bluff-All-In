@@ -3,7 +3,8 @@ extends Node
 var mainNode: Node
 var pendNodes: Array = []
 var playedNodes: Array = []
-var air_friction: float = 10.0
+var default_air_friction: float = 10.0
+var default_ground_friction: float = 50.0
 
 const SAVE_PATH := "res://Save/savegame.tres"
 
