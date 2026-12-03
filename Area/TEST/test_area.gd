@@ -1,3 +1,3 @@
-extends Node2D
+extends TileMapLayer
 @export var friction: float = 50.0
 	

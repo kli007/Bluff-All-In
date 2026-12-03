@@ -1,0 +1,15 @@
+[gd_scene format=4 uid="uid://dm0k0frfk2y85"]
+
+[ext_resource type="TileSet" uid="uid://dq1dgd0mavw5c" path="res://Area/TEST/grassland.tres" id="1_50dnj"]
+[ext_resource type="Script" uid="uid://c1m14xwq6vtuo" path="res://Area/TEST/test_area_2.gd" id="1_o1ykw"]
+[ext_resource type="PackedScene" uid="uid://bmb2lm4erhdp2" path="res://Area/SoftCheckpoint.tscn" id="4_50dnj"]
+
+[node name="TestArea2" type="Node2D" unique_id=1991167928]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=145640936]
+tile_map_data = PackedByteArray("AAD9/wAAAAABAAAAAAD+/wAAAAABAAAAAAD//wAAAAABAAAAAAAAAAAAAAABAAAAAAABAAAAAAABAAAAAAACAAAAAAABAAAAAAADAAAAAAABAAAAAAAEAAAAAAABAAAAAAAFAAAAAAABAAAAAAAGAAAAAAABAAAAAAAHAAAAAAABAAAAAAAIAAAAAAABAAAAAAAJAAAAAAABAAAAAAAKAAAAAAABAAAAAAALAAAAAAABAAAAAAA=")
+tile_set = ExtResource("1_50dnj")
+script = ExtResource("1_o1ykw")
+
+[node name="PlayerSpawn" parent="." unique_id=1711238018 instance=ExtResource("4_50dnj")]
+position = Vector2(1, -29)
