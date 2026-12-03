@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Bluff All in"
-run/main_scene="uid://bf21dgh6rbsk4"
+run/main_scene="uid://b7gy1f24ka67l"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

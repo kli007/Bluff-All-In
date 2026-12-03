@@ -4,30 +4,29 @@
 
 [resource]
 script = ExtResource("1_seo37")
-player_location = Vector2(1599.3483, -251.07477)
-player_projectiles = 2
-current_deck = ["Clubs4", "HeartsJ", "Clubs3", "Diamonds2", "Clubs5", "Spades8", "Hearts6", "SpadesK", "ClubsJ", "Diamonds9", "Hearts8", "Spades2", "Spades10", "Hearts5", "ClubsA", "Clubs7", "Hearts2", "Spades7"]
+player_location = Vector2(271.71436, 36.925148)
+current_deck = ["Hearts10", "Diamonds3", "SpadesJ", "Spades4", "SpadesK", "Hearts8", "HeartsA", "Diamonds4", "Spades5", "HeartsQ", "Diamonds10", "ClubsJ", "Clubs9", "Clubs6"]
 pend_cards = [{
-"rank": "6",
-"suit": "Clubs"
-}, {
-"rank": "8",
+"rank": "5",
 "suit": "Diamonds"
 }, {
-"rank": "2",
+"rank": "4",
+"suit": "Clubs"
+}, {
+"rank": "K",
+"suit": "Diamonds"
+}, {
+"rank": "Q",
+"suit": "Spades"
+}, {
+"rank": "A",
+"suit": "Clubs"
+}, {
+"rank": "5",
 "suit": "Clubs"
 }, {
 "rank": "4",
 "suit": "Hearts"
-}, {
-"rank": "7",
-"suit": "Diamonds"
-}, {
-"rank": "6",
-"suit": "Diamonds"
-}, {
-"rank": "4",
-"suit": "Spades"
 }]
 played_cards = [{
 "rank": "",

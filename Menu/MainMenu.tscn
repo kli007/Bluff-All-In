@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b7gy1f24ka67l"]
+
+[ext_resource type="Script" uid="uid://ded04ioab8ogt" path="res://Menu/main_menu.gd" id="1_e1xpn"]
+
+[node name="MainMenu" type="MarginContainer" unique_id=1589362793]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 120
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 120
+theme_override_constants/margin_bottom = 80
+script = ExtResource("1_e1xpn")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1344499902]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1958455234]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1214004488]
+layout_mode = 2
+text = "ALL-IN"
+
+[node name="Continue" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1137855877]
+layout_mode = 2
+text = "Continue"
+
+[node name="NewGame" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=165103862]
+layout_mode = 2
+text = "New Game"
+
+[node name="Options" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1624141566]
+layout_mode = 2
+text = "Options"
+
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/NewGame" to="." method="_on_new_game_pressed"]

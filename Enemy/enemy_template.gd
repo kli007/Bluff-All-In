@@ -19,7 +19,13 @@ func set_stats() -> void:
 func unique_ready() -> void:
 	healthNode.health_changed.connect(_on_enemy_health_changed)
 	hLabel.text = str("Health: ", max_health)
+	move_to_main()
 	
+func move_to_main() -> void:
+	if get_parent().name != "EnemyGroup":
+		var group: Node = Global.mainNode.get_node('EnemyGroup')
+		reparent.call_deferred(group)
+		
 func _on_enemy_health_changed() -> void:
 	hLabel.text = str("Health: ", healthNode.health)
 

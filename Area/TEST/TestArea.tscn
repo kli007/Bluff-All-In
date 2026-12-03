@@ -7,7 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://dt7kvgplvaola" path="res://Area/TEST/TABurnWall.tscn" id="4_rnvdp"]
 [ext_resource type="PackedScene" uid="uid://bfu6erksjquk6" path="res://Area/grapplePoint.tscn" id="5_rnvdp"]
 [ext_resource type="PackedScene" uid="uid://bvkn86qm1oeip" path="res://Area/TEST/TAPlatform.tscn" id="5_tauic"]
+[ext_resource type="PackedScene" uid="uid://ddcrwp75cqmlj" path="res://Enemy/chargerEnemy.tscn" id="9_60op5"]
 [ext_resource type="PackedScene" uid="uid://br0lluuyffa54" path="res://Area/AreaPortal.tscn" id="9_el4u1"]
+[ext_resource type="PackedScene" uid="uid://dlhy3k1qvlvma" path="res://Enemy/flyingEnemy.tscn" id="10_l64fa"]
+[ext_resource type="PackedScene" uid="uid://dqswf1f3rgufw" path="res://Enemy/enemyTemplate.tscn" id="11_p2s5a"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5sqx0"]
 normal = Vector2(1, 0)
@@ -17,7 +20,8 @@ distance = 1.0
 physics_interpolation_mode = 1
 
 [node name="AreaPortal" parent="." unique_id=1314676127 instance=ExtResource("9_el4u1")]
-position = Vector2(293, 23)
+visible = true
+position = Vector2(2112, -262)
 next_room_path = "uid://dm0k0frfk2y85"
 
 [node name="TestArea" type="TileMapLayer" parent="." unique_id=590009857]
@@ -120,7 +124,7 @@ collision_layer = 3
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/RightBoundary" unique_id=1109185044]
-position = Vector2(2327, -314)
+position = Vector2(2568, -313)
 rotation = -3.1415927
 shape = SubResource("WorldBoundaryShape2D_5sqx0")
 
@@ -133,3 +137,35 @@ collision_mask = 0
 position = Vector2(1063, -311)
 rotation = -4.712389
 shape = SubResource("WorldBoundaryShape2D_5sqx0")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=656626512]
+
+[node name="ChargerEnemy2" parent="Enemies" unique_id=688067766 instance=ExtResource("9_60op5")]
+position = Vector2(893, -78)
+
+[node name="ChargerEnemy" parent="Enemies" unique_id=1313850645 instance=ExtResource("9_60op5")]
+position = Vector2(588, -81)
+
+[node name="FlyingEnemy" parent="Enemies" unique_id=1568189010 instance=ExtResource("10_l64fa")]
+position = Vector2(741, 24)
+
+[node name="FlyingEnemy2" parent="Enemies" unique_id=1920586945 instance=ExtResource("10_l64fa")]
+position = Vector2(1041, 25)
+
+[node name="EnemyTemplate" parent="Enemies" unique_id=1238730388 instance=ExtResource("11_p2s5a")]
+position = Vector2(137, -62)
+contact_damage = "enemy_small_contact_dmg"
+cardDrop = 5
+speed = 0.0
+acceleration = 0.0
+jump_velocity = 0.0
+max_health = 0.0
+max_hit_threshold = 0
+invincibility_time = 0.0
+hover_mult = 0.05
+max_hover_fall = 15.0
+spike_mult = 2.0
+normal_g = 1.0
+canGrapple = true
+priorityGrapple = false
+can_move = true
