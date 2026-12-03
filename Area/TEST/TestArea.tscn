@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bjaqw7tc8s4am"]
 
 [ext_resource type="TileSet" uid="uid://dq1dgd0mavw5c" path="res://Area/TEST/grassland.tres" id="1_aphwk"]
-[ext_resource type="Script" uid="uid://cfmmjoiuahyhj" path="res://Area/TEST/test_area.gd" id="2_ffjm5"]
+[ext_resource type="Script" uid="uid://cfmmjoiuahyhj" path="res://Area/TEST/test_area_tiles.gd" id="2_ffjm5"]
 [ext_resource type="PackedScene" uid="uid://c6sfcrlit8anc" path="res://Area/Killzone.tscn" id="2_xiuh1"]
 [ext_resource type="PackedScene" uid="uid://bmb2lm4erhdp2" path="res://Area/SoftCheckpoint.tscn" id="4_4raj7"]
 [ext_resource type="PackedScene" uid="uid://dt7kvgplvaola" path="res://Area/TEST/TABurnWall.tscn" id="4_rnvdp"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bvkn86qm1oeip" path="res://Area/TEST/TAPlatform.tscn" id="5_tauic"]
 [ext_resource type="PackedScene" uid="uid://ddcrwp75cqmlj" path="res://Enemy/chargerEnemy.tscn" id="9_60op5"]
 [ext_resource type="PackedScene" uid="uid://br0lluuyffa54" path="res://Area/AreaPortal.tscn" id="9_el4u1"]
+[ext_resource type="PackedScene" uid="uid://dlfh8y5sxmorl" path="res://Area/TEST/TAArena.tscn" id="9_l64fa"]
 [ext_resource type="PackedScene" uid="uid://dlhy3k1qvlvma" path="res://Enemy/flyingEnemy.tscn" id="10_l64fa"]
 [ext_resource type="PackedScene" uid="uid://dqswf1f3rgufw" path="res://Enemy/enemyTemplate.tscn" id="11_p2s5a"]
 
@@ -21,7 +22,7 @@ physics_interpolation_mode = 1
 
 [node name="AreaPortal" parent="." unique_id=1314676127 instance=ExtResource("9_el4u1")]
 visible = true
-position = Vector2(2112, -262)
+position = Vector2(2536, -71)
 next_room_path = "uid://dm0k0frfk2y85"
 
 [node name="TestArea" type="TileMapLayer" parent="." unique_id=590009857]
@@ -124,9 +125,12 @@ collision_layer = 3
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/RightBoundary" unique_id=1109185044]
-position = Vector2(2568, -313)
+position = Vector2(2871, -322)
 rotation = -3.1415927
 shape = SubResource("WorldBoundaryShape2D_5sqx0")
+
+[node name="TaArena" parent="Boundaries/RightBoundary" unique_id=257118745 instance=ExtResource("9_l64fa")]
+position = Vector2(2372, -106)
 
 [node name="TopBoundary" type="StaticBody2D" parent="Boundaries" unique_id=491580821]
 position = Vector2(796, -320)
