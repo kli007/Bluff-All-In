@@ -23,6 +23,8 @@ metadata/Limits = {
 "Right": 9999989,
 "Top": -420
 }
+metadata/_edit_vertical_guides_ = [-432.0, 2800.0]
+metadata/_edit_horizontal_guides_ = [271.0, -410.0]
 
 [node name="TestArea" type="TileMapLayer" parent="." unique_id=590009857]
 use_parent_material = true
@@ -100,44 +102,39 @@ position = Vector2(1368, -269)
 position = Vector2(421, 20)
 
 [node name="Boundaries" type="Node2D" parent="." unique_id=1299103333]
-position = Vector2(-594, 202)
 
 [node name="LeftBoundary" type="StaticBody2D" parent="Boundaries" unique_id=946154302]
-position = Vector2(12, -142)
+position = Vector2(-432, 0)
 collision_layer = 3
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/LeftBoundary" unique_id=1550645030]
-position = Vector2(148, -194)
 shape = SubResource("WorldBoundaryShape2D_5sqx0")
 
 [node name="BottomBoundary" type="StaticBody2D" parent="Boundaries" unique_id=926211189]
-position = Vector2(199, -80)
+position = Vector2(0, 270)
 collision_layer = 3
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/BottomBoundary" unique_id=1075420990]
-position = Vector2(92, 148)
 rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_5sqx0")
 
 [node name="RightBoundary" type="StaticBody2D" parent="Boundaries" unique_id=1304807490]
-position = Vector2(398, -160)
+position = Vector2(2800, 0)
 collision_layer = 3
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/RightBoundary" unique_id=1109185044]
-position = Vector2(3000, -299)
 rotation = -3.1415927
 shape = SubResource("WorldBoundaryShape2D_5sqx0")
 
 [node name="TopBoundary" type="StaticBody2D" parent="Boundaries" unique_id=491580821]
-position = Vector2(796, -320)
+position = Vector2(0, -425)
 collision_layer = 3
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/TopBoundary" unique_id=1157125326]
-position = Vector2(1063, -311)
 rotation = -4.712389
 shape = SubResource("WorldBoundaryShape2D_5sqx0")
 

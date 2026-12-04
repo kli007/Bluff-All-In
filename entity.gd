@@ -60,7 +60,7 @@ func physics(delta: float) -> void:
 		friction = Global.default_air_friction
 	else:
 		friction = getGroundFriction()
-		print(friction)
+		#print(friction)
 	if not direction:
 		velocity.x = move_toward(velocity.x, 0, friction)
 	

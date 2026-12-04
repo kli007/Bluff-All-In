@@ -13,12 +13,10 @@ func _enter_tree() -> void:
 	Global.playedNodes = get_node("HUD/UserUIControl/PlayedCards").get_children()
 	
 func _ready() -> void:
-	change_room("res://Area/TEST/TestArea2.tscn")
+	change_room("res://Area/TEST/TestArea.tscn")
 	
 func change_room(path: String) -> void:
-	freeGroup(projGroup)
-	freeGroup(itemGroup)
-	freeGroup(enemyGroup)
+	freeALLGroups()
 	if current_room:
 		current_room.call_deferred("remove_child", current_room)
 		current_room.call_deferred("queue_free")
@@ -32,10 +30,17 @@ func change_room(path: String) -> void:
 		
 func freeGroup(group: Node) -> void:
 	for child in group.get_children():
+		group.call_deferred('remove_child', child)
 		child.call_deferred("queue_free")
+		
+func freeALLGroups() -> void:
+	freeGroup(projGroup)
+	freeGroup(itemGroup)
+	freeGroup(enemyGroup)
 		
 func setCameraLimits(limits: Dictionary) -> void:
 	camera.limit_bottom = limits.Bottom
 	camera.limit_left = limits.Left
 	camera.limit_top = limits.Top
 	camera.limit_right = limits.Right
+	

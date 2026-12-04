@@ -43,8 +43,8 @@ enum State {ATTACK, DASH, GRAPPLE, JUMP, FALL, SLIDE, SHOWDOWN, TRICK, IDLE, HUR
 func _ready() -> void:
 	super._ready()
 	animNode = $AnimationPlayer
-	Global.data_capture.connect(on_save_capture)
-	Global.data_dispense.connect(on_save_dispense)
+	#Global.data_capture.connect(on_save_capture)
+	#Global.data_dispense.connect(on_save_dispense)
 	CombatManager.playerRecoil.connect(startRecoil)
 	setPendCard()
 	
@@ -201,9 +201,9 @@ func movement(deltaTime: float) -> void:
 
 	if isActioning != State.DASH:
 		direction.x = Input.get_axis("Move_Left", "Move_Right")
-		lastDirection.y = Input.get_axis("Look_Up", "Look_Down")
+		lastDirection.y = signf(Input.get_axis("Look_Up", "Look_Down"))
 	if direction.x:
-		lastDirection.x = direction.x
+		lastDirection.x = signf(direction.x)
 		if isActioning == State.ATTACK:
 			velocity.x = move_toward(velocity.x, direction.x * attackSpeed, acceleration)
 		elif isActioning != State.DASH:
@@ -283,10 +283,10 @@ func movement(deltaTime: float) -> void:
 		healthNode.changeHealth(-1.0)
 		
 	if Input.is_action_just_pressed("Save Game"):
-		Global.saveGame()
+		Global.saveGame(self)
 	
 	if Input.is_action_just_pressed("Load Game" ):
-		Global.loadGame()
+		Global.loadGame(self)
 		
 	if Input.is_action_just_pressed("DEBUG"):
 		toggleDEBUG()
@@ -337,28 +337,6 @@ func switchState(newState: State) -> void:
 			if is_on_floor():
 				audioNode.stream = land_sfx
 				audioNode.play()
-	
-func on_save_capture(data: SaveData) -> void:
-	data.player_health = healthNode.health
-	data.player_location = global_position
-	data.player_projectiles = projNode.projectileLanded
-	data.current_deck = deckNode.activeArray
-	data.pend_cards = CardData.exportCardList(Global.pendNodes)
-	data.played_cards = CardData.exportCardList(Global.playedNodes)
-	
-func on_save_dispense(data: SaveData) -> void:
-	healthNode.setHealth(data.player_health)
-	global_position = data.player_location
-	projNode.setProjectiles(data.player_projectiles)
-	deckNode.activeArray = data.current_deck
-	load_cards(data.pend_cards, Global.pendNodes)
-	load_cards(data.played_cards, Global.playedNodes)
-		
-func load_cards(cardArray: Array, cardNodes: Array) -> void:
-	CardData.removeCards(cardNodes)
-	for card in cardArray:
-		if card['rank'] != '' and card['suit'] != '':
-			CardData.setCards(card, cardNodes)
 			
 func unique_hit(damageType: String, damagePos: Vector2) -> void:
 	super.unique_hit(damageType, damagePos)
