@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://daaqo57ngxba6"]
 
 [ext_resource type="PackedScene" uid="uid://bbab152wypwbs" path="res://Entity.tscn" id="1_vlldt"]
-[ext_resource type="Texture2D" uid="uid://udm78ito0yap" path="res://Assets/Sprite/Player/spriteSheet.png" id="2_kpjcp"]
 [ext_resource type="Script" uid="uid://ce3e26l58f0xn" path="res://Player/player.gd" id="2_s1rgi"]
 [ext_resource type="Script" uid="uid://ws0antd52kaf" path="res://Cards/deck_manager.gd" id="3_kne1u"]
 [ext_resource type="Script" uid="uid://dos6c6reryimp" path="res://Projectiles/Player/projectile_manager.gd" id="4_8g4oa"]
+[ext_resource type="Texture2D" uid="uid://dwdnsissj1jqg" path="res://Assets/Sprite/Player/spriteSheet_v3.png" id="5_3nb2p"]
 [ext_resource type="Shape2D" uid="uid://dx0kln6elb2qg" path="res://Assets/Polygon/up_attack_polygon.tres" id="6_6ysni"]
 [ext_resource type="AudioStream" uid="uid://bqt3cipeh26wr" path="res://Assets/Sound/Selected SFX/DSGNMisc_MELEE-Sword Slash_HY_PC-001.wav" id="6_j23h2"]
 [ext_resource type="Shape2D" uid="uid://67dpk84cat4v" path="res://Assets/Polygon/down_attack_polygon.tres" id="6_vlldt"]
@@ -175,10 +175,10 @@ tracks/0/path = NodePath("VisualManager/Sprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.025, 0.05, 0.075, 0.1, 0.125, 0.15, 0.175),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.04, 0.08, 0.12, 0.16),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [96, 97, 98, 99, 100, 101, 102, 103]
+"values": [120, 121, 122, 123, 124]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -222,7 +222,7 @@ tracks/3/use_blend = true
 
 [sub_resource type="Animation" id="Animation_j23h2"]
 resource_name = "Down_Attack"
-length = 0.65
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -230,10 +230,10 @@ tracks/0/path = NodePath("VisualManager/Sprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": []
+"values": [110, 111, 112, 113]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -312,10 +312,10 @@ tracks/0/path = NodePath("VisualManager/Sprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": []
+"values": [114]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -719,7 +719,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [108, 109, 110, 111, 112, 113, 114]
+"values": [132, 133, 134, 135, 136, 137, 138]
 }
 tracks/1/type = "audio"
 tracks/1/imported = false
@@ -884,7 +884,7 @@ step = 0.0333
 
 [sub_resource type="Animation" id="Animation_s1rgi"]
 resource_name = "Up_Attack"
-length = 0.65
+length = 0.625
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -892,10 +892,10 @@ tracks/0/path = NodePath("VisualManager/Sprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": []
+"values": [97, 98, 99, 100, 101]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -904,7 +904,7 @@ tracks/1/path = NodePath("VisualManager/HitBox/DamageCollision:disabled")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.65),
+"times": PackedFloat32Array(0, 0.15, 0.625),
 "transitions": PackedFloat32Array(1, 9000, 9000),
 "update": 1,
 "values": [true, false, true]
@@ -916,7 +916,7 @@ tracks/2/path = NodePath("VisualManager/HitBox/DamageCollision:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.65),
+"times": PackedFloat32Array(0, 0.15, 0.625),
 "transitions": PackedFloat32Array(9000, 9000, 9000),
 "update": 0,
 "values": [Vector2(0, 4), Vector2(10, 0), Vector2(0, 4)]
@@ -928,7 +928,7 @@ tracks/3/path = NodePath("VisualManager/HitBox/DamageCollision:shape")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.15, 0.65),
+"times": PackedFloat32Array(0, 0.15, 0.625),
 "transitions": PackedFloat32Array(9000, 9000, 9000),
 "update": 1,
 "values": [SubResource("RectangleShape2D_5sqx0"), ExtResource("6_6ysni"), SubResource("RectangleShape2D_5sqx0")]
@@ -1000,9 +1000,9 @@ script = ExtResource("4_8g4oa")
 projectileLanded = null
 
 [node name="Sprite" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="0" unique_id=97275318]
-texture = ExtResource("2_kpjcp")
+texture = ExtResource("5_3nb2p")
 hframes = 12
-vframes = 10
+vframes = 12
 
 [node name="Grapplebox" type="Area2D" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="1" unique_id=669064909]
 collision_layer = 0

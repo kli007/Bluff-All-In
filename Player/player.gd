@@ -43,8 +43,6 @@ enum State {ATTACK, DASH, GRAPPLE, JUMP, FALL, SLIDE, SHOWDOWN, TRICK, IDLE, HUR
 func _ready() -> void:
 	super._ready()
 	animNode = $AnimationPlayer
-	#Global.data_capture.connect(on_save_capture)
-	#Global.data_dispense.connect(on_save_dispense)
 	CombatManager.playerRecoil.connect(startRecoil)
 	setPendCard()
 	
@@ -71,8 +69,8 @@ func _physics_process(delta: float) -> void:
 		if is_on_floor():
 			airAction = true
 			if animNode.current_animation in ["Down_Attack", "Down_Attack_2", "SLIDE"]:
-				animNode.stop()
-				switchState(State.FALL)
+				animNode.play("RESET")
+				switchState(State.IDLE)
 			if gravityCond:
 				activeJumps = MAX_JUMP_AVAILABLE
 			
