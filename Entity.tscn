@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dv27ekmvqvaal" path="res://Health/health_manager.tscn" id="2_ctcih"]
 [ext_resource type="Shader" uid="uid://cl6gsa4b0tp7e" path="res://Shader/flash.gdshader" id="3_6rkd2"]
 [ext_resource type="Texture2D" uid="uid://bgkb4j467icg2" path="res://Assets/Sprite/Effects/fx-stun.png" id="4_00gj0"]
+[ext_resource type="AudioStream" uid="uid://b12byry87omnh" path="res://Assets/Sound/Selected SFX/FGHTImpt_HIT-Strong Smack_HY_PC-005.wav" id="4_16wj8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6rkd2"]
 size = Vector2(37, 64)
@@ -32,6 +33,21 @@ tracks/0/keys = {
 "update": 1,
 "values": [SubResource("ShaderMaterial_6rkd2"), null]
 }
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("4_16wj8")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/1/use_blend = true
 
 [sub_resource type="Animation" id="Animation_4edni"]
 resource_name = "Invincible"
@@ -205,6 +221,8 @@ collision_mask = 4
 [node name="DamageCollision" type="CollisionShape2D" parent="VisualManager/HitBox" unique_id=4510622]
 position = Vector2(-0.5, -2)
 shape = SubResource("RectangleShape2D_6rkd2")
+
+[node name="BodyAnchor" type="Marker2D" parent="VisualManager" unique_id=1475574874]
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=775821313]
 position = Vector2(-0.5, 3)

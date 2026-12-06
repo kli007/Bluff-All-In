@@ -10,6 +10,7 @@ extends CharacterBody2D
 @onready var collision: CollisionShape2D = $Collision
 @onready var audioNode: AudioStreamPlayer2D = $AudioPlayer
 @onready var spawnLocation: Vector2 = global_position
+@onready var anchor: Marker2D = $VisualManager/BodyAnchor
 
 @export var speed: float
 @export var acceleration: float
@@ -106,11 +107,12 @@ func flip_sprite() -> void:
 		visNode.scale.x = -1
 	if direction.x > 0:
 		visNode.scale.x = 1
+	collision.global_position = anchor.global_position
 		
 func takeDamage(damage: float, damageType: String, damagePos: Vector2, origin: CharacterBody2D) -> void:
 	var knockback: Vector2 = CombatManager.ATTACKS[damageType]['knockback']
 	if healthNode.takeHit(-damage, damageType):
-		if animNode:
+		if animNode and animNode.has_animation("HURT"):
 			animNode.play("HURT")
 		takeKnockback(knockback, damagePos, origin)
 		unique_hit(damageType, damagePos)

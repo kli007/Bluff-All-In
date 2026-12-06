@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dqswf1f3rgufw" path="res://Enemy/enemyTemplate.tscn" id="1_48un0"]
 [ext_resource type="Script" uid="uid://0bajq600173l" path="res://Enemy/Boss/charger_boss.gd" id="2_63v65"]
 [ext_resource type="Texture2D" uid="uid://b52ddwuv0jjm6" path="res://Assets/Sprite/Enemy/chargeEnemy.png" id="3_npswt"]
+[ext_resource type="AudioStream" uid="uid://crm1aj7xw1je8" path="res://Assets/Sound/Selected SFX/DSGNMisc_MELEE-Sword Slash_HY_PC-003.wav" id="4_3a1wd"]
 [ext_resource type="AudioStream" uid="uid://b12byry87omnh" path="res://Assets/Sound/Selected SFX/FGHTImpt_HIT-Strong Smack_HY_PC-005.wav" id="4_c7txt"]
 [ext_resource type="Shader" uid="uid://cl6gsa4b0tp7e" path="res://Shader/flash.gdshader" id="5_jqcdw"]
 [ext_resource type="Texture2D" uid="uid://bgkb4j467icg2" path="res://Assets/Sprite/Effects/fx-stun.png" id="6_w5hry"]
@@ -30,82 +31,39 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("VisualManager/HitBox/DamageCollision:scale")
+tracks/1/path = NodePath("VisualManager/WallCast:enabled")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(3.5, 2)]
+"update": 1,
+"values": [true]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("VisualManager/HitBox/DamageCollision:position")
+tracks/2/path = NodePath("VisualManager/Sprite:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(21, -23)]
+"values": [Vector2(-2, -45)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Collision:position")
+tracks/3/path = NodePath("VisualManager/HitBox:scale")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(38, -16)]
+"values": [Vector2(1, 1)]
 }
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("VisualManager/WallCast:enabled")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-
-[sub_resource type="Animation" id="Animation_hdg36"]
-resource_name = "HURT"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("VisualManager/Sprite:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 1,
-"values": [24, 25, 26, 27]
-}
-tracks/1/type = "audio"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AudioPlayer")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"clips": [{
-"end_offset": 2.0299997,
-"start_offset": 0.0,
-"stream": ExtResource("4_c7txt")
-}],
-"times": PackedFloat32Array(0)
-}
-tracks/1/use_blend = true
 
 [sub_resource type="Animation" id="Animation_l7mol"]
 resource_name = "IDLE"
@@ -141,50 +99,50 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("VisualManager/HitBox/DamageCollision:scale")
+tracks/1/path = NodePath("VisualManager/WallCast:enabled")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(2.5, 2)]
+"update": 1,
+"values": [false]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("VisualManager/HitBox/DamageCollision:position")
+tracks/2/path = NodePath("VisualManager/Sprite:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-12, -23)]
+"values": [Vector2(25, -45)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Collision:position")
+tracks/3/path = NodePath("VisualManager/HitBox:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-7, -16)]
+"values": [Vector2(-8, 0)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("VisualManager/WallCast:enabled")
+tracks/4/path = NodePath("VisualManager/HitBox:scale")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"update": 0,
+"values": [Vector2(0.8, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_heqot"]
@@ -205,44 +163,58 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("VisualManager/HitBox/DamageCollision:position")
+tracks/1/path = NodePath("VisualManager/Sprite:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.25),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(10, -23)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("VisualManager/HitBox/DamageCollision:scale")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0.25),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(4, 2)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Collision:position")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(14, -16)]
+"values": [Vector2(13, -45)]
+}
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioPlayer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("4_3a1wd")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/2/use_blend = true
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VisualManager/HitBox:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(9000, 9000),
+"update": 0,
+"values": [Vector2(-8, 0), Vector2(33, 8)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VisualManager/HitBox:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(9000, 9000),
+"update": 0,
+"values": [Vector2(0.8, 1), Vector2(1.2, 0.8)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_c7txt"]
 _data = {
 &"CHARGE": SubResource("Animation_rsn3l"),
-&"HURT": SubResource("Animation_hdg36"),
 &"IDLE": SubResource("Animation_l7mol"),
 &"RESET": SubResource("Animation_umc6k"),
 &"SLASH": SubResource("Animation_heqot")
@@ -256,7 +228,7 @@ shader_parameter/flash_amount = 0.800000038
 
 [sub_resource type="Animation" id="Animation_jqcdw"]
 resource_name = "HURT"
-length = 0.15
+length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -269,6 +241,21 @@ tracks/0/keys = {
 "update": 1,
 "values": [SubResource("ShaderMaterial_6rkd2"), null]
 }
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("4_c7txt")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/1/use_blend = true
 
 [sub_resource type="Animation" id="Animation_w5hry"]
 resource_name = "Invincible"
@@ -491,7 +478,10 @@ canGrapple = true
 priorityGrapple = false
 can_move = true
 
-[node name="Sprite" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="0" unique_id=97275318]
+[node name="VisualManager" parent="." index="1" unique_id=1465317720]
+position = Vector2(15, 18)
+
+[node name="Sprite" parent="VisualManager" index="0" unique_id=97275318]
 position = Vector2(25, -45)
 scale = Vector2(2, 2)
 texture = ExtResource("3_npswt")
@@ -499,32 +489,37 @@ hframes = 8
 vframes = 5
 frame = 16
 
-[node name="PlayerCast" type="ShapeCast2D" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="2" unique_id=1321570550]
+[node name="PlayerCast" type="ShapeCast2D" parent="VisualManager" index="2" unique_id=1321570550]
 visible = false
 position = Vector2(0, -10)
 scale = Vector2(1, 5)
 shape = SubResource("RectangleShape2D_heqot")
 target_position = Vector2(100, 0)
-collision_mask = 5
+collision_mask = 4
 
-[node name="WallCast" type="ShapeCast2D" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="3" unique_id=1742729432]
+[node name="WallCast" type="ShapeCast2D" parent="VisualManager" index="3" unique_id=1742729432]
 visible = false
 position = Vector2(0, -17)
-scale = Vector2(1, 5)
+scale = Vector2(0.75, 5)
 enabled = false
 shape = SubResource("RectangleShape2D_ptm0p")
-target_position = Vector2(65, 0)
+target_position = Vector2(60, -0.20000005)
 
-[node name="HitBox" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="4" unique_id=443541335]
+[node name="HitBox" parent="VisualManager" index="4" unique_id=443541335]
 visible = true
+position = Vector2(-8, 0)
+scale = Vector2(0.8, 1)
 
 [node name="DamageCollision" parent="VisualManager/HitBox" index="0" unique_id=4510622]
 position = Vector2(-12, -23)
-scale = Vector2(2.5, 2)
+scale = Vector2(3.5, 2)
+debug_color = Color(0.8793816, 0.30849773, 0.38009343, 0.41960785)
+
+[node name="BodyAnchor" parent="VisualManager" index="5" unique_id=1475574874]
+position = Vector2(-15.5, -15)
 
 [node name="Collision" parent="." index="2" unique_id=775821313]
-position = Vector2(-7, -16)
-scale = Vector2(2.5, 2)
+scale = Vector2(3.8, 2)
 
 [node name="AnimationPlayer" parent="." index="4" unique_id=423126123]
 libraries/ = SubResource("AnimationLibrary_c7txt")

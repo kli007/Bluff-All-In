@@ -25,7 +25,7 @@ func set_stats() -> void:
 	super.set_stats()
 	speed = 25
 	acceleration = 30
-	max_health = 500
+	max_health = 300
 	grappleType = "PUSH"
 	canDrag = false
 
@@ -41,8 +41,8 @@ func movement(_delta: float) -> void:
 		State.IDLE:
 			animNode.play("IDLE")
 		State.STUN:
-			effectNode.play("STUN")
 			grappleType = "PULL"
+			canDrag = true
 		State.SLASH:
 			animNode.play("SLASH")
 			
@@ -51,6 +51,7 @@ func changeState() -> void:
 	velocity.x = 0
 	stateTimer.stop()
 	canGrapple = true
+	canDrag = false
 	grappleType = "PUSH"
 	isAction = nextAction
 	animNode.play("RESET")
@@ -60,7 +61,16 @@ func detectPlayer() -> void:
 		direction = Vector2(1.0, 0.0)
 	else:
 		direction *= -1
-	if playerCast.is_colliding() and playerCast.get_collider(0).name == "Player":
+	flip_sprite()                     
+	playerCast.force_shapecast_update()
+	
+	var playerFound: bool = false
+	if playerCast.is_colliding():
+		for x in playerCast.get_collision_count():
+			if playerCast.get_collider(x).name == 'Player':
+				playerFound = true
+				break 
+	if playerFound:
 		nextAction = State.SLASH
 		changeState()
 	else:
@@ -74,14 +84,23 @@ func targetPlayer() -> void:
 func chargePlayer() -> void:
 	velocity.x = direction.x * charge_speed
 	var remaining_distance: float = (targetPosition - global_position.x) * direction.x
+	var hasWall: bool = false
+	var hasPlayer: bool = false
 	if wallCast.is_colliding():
-		#print(wallCast.get_collider(0).name)
-		if wallCast.get_collider(0).name == "TileMapLayer":
-			animNode.stop(true)
-			animNode.play("HURT")
-			switchIdle(State.STUN)
-		elif wallCast.get_collider(0).name == "Player":
-			switchIdle(State.CHARGE)
+		for x in wallCast.get_collision_count():
+			if wallCast.get_collider(x).name == "TileMapLayer":
+				hasWall = true
+				break
+			elif wallCast.get_collider(0).name == "Player":
+				hasPlayer = true
+				
+	if hasWall:
+		animNode.stop(true)
+		effectNode.play("HURT")
+		nextAction = State.STUN
+		changeState()
+	elif hasPlayer:
+		targetPlayer()
 	elif remaining_distance <= 0.0:
 		switchIdle(State.LOOK)
 	
@@ -108,10 +127,17 @@ func _on_hit_box_body_entered(body: Node2D) -> void:
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "SLASH":
-		switchIdle(State.CHARGE)
+		targetPlayer()
 	
 func _on_effects_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "STUN":
 		switchIdle(State.LOOK)
+	if anim_name == "HURT" and isAction == State.STUN:
+		effectNode.play("STUN")
+		
+func unique_hit(damageType: String, damagePos: Vector2) -> void:
+	super.unique_hit(damageType, damagePos)
+	effectNode.play("HURT")
+	
 
 	
