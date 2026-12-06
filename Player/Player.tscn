@@ -741,7 +741,7 @@ tracks/1/use_blend = true
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
-tracks/0/enabled = true
+tracks/0/enabled = false
 tracks/0/path = NodePath("VisualManager/Sprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
@@ -1013,7 +1013,7 @@ position = Vector2(105, -1.4999986)
 scale = Vector2(10, 12.5)
 shape = SubResource("RectangleShape2D_wfklh")
 
-[node name="HitBox" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="2" unique_id=443541335]
+[node name="HitBox" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="3" unique_id=443541335]
 visible = true
 
 [node name="DamageCollision" parent="VisualManager/HitBox" index="0" unique_id=4510622]
@@ -1029,11 +1029,11 @@ shape = SubResource("RectangleShape2D_5dqqt")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="5" unique_id=1133206577]
 libraries/ = SubResource("AnimationLibrary_e80uo")
 
-[node name="ComboTimer" type="Timer" parent="." index="7" unique_id=1410315735]
+[node name="ComboTimer" type="Timer" parent="." index="10" unique_id=1410315735]
 wait_time = 0.9
 one_shot = true
 
-[node name="TrickTimer" type="Timer" parent="." index="8" unique_id=492310548]
+[node name="TrickTimer" type="Timer" parent="." index="11" unique_id=492310548]
 wait_time = 0.2
 one_shot = true
 

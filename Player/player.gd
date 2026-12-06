@@ -168,6 +168,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "Down_Attack":
 		animNode.play("Down_Attack_2")
 		return
+	animNode.play("RESET")
 	switchState(State.IDLE)
 		
 func _on_combo_timer_timeout() -> void:
@@ -338,4 +339,5 @@ func switchState(newState: State) -> void:
 			
 func unique_hit(damageType: String, damagePos: Vector2) -> void:
 	super.unique_hit(damageType, damagePos)
+	animNode.play("HURT")
 	switchState(State.HURT)

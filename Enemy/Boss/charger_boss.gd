@@ -3,7 +3,7 @@ extends Enemy
 enum State {IDLE, STUN, CHARGE, SLASH, LOOK}
 @export var charge_speed: float = 200.0
 @export var charge_damage: String = "enemy_medium_attack_dmg"
-@export var charge_distance: float = 500.0
+@export var charge_distance: float = 700.0
 @export var slash_damage: String = "enemy_small_attack_dmg"
 
 @onready var playerCast: ShapeCast2D = $VisualManager/PlayerCast
@@ -145,6 +145,9 @@ func _on_effects_player_animation_finished(anim_name: StringName) -> void:
 func unique_hit(damageType: String, damagePos: Vector2) -> void:
 	super.unique_hit(damageType, damagePos)
 	conditionNode.play("HURT")
+	
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	pass
 	
 
 	

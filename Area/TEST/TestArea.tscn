@@ -40,7 +40,7 @@ position = Vector2(-33, 200)
 position = Vector2(2304, -64)
 
 [node name="Platforms" type="Node2D" parent="." unique_id=91361191]
-position = Vector2(-74, -41)
+position = Vector2(-36, -41)
 
 [node name="TaPlatform6" parent="Platforms" unique_id=409105782 instance=ExtResource("5_tauic")]
 position = Vector2(1224, -9)

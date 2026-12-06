@@ -50,6 +50,8 @@ func _on_hit_box_body_entered(body: Node2D) -> void:
 		CombatManager.dealDamage(contact_damage, body, global_position, self)
 
 func unique_hit(damageType: String, damagePos: Vector2) -> void:
+	if animNode and animNode.has_animation("HURT"):
+		animNode.play("HURT")
 	CombatManager.lastHitEnemy = self
 	CombatManager.recoilBody(damageType, damagePos - global_position, 0.0)
 	CombatManager.enemy_hit.emit(damageType)

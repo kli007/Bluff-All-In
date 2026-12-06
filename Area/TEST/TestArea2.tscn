@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c6sfcrlit8anc" path="res://Area/Killzone.tscn" id="1_4fbf1"]
 [ext_resource type="TileSet" uid="uid://dq1dgd0mavw5c" path="res://Area/TEST/grassland.tres" id="1_50dnj"]
+[ext_resource type="PackedScene" uid="uid://dlhy3k1qvlvma" path="res://Enemy/flyingEnemy.tscn" id="4_3yxdn"]
 [ext_resource type="PackedScene" uid="uid://devhx31jekt6r" path="res://Area/TEST/TABossArena.tscn" id="4_4fbf1"]
 [ext_resource type="PackedScene" uid="uid://bmb2lm4erhdp2" path="res://Area/SoftCheckpoint.tscn" id="4_50dnj"]
 
@@ -19,6 +20,7 @@ metadata/Limits = {
 metadata/_edit_horizontal_guides_ = [108.0]
 
 [node name="KillzoneSensor" parent="." unique_id=188571064 instance=ExtResource("1_4fbf1")]
+visible = false
 position = Vector2(19, 120)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=145640936]
@@ -32,6 +34,7 @@ metadata/Limits = {
 }
 
 [node name="PlayerSpawn" parent="." unique_id=1711238018 instance=ExtResource("4_50dnj")]
+visible = false
 position = Vector2(1, -29)
 
 [node name="Boundaries" type="Node2D" parent="." unique_id=1642356763]
@@ -73,5 +76,11 @@ shape = SubResource("WorldBoundaryShape2D_4fbf1")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=399572787]
 
+[node name="FlyingEnemy" parent="Enemies" unique_id=569175648 instance=ExtResource("4_3yxdn")]
+position = Vector2(219, -416)
+
+[node name="FlyingEnemy2" parent="Enemies" unique_id=1531438206 instance=ExtResource("4_3yxdn")]
+position = Vector2(-233, -72)
+
 [node name="TaBossArena" parent="." unique_id=554417199 instance=ExtResource("4_4fbf1")]
-position = Vector2(-185, -15)
+position = Vector2(3, -186)

@@ -116,8 +116,6 @@ func flip_sprite() -> void:
 func takeDamage(damage: float, damageType: String, damagePos: Vector2, origin: CharacterBody2D) -> void:
 	var knockback: Vector2 = CombatManager.ATTACKS[damageType]['knockback']
 	if healthNode.takeHit(-damage, damageType):
-		if animNode and animNode.has_animation("HURT"):
-			animNode.play("HURT")
 		takeKnockback(knockback, damagePos, origin)
 		unique_hit(damageType, damagePos)
 		

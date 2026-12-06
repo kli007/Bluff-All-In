@@ -460,7 +460,7 @@ _data = {
 script = ExtResource("2_63v65")
 charge_speed = 200.0
 charge_damage = "enemy_medium_attack_dmg"
-charge_distance = 500.0
+charge_distance = 700.0
 slash_damage = "enemy_small_attack_dmg"
 contact_damage = "enemy_small_contact_dmg"
 cardDrop = 5
@@ -488,6 +488,10 @@ texture = ExtResource("3_npswt")
 hframes = 8
 vframes = 5
 frame = 16
+
+[node name="Effect" parent="VisualManager" index="1" unique_id=865930906]
+hframes = 1
+vframes = 1
 
 [node name="PlayerCast" type="ShapeCast2D" parent="VisualManager" index="2" unique_id=1321570550]
 visible = false
