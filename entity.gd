@@ -22,6 +22,7 @@ extends CharacterBody2D
 @export var spike_mult: float = 2
 @export var normal_g: float = 1.0
 @export var canGrapple: bool = true
+@export var canDrag: bool = true
 @export var priorityGrapple: bool = false
 @export var can_move = true
 
@@ -222,3 +223,6 @@ func movement(delta: float) -> void:
 	
 func hoverMovement(delta: float) -> void:
 	pass
+
+func _on_effects_player_animation_finished(anim_name: StringName) -> void:
+	pass # Replace with function body.
