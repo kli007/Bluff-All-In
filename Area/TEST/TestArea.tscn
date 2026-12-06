@@ -141,10 +141,10 @@ shape = SubResource("WorldBoundaryShape2D_5sqx0")
 [node name="Enemies" type="Node2D" parent="." unique_id=656626512]
 
 [node name="ChargerEnemy2" parent="Enemies" unique_id=688067766 instance=ExtResource("9_60op5")]
-position = Vector2(893, -78)
+position = Vector2(319, -3)
 
 [node name="ChargerEnemy" parent="Enemies" unique_id=1313850645 instance=ExtResource("9_60op5")]
-position = Vector2(588, -81)
+position = Vector2(-158, -13)
 
 [node name="FlyingEnemy" parent="Enemies" unique_id=1568189010 instance=ExtResource("10_l64fa")]
 position = Vector2(741, 24)

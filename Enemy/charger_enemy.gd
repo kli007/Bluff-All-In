@@ -32,7 +32,7 @@ func set_stats() -> void:
 func movement(_delta: float) -> void:
 	match isAction:
 		State.CHARGE:
-			animNode.play("ATTACK")
+			animNode.play("CHARGE")
 			chargePlayer()
 		State.LOOK:
 			animNode.play("IDLE")
@@ -68,6 +68,8 @@ func changeState() -> void:
 	walkTimer.stop()
 	lookTimer.stop()
 	isAction = nextAction
+	if isAction != State.HURT:
+		animNode.play("RESET")
 	
 func detectPlayer() -> void:
 	if playerRay.is_colliding() and floorRay.is_colliding():

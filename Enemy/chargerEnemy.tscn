@@ -8,8 +8,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5sqx0"]
 
 [sub_resource type="Animation" id="Animation_rsn3l"]
-resource_name = "ATTACK"
-length = 0.625
+resource_name = "CHARGE"
+length = 0.75
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -18,10 +18,22 @@ tracks/0/path = NodePath("VisualManager/Sprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [8, 9, 10, 11, 12]
+"values": [32, 33, 34, 35, 36, 37]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VisualManager/HitBox/DamageCollision:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.8, 0.8)]
 }
 
 [sub_resource type="Animation" id="Animation_hdg36"]
@@ -86,6 +98,18 @@ tracks/0/keys = {
 "update": 1,
 "values": [0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VisualManager/HitBox/DamageCollision:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.2, 0.8)]
+}
 
 [sub_resource type="Animation" id="Animation_7ec7l"]
 resource_name = "WALK"
@@ -105,7 +129,7 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hdg36"]
 _data = {
-&"ATTACK": SubResource("Animation_rsn3l"),
+&"CHARGE": SubResource("Animation_rsn3l"),
 &"HURT": SubResource("Animation_hdg36"),
 &"IDLE": SubResource("Animation_l7mol"),
 &"RESET": SubResource("Animation_umc6k"),
@@ -138,7 +162,7 @@ position = Vector2(10.999999, -11.999999)
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("3_rsn3l")
 hframes = 8
-vframes = 4
+vframes = 5
 
 [node name="HitBox" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="1" unique_id=443541335]
 visible = true
