@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://devhx31jekt6r"]
 
 [ext_resource type="TileSet" uid="uid://dq1dgd0mavw5c" path="res://Area/TEST/grassland.tres" id="1_oe6ff"]
-[ext_resource type="PackedScene" uid="uid://b3i2o14wawu0u" path="res://Enemy/Boss/charger_boss.tscn" id="2_qmamf"]
+[ext_resource type="PackedScene" uid="uid://b3i2o14wawu0u" path="res://Enemy/Boss/chargerBoss.tscn" id="2_qmamf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sfl71"]
 size = Vector2(20, 441.5)

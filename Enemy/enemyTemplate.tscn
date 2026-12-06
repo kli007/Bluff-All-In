@@ -8,7 +8,6 @@
 script = ExtResource("2_e7ey8")
 contact_damage = null
 cardDrop = null
-can_move = null
 speed = null
 acceleration = null
 jump_velocity = null
@@ -21,6 +20,7 @@ spike_mult = null
 normal_g = null
 canGrapple = null
 priorityGrapple = null
+can_move = null
 
 [node name="Sprite" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="0" unique_id=97275318]
 texture = ExtResource("3_x3b2x")
