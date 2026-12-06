@@ -1,6 +1,7 @@
 class_name Entity
 extends CharacterBody2D
 
+@onready var conditionNode: AnimationPlayer = $ConditionPlayer
 @onready var effectNode: AnimationPlayer = $EffectsPlayer
 @onready var animNode: AnimationPlayer
 @onready var healthNode: Node = $HealthManager
@@ -95,12 +96,15 @@ func checkStatus(delta: float) -> void:
 func moveHelper() -> void:
 	flip_sprite()
 	move_and_slide()
-	effect_control()
+	condition_control()
 	
-func effect_control() -> void:
-	if not effectNode.is_playing():
-		if healthNode.isInvincible:
-			effectNode.play("Invincible")
+func condition_control() -> void:
+	if conditionNode.is_playing():
+		return
+	if healthNode.isInvincible:
+		conditionNode.play("Invincible")
+	elif conditionNode.assigned_animation != "RESET":
+		conditionNode.play("RESET")
 	
 func flip_sprite() -> void:
 	if direction.x < 0:
@@ -127,7 +131,7 @@ func takeKnockback(knockForce: Vector2, damagePos: Vector2, origin: CharacterBod
 		statusVelocity = offset.normalized() * knockForce.x
 		statusTimer.start(0.2)
 		isStatus = STATUS.KNOCKBACK
-	elif knockForce.y != 0.0:
+	elif knockForce.y != 0.0 and canDrag:
 		clearStatus()
 		dragBody = origin
 		isStatus = STATUS.DRAG
@@ -227,4 +231,7 @@ func hoverMovement(delta: float) -> void:
 	pass
 
 func _on_effects_player_animation_finished(anim_name: StringName) -> void:
+	pass # Replace with function body.
+
+func _on_condition_player_animation_finished(anim_name: StringName) -> void:
 	pass # Replace with function body.

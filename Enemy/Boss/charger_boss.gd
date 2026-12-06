@@ -55,6 +55,8 @@ func changeState() -> void:
 	grappleType = "PUSH"
 	isAction = nextAction
 	animNode.play("RESET")
+	if isAction != State.STUN:
+		effectNode.play("RESET")
 	
 func detectPlayer() -> void:
 	if !direction:
@@ -95,10 +97,7 @@ func chargePlayer() -> void:
 				hasPlayer = true
 				
 	if hasWall:
-		animNode.stop(true)
-		effectNode.play("HURT")
-		nextAction = State.STUN
-		changeState()
+		hitsWall()
 	elif hasPlayer:
 		targetPlayer()
 	elif remaining_distance <= 0.0:
@@ -109,6 +108,16 @@ func switchIdle(placeHolder: State = State.LOOK) -> void:
 	changeState()
 	stateTimer.start(1.0)
 	nextAction = placeHolder
+	
+func hitsWall() -> void:
+	
+	animNode.stop(true)
+	conditionNode.play("HURT")
+	effectNode.play("STUN")
+	startRecoil(Vector2(-direction.x, 0), 150.0)
+	
+	nextAction = State.STUN
+	changeState()
 		
 func _on_state_timer_timeout() -> void:
 	changeState()
@@ -132,12 +141,10 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 func _on_effects_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "STUN":
 		switchIdle(State.LOOK)
-	if anim_name == "HURT" and isAction == State.STUN:
-		effectNode.play("STUN")
-		
+
 func unique_hit(damageType: String, damagePos: Vector2) -> void:
 	super.unique_hit(damageType, damagePos)
-	effectNode.play("HURT")
+	conditionNode.play("HURT")
 	
 
 	
