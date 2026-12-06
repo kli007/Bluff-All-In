@@ -6,8 +6,8 @@ enum State {IDLE, STUN, CHARGE, SLASH, LOOK}
 @export var charge_distance: float = 500.0
 @export var slash_damage: String = "enemy_small_attack_dmg"
 
-@onready var playerRay: ShapeCast2D = $VisualManager/PlayerRay
-@onready var wallRay: RayCast2D = $VisualManager/WallRay
+@onready var playerCast: ShapeCast2D = $VisualManager/PlayerCast
+@onready var wallCast: ShapeCast2D = $VisualManager/WallCast
 @onready var stateTimer: Timer = $StateTimer
 
 var isAction: State = State.LOOK
@@ -17,8 +17,8 @@ var targetPosition: float
 func _ready() -> void:
 	super._ready()
 	animNode = $AnimationPlayer
-	playerRay.add_exception(self)
-	wallRay.add_exception(self)
+	playerCast.add_exception(self)
+	wallCast.add_exception(self)
 	hover_change.connect(switchIdle)
 	
 func set_stats() -> void:
@@ -60,7 +60,7 @@ func detectPlayer() -> void:
 		direction = Vector2(1.0, 0.0)
 	else:
 		direction *= -1
-	if playerRay.is_colliding() and playerRay.get_collider(0).name == "Player":
+	if playerCast.is_colliding() and playerCast.get_collider(0).name == "Player":
 		nextAction = State.SLASH
 		changeState()
 	else:
@@ -74,13 +74,13 @@ func targetPlayer() -> void:
 func chargePlayer() -> void:
 	velocity.x = direction.x * charge_speed
 	var remaining_distance: float = (targetPosition - global_position.x) * direction.x
-	if wallRay.is_colliding():
-		print(wallRay.get_collider().name)
-		if wallRay.get_collider().name == "TileMapLayer":
+	if wallCast.is_colliding():
+		#print(wallCast.get_collider(0).name)
+		if wallCast.get_collider(0).name == "TileMapLayer":
 			animNode.stop(true)
 			animNode.play("HURT")
 			switchIdle(State.STUN)
-		elif wallRay.get_collider().name == "Player":
+		elif wallCast.get_collider(0).name == "Player":
 			switchIdle(State.CHARGE)
 	elif remaining_distance <= 0.0:
 		switchIdle(State.LOOK)

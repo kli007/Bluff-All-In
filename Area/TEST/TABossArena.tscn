@@ -30,5 +30,4 @@ shape = SubResource("RectangleShape2D_sfl71")
 [node name="Marker2D" type="Marker2D" parent="Markers" unique_id=310438208]
 position = Vector2(37, -27)
 
-[node name="ChargerBoss" parent="." unique_id=688067766 instance=ExtResource("2_qmamf")]
-position = Vector2(68, -84)
+[node name="ChargerBoss" parent="." unique_id=569175648 instance=ExtResource("2_qmamf")]

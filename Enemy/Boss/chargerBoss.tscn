@@ -9,6 +9,8 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_heqot"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ptm0p"]
+
 [sub_resource type="Animation" id="Animation_rsn3l"]
 resource_name = "CHARGE"
 length = 0.75
@@ -64,7 +66,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("VisualManager/WallRay:enabled")
+tracks/4/path = NodePath("VisualManager/WallCast:enabled")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -175,7 +177,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("VisualManager/WallRay:enabled")
+tracks/4/path = NodePath("VisualManager/WallCast:enabled")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -497,7 +499,7 @@ hframes = 8
 vframes = 5
 frame = 16
 
-[node name="PlayerRay" type="ShapeCast2D" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="2" unique_id=1321570550]
+[node name="PlayerCast" type="ShapeCast2D" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="2" unique_id=1321570550]
 visible = false
 position = Vector2(0, -10)
 scale = Vector2(1, 5)
@@ -505,12 +507,13 @@ shape = SubResource("RectangleShape2D_heqot")
 target_position = Vector2(100, 0)
 collision_mask = 5
 
-[node name="WallRay" type="RayCast2D" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="3" unique_id=2112574591]
+[node name="WallCast" type="ShapeCast2D" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="3" unique_id=1742729432]
+visible = false
 position = Vector2(0, -17)
-scale = Vector2(1, 20)
+scale = Vector2(1, 5)
 enabled = false
-target_position = Vector2(77, 0)
-collide_with_areas = true
+shape = SubResource("RectangleShape2D_ptm0p")
+target_position = Vector2(65, 0)
 
 [node name="HitBox" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="4" unique_id=443541335]
 visible = true
