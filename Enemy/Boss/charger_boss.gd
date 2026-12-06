@@ -1,23 +1,43 @@
 extends Enemy
 
-enum State {IDLE, STUN, CHARGE, SLASH, LOOK, HURT}
+enum State {IDLE, STUN, CHARGE, SLASH, LOOK}
+@export var charge_speed: float = 200.0
+@export var charge_damage: String = "enemy_medium_attack_dmg"
+@export var charge_distance: float = 500.0
 @export var slash_damage: String = "enemy_small_attack_dmg"
 
+@onready var playerRay: ShapeCast2D = $VisualManager/PlayerRay
+@onready var wallRay: RayCast2D = $VisualManager/WallRay
+@onready var stateTimer: Timer = $StateTimer
 
+var isAction: State = State.LOOK
+var nextAction: State
+var targetPosition: float
+
+func _ready() -> void:
+	super._ready()
+	animNode = $AnimationPlayer
+	playerRay.add_exception(self)
+	wallRay.add_exception(self)
+	hover_change.connect(switchIdle)
+	
 func set_stats() -> void:
 	super.set_stats()
+	speed = 25
+	acceleration = 30
 	max_health = 500
 	grappleType = "PUSH"
-	
+	canDrag = false
+
 func movement(_delta: float) -> void:
-	match bossAction:
+	match isAction:
 		State.CHARGE:
 			animNode.play("CHARGE")
 			canGrapple = false
-			bossCharge()
+			chargePlayer()
 		State.LOOK:
 			animNode.play("IDLE")
-			bossLook()
+			detectPlayer()
 		State.IDLE:
 			animNode.play("IDLE")
 		State.STUN:
@@ -27,58 +47,56 @@ func movement(_delta: float) -> void:
 			animNode.play("SLASH")
 			
 
-func bossCharge() -> void:
-	velocity.x = direction.x * charge_speed
-	var remaining_distance: float = (targetPosition - global_position.x) * direction.x
-	if is_on_wall():
-		bossIdle(State.STUN)
-	elif remaining_distance <= 0.0:
-		bossIdle(State.LOOK)
-		
 func changeState() -> void:
-	super.changeState()
+	velocity.x = 0
+	stateTimer.stop()
 	canGrapple = true
 	grappleType = "PUSH"
-	bossAction = bossNAction
-	if bossAction != State.HURT:
-		animNode.play("RESET")
-		
-func bossIdle(placeHolder: State = State.LOOK) -> void:
-	bossNAction = State.IDLE
-	changeState()
-	stateTimer.start(1.0)
-	bossNAction = placeHolder
+	isAction = nextAction
+	animNode.play("RESET")
 	
-func bossLook() -> void:
-	direction *= -1
+func detectPlayer() -> void:
+	if !direction:
+		direction = Vector2(1.0, 0.0)
+	else:
+		direction *= -1
 	if playerRay.is_colliding() and playerRay.get_collider(0).name == "Player":
-		bossNAction = State.SLASH
+		nextAction = State.SLASH
 		changeState()
 	else:
-		bossIdle(State.CHARGE)
+		targetPlayer()
+			
+func targetPlayer() -> void:
+	if stateTimer.is_stopped():
+		targetPosition = global_position.x + (direction.x * charge_distance)
+		switchIdle(State.CHARGE)
 		
-		
-func _on_animation_player_animation_finished(anim_name: StringName) -> void:
-	super._on_animation_player_animation_finished(anim_name)
-	if anim_name == "SLASH":
-		bossIdle(State.CHARGE)
+func chargePlayer() -> void:
+	velocity.x = direction.x * charge_speed
+	var remaining_distance: float = (targetPosition - global_position.x) * direction.x
+	if wallRay.is_colliding():
+		print(wallRay.get_collider().name)
+		if wallRay.get_collider().name == "TileMapLayer":
+			animNode.stop(true)
+			animNode.play("HURT")
+			switchIdle(State.STUN)
+		elif wallRay.get_collider().name == "Player":
+			switchIdle(State.CHARGE)
+	elif remaining_distance <= 0.0:
+		switchIdle(State.LOOK)
 	
-func _on_effects_player_animation_finished(anim_name: StringName) -> void:
-	if anim_name == "STUN":
-		
-		bossIdle(State.LOOK)
-func unique_hit(damageType: String, damagePos: Vector2) -> void:
-	CombatManager.lastHitEnemy = self
-	CombatManager.recoilBody(damageType, damagePos - global_position, 0.0)
-	CombatManager.enemy_hit.emit(damageType)
-	var tempAction: State = bossNAction
-	bossNAction = State.HURT
+func switchIdle(placeHolder: State = State.LOOK) -> void:
+	nextAction = State.IDLE
 	changeState()
-	bossNAction = tempAction
+	stateTimer.start(1.0)
+	nextAction = placeHolder
+		
+func _on_state_timer_timeout() -> void:
+	changeState()
 	
 func _on_hit_box_body_entered(body: Node2D) -> void:
 	var damageType: String
-	match bossAction:
+	match isAction:
 		State.CHARGE:
 			damageType = charge_damage
 		State.SLASH:
@@ -87,3 +105,13 @@ func _on_hit_box_body_entered(body: Node2D) -> void:
 			damageType = contact_damage
 	if body.name == "Player":
 		CombatManager.dealDamage(damageType, body, global_position, self)
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "SLASH":
+		switchIdle(State.CHARGE)
+	
+func _on_effects_player_animation_finished(anim_name: StringName) -> void:
+	if anim_name == "STUN":
+		switchIdle(State.LOOK)
+
+	

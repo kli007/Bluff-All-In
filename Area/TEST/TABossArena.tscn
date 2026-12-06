@@ -31,4 +31,4 @@ shape = SubResource("RectangleShape2D_sfl71")
 position = Vector2(37, -27)
 
 [node name="ChargerBoss" parent="." unique_id=688067766 instance=ExtResource("2_qmamf")]
-position = Vector2(42, -95)
+position = Vector2(68, -84)

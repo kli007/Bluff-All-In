@@ -19,6 +19,8 @@ extends Resource
 
 @export var enemy_small_contact_dmg: float = 6.0
 @export var enemy_small_attack_dmg: float = 12.0
+@export var enemy_medium_attack_dmg: float = 20.0
+@export var enemy_large_attack_dmg: float = 35.0
 
 @export var hand_HC_dmg: float = 15.0
 @export var hand_pair_dmg: float = 16.0

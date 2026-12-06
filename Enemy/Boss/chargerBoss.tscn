@@ -7,6 +7,8 @@
 [ext_resource type="Shader" uid="uid://cl6gsa4b0tp7e" path="res://Shader/flash.gdshader" id="5_jqcdw"]
 [ext_resource type="Texture2D" uid="uid://bgkb4j467icg2" path="res://Assets/Sprite/Effects/fx-stun.png" id="6_w5hry"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_heqot"]
+
 [sub_resource type="Animation" id="Animation_rsn3l"]
 resource_name = "CHARGE"
 length = 0.75
@@ -58,6 +60,18 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(38, -16)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VisualManager/WallRay:enabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_hdg36"]
@@ -158,10 +172,22 @@ tracks/3/keys = {
 "update": 0,
 "values": [Vector2(-7, -16)]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VisualManager/WallRay:enabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
-[sub_resource type="Animation" id="Animation_7ec7l"]
-resource_name = "WALK"
-loop_mode = 1
+[sub_resource type="Animation" id="Animation_heqot"]
+resource_name = "SLASH"
+length = 0.625
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -169,10 +195,46 @@ tracks/0/path = NodePath("VisualManager/Sprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7]
+"values": [8, 9, 10, 11, 12]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VisualManager/HitBox/DamageCollision:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.25),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(10, -23)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VisualManager/HitBox/DamageCollision:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.25),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(4, 2)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Collision:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(14, -16)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_c7txt"]
@@ -181,7 +243,7 @@ _data = {
 &"HURT": SubResource("Animation_hdg36"),
 &"IDLE": SubResource("Animation_l7mol"),
 &"RESET": SubResource("Animation_umc6k"),
-&"WALK": SubResource("Animation_7ec7l")
+&"SLASH": SubResource("Animation_heqot")
 }
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6rkd2"]
@@ -407,6 +469,25 @@ _data = {
 
 [node name="ChargerBoss" unique_id=569175648 instance=ExtResource("1_48un0")]
 script = ExtResource("2_63v65")
+charge_speed = 200.0
+charge_damage = "enemy_medium_attack_dmg"
+charge_distance = 500.0
+slash_damage = "enemy_small_attack_dmg"
+contact_damage = "enemy_small_contact_dmg"
+cardDrop = 5
+speed = 0.0
+acceleration = 0.0
+jump_velocity = 0.0
+max_health = 0.0
+max_hit_threshold = 0
+invincibility_time = 0.0
+hover_mult = 0.05
+max_hover_fall = 15.0
+spike_mult = 2.0
+normal_g = 1.0
+canGrapple = true
+priorityGrapple = false
+can_move = true
 
 [node name="Sprite" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="0" unique_id=97275318]
 position = Vector2(25, -45)
@@ -416,7 +497,22 @@ hframes = 8
 vframes = 5
 frame = 16
 
-[node name="HitBox" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="2" unique_id=443541335]
+[node name="PlayerRay" type="ShapeCast2D" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="2" unique_id=1321570550]
+visible = false
+position = Vector2(0, -10)
+scale = Vector2(1, 5)
+shape = SubResource("RectangleShape2D_heqot")
+target_position = Vector2(100, 0)
+collision_mask = 5
+
+[node name="WallRay" type="RayCast2D" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="3" unique_id=2112574591]
+position = Vector2(0, -17)
+scale = Vector2(1, 20)
+enabled = false
+target_position = Vector2(77, 0)
+collide_with_areas = true
+
+[node name="HitBox" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="4" unique_id=443541335]
 visible = true
 
 [node name="DamageCollision" parent="VisualManager/HitBox" index="0" unique_id=4510622]
@@ -432,3 +528,9 @@ libraries/ = SubResource("AnimationLibrary_c7txt")
 
 [node name="EffectsPlayer" parent="." index="5" unique_id=1752406426]
 libraries/ = SubResource("AnimationLibrary_s7isd")
+
+[node name="StateTimer" type="Timer" parent="." index="7" unique_id=1374591170]
+one_shot = true
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="StateTimer" to="." method="_on_state_timer_timeout"]

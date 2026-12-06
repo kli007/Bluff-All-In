@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c6sfcrlit8anc" path="res://Area/Killzone.tscn" id="1_4fbf1"]
 [ext_resource type="TileSet" uid="uid://dq1dgd0mavw5c" path="res://Area/TEST/grassland.tres" id="1_50dnj"]
-[ext_resource type="PackedScene" uid="uid://dlhy3k1qvlvma" path="res://Enemy/flyingEnemy.tscn" id="4_4fbf1"]
+[ext_resource type="PackedScene" uid="uid://devhx31jekt6r" path="res://Area/TEST/TABossArena.tscn" id="4_4fbf1"]
 [ext_resource type="PackedScene" uid="uid://bmb2lm4erhdp2" path="res://Area/SoftCheckpoint.tscn" id="4_50dnj"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4fbf1"]
@@ -73,5 +73,5 @@ shape = SubResource("WorldBoundaryShape2D_4fbf1")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=399572787]
 
-[node name="FlyingEnemy" parent="Enemies" unique_id=569175648 instance=ExtResource("4_4fbf1")]
-position = Vector2(-92, -93)
+[node name="TaBossArena" parent="." unique_id=554417199 instance=ExtResource("4_4fbf1")]
+position = Vector2(-185, -15)
