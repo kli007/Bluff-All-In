@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c20nx66nj46kf"]
+
+[ext_resource type="Script" uid="uid://cf452j6ilft0j" path="res://Menu/death_menu.gd" id="1_6fwv2"]
+
+[node name="DeathMenu" type="MarginContainer" unique_id=959578284]
+offset_right = 1179.0
+offset_bottom = 751.0
+script = ExtResource("1_6fwv2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=387897179]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1191490698]
+layout_mode = 2
+text = "U DIED"
+horizontal_alignment = 1
+
+[node name="Restart" type="Button" parent="VBoxContainer" unique_id=243717143]
+layout_mode = 2
+text = "RESTART"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=393473926]
+layout_mode = 2
+text = "Quit"
+
+[connection signal="pressed" from="VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

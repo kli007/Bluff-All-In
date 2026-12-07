@@ -282,10 +282,10 @@ func movement(deltaTime: float) -> void:
 		healthNode.changeHealth(-1.0)
 		
 	if Input.is_action_just_pressed("Save Game"):
-		Global.saveGame(self)
+		Global.copyGame(self)
 	
 	if Input.is_action_just_pressed("Load Game" ):
-		Global.loadGame(self)
+		Global.pasteGame(self)
 		
 	if Input.is_action_just_pressed("DEBUG"):
 		toggleDEBUG()
@@ -341,3 +341,6 @@ func unique_hit(damageType: String, damagePos: Vector2) -> void:
 	super.unique_hit(damageType, damagePos)
 	animNode.play("HURT")
 	switchState(State.HURT)
+	
+func death() -> void:
+	Global.mainNode.switchToMenu(Global.mainNode.gameover_screen)

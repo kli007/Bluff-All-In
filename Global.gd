@@ -6,29 +6,29 @@ var playedNodes: Array = []
 var default_air_friction: float = 10.0
 var default_ground_friction: float = 50.0
 
-const SAVE_PATH := "res://Save/savegame.tres"
+const COPY_PATH := "res://Save/copygame.tres"
 
-func saveGame(player: CharacterBody2D) -> void:
-	var newData := SaveData.new()
-	on_save_capture(newData, player)
-	ResourceSaver.save(newData, SAVE_PATH)
+func copyGame(player: CharacterBody2D) -> void:
+	var newData := CopyData.new()
+	on_copy_capture(newData, player)
+	ResourceSaver.save(newData, COPY_PATH)
 	print('Saved Game')
 
-func loadGame(player: CharacterBody2D) -> void:
+func pasteGame(player: CharacterBody2D) -> void:
 	if not hasSave():
 		push_warning('No save file found.')
 		return
-	var loadedData := ResourceLoader.load(SAVE_PATH) as SaveData
-	if loadedData == null:
+	var pastedData := ResourceLoader.load(COPY_PATH) as CopyData
+	if pastedData == null:
 		push_error('Save file corrupted or invalid.')
 		return
-	on_save_dispense(loadedData, player)
+	on_copy_dispense(pastedData, player)
 	print('Loaded Game')
 
 func hasSave() -> bool:
-	return FileAccess.file_exists(SAVE_PATH)
+	return FileAccess.file_exists(COPY_PATH)
 	
-func on_save_capture(data: SaveData, player: CharacterBody2D) -> void:
+func on_copy_capture(data: CopyData, player: CharacterBody2D) -> void:
 	data.current_room = mainNode.current_room.scene_file_path
 	data.player_health = player.healthNode.health
 	data.player_location = player.global_position
@@ -40,7 +40,7 @@ func on_save_capture(data: SaveData, player: CharacterBody2D) -> void:
 	data.enemyGroup = save_groups(mainNode.enemyGroup)
 	
 	
-func on_save_dispense(data: SaveData, player: CharacterBody2D) -> void:
+func on_copy_dispense(data: CopyData, player: CharacterBody2D) -> void:
 	load_room(data.current_room)
 	player.healthNode.setHealth(data.player_health)
 	player.global_position = data.player_location

@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="CopyData" format=3]
+
+[ext_resource type="Script" path="res://Save/copy_data.gd" id="1_mriwv"]
+
+[resource]
+script = ExtResource("1_mriwv")
+player_health = 92.0
+player_location = Vector2(-940.3333, 32.499893)
+current_deck = ["HeartsQ", "Hearts7", "Hearts5", "Clubs5", "Spades9", "Clubs6", "DiamondsJ", "Clubs2", "HeartsK", "Diamonds3", "SpadesQ", "Hearts4", "Spades3", "Hearts6", "Hearts10", "Clubs3", "DiamondsQ", "Diamonds9", "Clubs7", "Clubs9", "DiamondsA", "Diamonds10", "Clubs4", "Diamonds8", "Clubs10", "Diamonds6", "SpadesK", "ClubsK", "Spades7", "HeartsA", "Hearts3", "Hearts2", "SpadesJ", "Diamonds4", "ClubsJ", "ClubsA", "Spades2", "ClubsQ", "DiamondsK", "Diamonds7", "HeartsJ", "Hearts9", "Spades6", "Hearts8", "Spades10"]
+pend_cards = [{
+"rank": "A",
+"suit": "Spades"
+}, {
+"rank": "5",
+"suit": "Spades"
+}, {
+"rank": "4",
+"suit": "Spades"
+}, {
+"rank": "5",
+"suit": "Diamonds"
+}, {
+"rank": "8",
+"suit": "Clubs"
+}, {
+"rank": "2",
+"suit": "Diamonds"
+}, {
+"rank": "8",
+"suit": "Spades"
+}]
+played_cards = [{
+"rank": "",
+"suit": ""
+}, {
+"rank": "",
+"suit": ""
+}, {
+"rank": "",
+"suit": ""
+}, {
+"rank": "",
+"suit": ""
+}, {
+"rank": "",
+"suit": ""
+}]
+enemyGroup = [{
+"position": Vector2(319, 25.598032),
+"scene": "res://Enemy/chargerEnemy.tscn"
+}, {
+"position": Vector2(-372, 25.59375),
+"scene": "res://Enemy/chargerEnemy.tscn"
+}, {
+"position": Vector2(741, 24),
+"scene": "res://Enemy/flyingEnemy.tscn"
+}, {
+"position": Vector2(1041, 25),
+"scene": "res://Enemy/flyingEnemy.tscn"
+}, {
+"position": Vector2(-864, 19.998264),
+"scene": "res://Enemy/dummy.tscn"
+}]
+current_room = "res://Area/TEST/TestArea.tscn"

@@ -5,6 +5,7 @@ extends Node
 @onready var itemGroup: Node = $ItemGroup
 @onready var enemyGroup: Node = $EnemyGroup
 var current_room: Node2D
+var gameover_screen: Resource = preload("res://Menu/DeathMenu.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _enter_tree() -> void:
@@ -44,3 +45,6 @@ func setCameraLimits(limits: Dictionary) -> void:
 	camera.limit_top = limits.Top
 	camera.limit_right = limits.Right
 	
+	
+func switchToMenu(menu: Resource) -> void:
+	get_tree().change_scene_to_packed(menu)

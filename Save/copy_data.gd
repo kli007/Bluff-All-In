@@ -1,4 +1,4 @@
-class_name SaveData
+class_name CopyData
 extends Resource
 
 #player
