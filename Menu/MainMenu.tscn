@@ -36,4 +36,10 @@ text = "New Game"
 layout_mode = 2
 text = "Options"
 
+[node name="Exit" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=716200984]
+layout_mode = 2
+text = "Exit"
+
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="HBoxContainer/VBoxContainer/NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]

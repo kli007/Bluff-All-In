@@ -9,7 +9,6 @@ extends Entity
 @onready var baseCollisonMask = collision_mask
 
 var land_sfx := preload("res://Assets/Sound/Selected SFX/FEETMisc_STEP-Boots on Grass_HY_PC-005.wav") 
-#@onready var connect = get_node("/root/Main/TestArea/AreaPortal")
 
 @export var currentAttack: String
 
@@ -343,4 +342,5 @@ func unique_hit(damageType: String, damagePos: Vector2) -> void:
 	switchState(State.HURT)
 	
 func death() -> void:
+	Global.saveGame(self)
 	Global.mainNode.switchToMenu(Global.mainNode.gameover_screen)

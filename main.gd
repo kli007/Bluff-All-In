@@ -14,7 +14,10 @@ func _enter_tree() -> void:
 	Global.playedNodes = get_node("HUD/UserUIControl/PlayedCards").get_children()
 	
 func _ready() -> void:
-	change_room("res://Area/TEST/TestArea.tscn")
+	if Global.load_condition:
+		Global.continueGame()
+	else:
+		change_room("res://Area/TEST/TestArea.tscn")
 	
 func change_room(path: String) -> void:
 	freeALLGroups()
@@ -27,7 +30,7 @@ func change_room(path: String) -> void:
 	var spawn: Area2D = current_room.get_node_or_null("PlayerSpawn")
 	if spawn:
 		player.global_position = spawn.global_position
-		player.spawnLocation = spawn.global_position
+		player.checkPoint = spawn.global_position
 		
 func freeGroup(group: Node) -> void:
 	for child in group.get_children():
@@ -45,6 +48,9 @@ func setCameraLimits(limits: Dictionary) -> void:
 	camera.limit_top = limits.Top
 	camera.limit_right = limits.Right
 	
-	
 func switchToMenu(menu: Resource) -> void:
 	get_tree().change_scene_to_packed(menu)
+	
+func loadCheckpoint(checkpoint: Vector2) -> void:
+	player.global_position = checkpoint
+	player.checkPoint = checkpoint

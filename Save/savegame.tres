@@ -1,51 +1,8 @@
 [gd_resource type="Resource" script_class="SaveData" format=3]
 
-[ext_resource type="Script" uid="uid://b0ttmaejkrbgb" path="res://Save/copy_data.gd" id="1_seo37"]
+[ext_resource type="Script" path="res://Save/save_data.gd" id="1_seo37"]
 
 [resource]
 script = ExtResource("1_seo37")
-player_location = Vector2(1, -24.042578)
-current_deck = ["DiamondsQ", "Hearts6", "Hearts8", "Clubs5", "Diamonds3", "Spades4", "Hearts2", "Hearts4", "Hearts3", "SpadesA", "HeartsA", "Clubs3", "SpadesJ", "Spades10", "ClubsJ", "Hearts10", "HeartsQ", "Spades9", "Spades3", "Spades2", "Hearts7", "Diamonds8", "Diamonds4", "SpadesQ", "Diamonds9", "Diamonds7", "DiamondsK", "Diamonds5", "Hearts9", "Clubs10", "Clubs8", "ClubsQ", "Clubs4", "DiamondsA", "Spades7", "Diamonds10", "ClubsA", "Diamonds2", "Clubs6", "ClubsK", "SpadesK", "Spades6", "Clubs7", "HeartsK", "Clubs2"]
-pend_cards = [{
-"rank": "5",
-"suit": "Spades"
-}, {
-"rank": "5",
-"suit": "Hearts"
-}, {
-"rank": "J",
-"suit": "Hearts"
-}, {
-"rank": "J",
-"suit": "Diamonds"
-}, {
-"rank": "6",
-"suit": "Diamonds"
-}, {
-"rank": "8",
-"suit": "Spades"
-}, {
-"rank": "9",
-"suit": "Clubs"
-}]
-played_cards = [{
-"rank": "",
-"suit": ""
-}, {
-"rank": "",
-"suit": ""
-}, {
-"rank": "",
-"suit": ""
-}, {
-"rank": "",
-"suit": ""
-}, {
-"rank": "",
-"suit": ""
-}]
-enemyGroup = [{
-"position": Vector2(-117, -46.044266),
-"scene": "res://Enemy/Boss/chargerBoss.tscn"
-}]
-current_room = "res://Area/TEST/TestArea2.tscn"
+current_room = "res://Area/TEST/TestArea.tscn"
+player_checkpoint = Vector2(421, 20)

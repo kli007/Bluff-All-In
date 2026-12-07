@@ -10,7 +10,7 @@ extends CharacterBody2D
 @onready var groundRay: RayCast2D = $GroundRay
 @onready var collision: CollisionShape2D = $Collision
 @onready var audioNode: AudioStreamPlayer2D = $AudioPlayer
-@onready var spawnLocation: Vector2 = global_position
+@onready var checkPoint: Vector2 = global_position
 @onready var anchor: Marker2D = $VisualManager/BodyAnchor
 
 @export var speed: float

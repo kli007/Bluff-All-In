@@ -1,5 +1,4 @@
 extends Node
-
 var mainNode: Node
 var pendNodes: Array = []
 var playedNodes: Array = []
@@ -7,15 +6,36 @@ var default_air_friction: float = 10.0
 var default_ground_friction: float = 50.0
 
 const COPY_PATH := "res://Save/copygame.tres"
+const SAVE_PATH := "res://Save/savegame.tres"
 
+var load_condition: bool = false
+
+func saveGame(player: CharacterBody2D) -> void:
+	var newData := SaveData.new()
+	on_save_capture(newData, player)
+	ResourceSaver.save(newData, SAVE_PATH)
+	
+func loadGame() -> Dictionary:
+	var returnDict: Dictionary
+	if not hasSave(SAVE_PATH):
+		push_warning('No save file found.')
+		return returnDict
+	var loadedData := ResourceLoader.load(SAVE_PATH) as SaveData
+	if loadedData == null:
+		push_error('Save file corrupted or invalid.')
+		return returnDict
+	returnDict["Room"] = loadedData.current_room
+	returnDict["Checkpoint"] = loadedData.player_checkpoint
+	return returnDict
+	
 func copyGame(player: CharacterBody2D) -> void:
 	var newData := CopyData.new()
 	on_copy_capture(newData, player)
 	ResourceSaver.save(newData, COPY_PATH)
-	print('Saved Game')
+	print('Copied Game')
 
 func pasteGame(player: CharacterBody2D) -> void:
-	if not hasSave():
+	if not hasSave(COPY_PATH):
 		push_warning('No save file found.')
 		return
 	var pastedData := ResourceLoader.load(COPY_PATH) as CopyData
@@ -23,10 +43,14 @@ func pasteGame(player: CharacterBody2D) -> void:
 		push_error('Save file corrupted or invalid.')
 		return
 	on_copy_dispense(pastedData, player)
-	print('Loaded Game')
+	print('Pasted Game')
 
-func hasSave() -> bool:
-	return FileAccess.file_exists(COPY_PATH)
+func hasSave(Path: String) -> bool:
+	return FileAccess.file_exists(Path)
+	
+func on_save_capture(data: SaveData, player: CharacterBody2D) -> void:
+	data.current_room = mainNode.current_room.scene_file_path
+	data.player_checkpoint = player.checkPoint
 	
 func on_copy_capture(data: CopyData, player: CharacterBody2D) -> void:
 	data.current_room = mainNode.current_room.scene_file_path
@@ -91,3 +115,9 @@ func load_room(saved_room: String) -> void:
 	mainNode.add_child(mainNode.current_room)
 	mainNode.setCameraLimits(mainNode.current_room.get_meta("Limits"))
 	
+func continueGame() -> void:
+	var loadData: Dictionary = loadGame()
+	if loadData.has("Room") and loadData.has("Checkpoint"):
+		mainNode.change_room(loadData["Room"])
+		mainNode.loadCheckpoint(loadData["Checkpoint"])
+		load_condition = false
