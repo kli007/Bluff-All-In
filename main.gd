@@ -4,6 +4,7 @@ extends Node
 @onready var projGroup: Node = $ProjectileGroup
 @onready var itemGroup: Node = $ItemGroup
 @onready var enemyGroup: Node = $EnemyGroup
+@onready var pauseScreen: MarginContainer = $PauseLayer/PauseMenu
 var current_room: Node2D
 var gameover_screen: Resource = preload("res://Menu/DeathMenu.tscn")
 
@@ -54,3 +55,8 @@ func switchToMenu(menu: Resource) -> void:
 func loadCheckpoint(checkpoint: Vector2) -> void:
 	player.global_position = checkpoint
 	player.checkPoint = checkpoint
+
+func pause() -> void:
+	pauseScreen.visible = true
+	get_tree().paused = true
+	

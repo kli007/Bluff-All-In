@@ -283,13 +283,14 @@ func movement(deltaTime: float) -> void:
 	if Input.is_action_just_pressed("Save Game"):
 		Global.copyGame(self)
 	
-	if Input.is_action_just_pressed("Load Game" ):
+	if Input.is_action_just_pressed("Load Game"):
 		Global.pasteGame(self)
+		
+	if Input.is_action_just_pressed("Pause Game"):
+		Global.mainNode.pause()
 		
 	if Input.is_action_just_pressed("DEBUG"):
 		toggleDEBUG()
-		#connect.activate()
-		
 
 func DEBUGMovement() -> void:
 	direction.x = Input.get_axis("Move_Left", "Move_Right")
@@ -303,7 +304,6 @@ func DEBUGMovement() -> void:
 		
 	if Input.is_action_just_pressed("DEBUG"):
 		toggleDEBUG()
-		
 
 func toggleDEBUG() -> void:
 	debugMode = !debugMode
@@ -342,5 +342,4 @@ func unique_hit(damageType: String, damagePos: Vector2) -> void:
 	switchState(State.HURT)
 	
 func death() -> void:
-	Global.saveGame(self)
 	Global.mainNode.switchToMenu(Global.mainNode.gameover_screen)

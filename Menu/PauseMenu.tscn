@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://hxsja4s2nxld"]
+
+[ext_resource type="Script" uid="uid://delpsyhr1asm4" path="res://Menu/pause_menu.gd" id="1_bg18o"]
+
+[node name="PauseMenu" type="MarginContainer" unique_id=1153887874]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+script = ExtResource("1_bg18o")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=227937499]
+layout_mode = 2
+color = Color(0, 0, 0, 0.27450982)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1335042841]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1610881772]
+layout_mode = 2
+theme_override_font_sizes/font_size = 200
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="Continue" type="Button" parent="VBoxContainer" unique_id=1927386775]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Continue"
+
+[node name="Exit" type="Button" parent="VBoxContainer" unique_id=1637061295]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Exit"
+
+[connection signal="pressed" from="VBoxContainer/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="VBoxContainer/Exit" to="." method="_on_exit_pressed"]
