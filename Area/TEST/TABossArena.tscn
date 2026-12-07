@@ -3,7 +3,6 @@
 [ext_resource type="TileSet" uid="uid://dq1dgd0mavw5c" path="res://Area/TEST/grassland.tres" id="1_oe6ff"]
 [ext_resource type="Script" uid="uid://cqftfuk4l2eag" path="res://Area/TEST/ta_boss_arena.gd" id="1_sfl71"]
 [ext_resource type="PackedScene" uid="uid://bfu6erksjquk6" path="res://Area/grapplePoint.tscn" id="2_sfl71"]
-[ext_resource type="PackedScene" uid="uid://bvkn86qm1oeip" path="res://Area/TEST/TAPlatform.tscn" id="4_sfl71"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sfl71"]
 size = Vector2(741.6538, 28)
@@ -55,9 +54,6 @@ position = Vector2(0, -200)
 
 [node name="GrapplePoint3" parent="GrapplePoints" unique_id=1447348246 instance=ExtResource("2_sfl71")]
 position = Vector2(-300, -200)
-
-[node name="TaPlatform" parent="." unique_id=409105782 instance=ExtResource("4_sfl71")]
-position = Vector2(0, 97)
 
 [connection signal="body_entered" from="PlayerDetect" to="." method="_on_player_detect_body_entered"]
 [connection signal="body_exited" from="PlayerPass" to="." method="_on_player_pass_body_exited"]

@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://dlhy3k1qvlvma" path="res://Enemy/flyingEnemy.tscn" id="4_3yxdn"]
 [ext_resource type="PackedScene" uid="uid://devhx31jekt6r" path="res://Area/TEST/TABossArena.tscn" id="4_4fbf1"]
 [ext_resource type="PackedScene" uid="uid://bmb2lm4erhdp2" path="res://Area/SoftCheckpoint.tscn" id="4_50dnj"]
+[ext_resource type="PackedScene" uid="uid://bvkn86qm1oeip" path="res://Area/TEST/TAPlatform.tscn" id="5_3yxdn"]
+[ext_resource type="PackedScene" uid="uid://bfu6erksjquk6" path="res://Area/grapplePoint.tscn" id="7_tpjwb"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4fbf1"]
 normal = Vector2(1, 0)
@@ -66,7 +68,7 @@ rotation = -3.1415927
 shape = SubResource("WorldBoundaryShape2D_4fbf1")
 
 [node name="TopBoundary" type="StaticBody2D" parent="Boundaries" unique_id=729634012]
-position = Vector2(0, -500)
+position = Vector2(0, -1812)
 collision_layer = 3
 collision_mask = 0
 
@@ -77,10 +79,61 @@ shape = SubResource("WorldBoundaryShape2D_4fbf1")
 [node name="Enemies" type="Node2D" parent="." unique_id=399572787]
 
 [node name="FlyingEnemy" parent="Enemies" unique_id=569175648 instance=ExtResource("4_3yxdn")]
-position = Vector2(219, -416)
+position = Vector2(195, -276)
 
 [node name="FlyingEnemy2" parent="Enemies" unique_id=1531438206 instance=ExtResource("4_3yxdn")]
-position = Vector2(-233, -72)
+position = Vector2(-192, -172)
+
+[node name="Platforms" type="Node2D" parent="." unique_id=1779100090]
+
+[node name="TaPlatform" parent="Platforms" unique_id=1342530708 instance=ExtResource("5_3yxdn")]
+position = Vector2(-50, -100)
+moving = true
+range = 300.0
+direction = -1.0
+
+[node name="TaPlatform2" parent="Platforms" unique_id=717665692 instance=ExtResource("5_3yxdn")]
+position = Vector2(100, -200)
+moving = true
+speed = 120.0
+range = 125.0
+
+[node name="TaPlatform3" parent="Platforms" unique_id=1153818775 instance=ExtResource("5_3yxdn")]
+position = Vector2(0, -300)
+range = 300.0
+direction = -1.0
+
+[node name="TaPlatform4" parent="Platforms" unique_id=1795904795 instance=ExtResource("5_3yxdn")]
+position = Vector2(0, -1230)
+range = 300.0
+direction = -1.0
 
 [node name="TaBossArena" parent="." unique_id=554417199 instance=ExtResource("4_4fbf1")]
-position = Vector2(3, -186)
+position = Vector2(0, -1400)
+
+[node name="SoftCheckpoint" parent="." unique_id=180677777 instance=ExtResource("4_50dnj")]
+position = Vector2(0, -1258)
+
+[node name="GrapplePoints" type="Node2D" parent="." unique_id=220720086]
+position = Vector2(0, -300)
+
+[node name="GrapplePoint7" parent="GrapplePoints" unique_id=759854418 instance=ExtResource("7_tpjwb")]
+position = Vector2(50, -900)
+
+[node name="GrapplePoint6" parent="GrapplePoints" unique_id=1893803021 instance=ExtResource("7_tpjwb")]
+position = Vector2(-100, -750)
+
+[node name="GrapplePoint5" parent="GrapplePoints" unique_id=433983603 instance=ExtResource("7_tpjwb")]
+position = Vector2(100, -600)
+
+[node name="GrapplePoint4" parent="GrapplePoints" unique_id=1171394898 instance=ExtResource("7_tpjwb")]
+position = Vector2(-100, -450)
+
+[node name="GrapplePoint3" parent="GrapplePoints" unique_id=2060788949 instance=ExtResource("7_tpjwb")]
+position = Vector2(100, -300)
+
+[node name="GrapplePoint2" parent="GrapplePoints" unique_id=1324759534 instance=ExtResource("7_tpjwb")]
+position = Vector2(-100, -150)
+
+[node name="GrapplePoint" parent="GrapplePoints" unique_id=1324367067 instance=ExtResource("7_tpjwb")]
+position = Vector2(0, -10)
