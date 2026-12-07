@@ -97,7 +97,7 @@ func chargePlayer() -> void:
 				hasPlayer = true
 				
 	if hasWall:
-		hitsWall()
+		hitsWall(true)
 	elif hasPlayer:
 		targetPlayer()
 	elif remaining_distance <= 0.0:
@@ -109,13 +109,11 @@ func switchIdle(placeHolder: State = State.LOOK) -> void:
 	stateTimer.start(1.0)
 	nextAction = placeHolder
 	
-func hitsWall() -> void:
-	
+func hitsWall(wall: bool) -> void:
 	animNode.stop(true)
 	conditionNode.play("HURT")
 	effectNode.play("STUN")
-	startRecoil(Vector2(-direction.x, 0), 150.0)
-	
+	if wall: startRecoil(Vector2(-direction.x, 0), 150.0)
 	nextAction = State.STUN
 	changeState()
 		
@@ -144,7 +142,10 @@ func _on_effects_player_animation_finished(anim_name: StringName) -> void:
 
 func unique_hit(damageType: String, damagePos: Vector2) -> void:
 	super.unique_hit(damageType, damagePos)
+	if CombatManager.ATTACKS[damageType]['damage'] >= 45.0:
+		hitsWall(false)
 	conditionNode.play("HURT")
+	
 	
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	pass

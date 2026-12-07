@@ -4,14 +4,11 @@
 
 [resource]
 script = ExtResource("1_mriwv")
-player_health = 10.0
-player_location = Vector2(-958, 32.499893)
-current_deck = ["DiamondsJ", "Hearts9", "SpadesJ", "Clubs3", "Clubs2", "Spades6", "ClubsJ", "ClubsQ", "Clubs6", "Diamonds10", "SpadesA", "Spades2", "Spades9", "DiamondsQ", "Diamonds8", "Spades7", "SpadesQ", "Clubs8", "HeartsK", "ClubsK", "HeartsJ", "HeartsQ", "Hearts10", "SpadesK", "Diamonds2", "Diamonds3", "Clubs10", "Clubs5", "Spades8", "Hearts4", "DiamondsK", "Hearts6", "Diamonds5", "Hearts7", "Clubs9", "Hearts8", "Diamonds7", "Diamonds4", "Spades4", "DiamondsA", "Hearts5", "Spades10", "Spades5", "ClubsA", "Diamonds6"]
+player_health = 24.0
+player_location = Vector2(266.90784, -1405.9733)
+current_deck = ["Clubs10", "Hearts7", "Hearts2", "Hearts5", "Hearts10", "DiamondsJ", "Diamonds3", "Clubs8", "Diamonds8", "HeartsK", "HeartsJ", "Hearts4", "DiamondsA", "SpadesJ", "Spades2", "Clubs6", "Clubs4", "Spades5", "DiamondsK", "Clubs5", "ClubsA", "Spades8", "ClubsJ", "ClubsQ", "Spades9", "DiamondsQ", "SpadesA", "Hearts6", "Hearts9", "Hearts8", "Clubs2", "SpadesQ", "Spades10", "Diamonds7", "SpadesK", "Diamonds10", "DiamondsQ", "Hearts7", "Diamonds8", "ClubsK", "Hearts3"]
 pend_cards = [{
-"rank": "2",
-"suit": "Hearts"
-}, {
-"rank": "4",
+"rank": "K",
 "suit": "Clubs"
 }, {
 "rank": "7",
@@ -20,18 +17,21 @@ pend_cards = [{
 "rank": "3",
 "suit": "Spades"
 }, {
+"rank": "9",
+"suit": "Clubs"
+}, {
+"rank": "2",
+"suit": "Diamonds"
+}, {
 "rank": "A",
 "suit": "Hearts"
 }, {
-"rank": "9",
+"rank": "5",
 "suit": "Diamonds"
-}, {
-"rank": "3",
-"suit": "Hearts"
 }]
 played_cards = [{
-"rank": "",
-"suit": ""
+"rank": "3",
+"suit": "Diamonds"
 }, {
 "rank": "",
 "suit": ""
@@ -45,20 +45,4 @@ played_cards = [{
 "rank": "",
 "suit": ""
 }]
-enemyGroup = [{
-"position": Vector2(319, 25.598032),
-"scene": "res://Enemy/chargerEnemy.tscn"
-}, {
-"position": Vector2(-372, 25.59375),
-"scene": "res://Enemy/chargerEnemy.tscn"
-}, {
-"position": Vector2(741, 24),
-"scene": "res://Enemy/flyingEnemy.tscn"
-}, {
-"position": Vector2(1041, 25),
-"scene": "res://Enemy/flyingEnemy.tscn"
-}, {
-"position": Vector2(-864, 19.998264),
-"scene": "res://Enemy/dummy.tscn"
-}]
-current_room = "res://Area/TEST/TestArea.tscn"
+current_room = "res://Area/TEST/TestArea2.tscn"
