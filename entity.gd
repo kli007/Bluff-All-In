@@ -63,7 +63,7 @@ func physics(delta: float) -> void:
 		friction = Global.default_air_friction
 	else:
 		friction = getGroundFriction()
-		#print(friction)
+		checkPlatform()
 	if not direction:
 		velocity.x = move_toward(velocity.x, 0, friction)
 	
@@ -206,6 +206,11 @@ func getGroundFriction() -> float:
 	elif "Friction" in collider:
 		result = collider.Friction
 	return result
+	
+func checkPlatform() -> void:
+	'var platform: Object = groundRay.get_collider()
+	if ("moving" in platform and platform.moving):
+		velocity.x += platform.velocityX'
 	
 func death() -> void:
 	pass

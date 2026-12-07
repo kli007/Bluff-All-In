@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bvkn86qm1oeip"]
 
+[ext_resource type="Script" uid="uid://oqiplmjtyflv" path="res://Area/TEST/ta_platform.gd" id="1_kal0y"]
 [ext_resource type="Texture2D" uid="uid://bfqk177yxclh6" path="res://Assets/TileMap/Terrain/Grassland_Terrain_47Tiles.png" id="1_wb5hi"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kal0y"]
@@ -58,9 +59,10 @@ sources/1 = SubResource("TileSetAtlasSource_kal0y")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5sqx0"]
 size = Vector2(48, 16)
 
-[node name="TaPlatform" type="StaticBody2D" unique_id=409105782]
+[node name="TaPlatform" type="AnimatableBody2D" unique_id=1342530708]
 collision_layer = 11
 collision_mask = 0
+script = ExtResource("1_kal0y")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=943225390]
 position = Vector2(-8, 0)

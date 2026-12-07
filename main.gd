@@ -13,7 +13,7 @@ func _enter_tree() -> void:
 	Global.playedNodes = get_node("HUD/UserUIControl/PlayedCards").get_children()
 	
 func _ready() -> void:
-	change_room("res://Area/TEST/TestArea2.tscn")
+	change_room("res://Area/TEST/TestArea.tscn")
 	
 func change_room(path: String) -> void:
 	freeALLGroups()
