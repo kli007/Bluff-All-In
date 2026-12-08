@@ -8,7 +8,7 @@ extends Entity
 @onready var baseCollisonLayer = collision_layer
 @onready var baseCollisonMask = collision_mask
 
-var land_sfx := preload("res://Assets/Sound/Selected SFX/FEETMisc_STEP-Boots on Grass_HY_PC-005.wav") 
+var land_sfx: Resource= preload("res://Assets/Sound/Selected SFX/FEETMisc_STEP-Boots on Grass_HY_PC-005.wav") 
 
 @export var currentAttack: String
 @export var airAction: Dictionary = {"Attack": true, "Dash": true, "Grapple": true, "Trick": true, "Jump": false}
@@ -296,6 +296,7 @@ func movement(deltaTime: float) -> void:
 				burnActive = false
 		elif CardData.checkSpace(Global.playedNodes) < MAX_PLAYED_CARDS:
 			animNode.play("SHOWDOWN")
+			effectNode.play("EXPLOSION")
 			deckNode.checkHand()
 			showdownPlayedCards()
 			switchState(State.SHOWDOWN)
@@ -360,6 +361,9 @@ func switchState(newState: State) -> void:
 			if is_on_floor():
 				audioNode.stream = land_sfx
 				audioNode.play()
+		State.DASH:
+			if velocity.y >= 0:
+				velocity.x = 0
 			
 func unique_hit(damageType: String, damagePos: Vector2) -> void:
 	super.unique_hit(damageType, damagePos)
