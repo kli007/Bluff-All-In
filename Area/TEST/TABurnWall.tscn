@@ -1,0 +1,47 @@
+[gd_scene format=4 uid="uid://dt7kvgplvaola"]
+
+[ext_resource type="Texture2D" uid="uid://bly4svmbhbw0o" path="res://Assets/TileMap/Terrain/Grassland_Terrain_BgdTiles.png" id="1_qwwrs"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_66nu5"]
+texture = ExtResource("1_qwwrs")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_5sqx0"]
+sources/0 = SubResource("TileSetAtlasSource_66nu5")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ybobt"]
+size = Vector2(48, 112)
+
+[node name="TaBurnWall" type="StaticBody2D" unique_id=681172725]
+collision_layer = 9
+collision_mask = 0
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=942484169]
+tile_map_data = PackedByteArray("AAD+//z/AAAAAAIAAAD+//3/AAAAAAMAAAD+//7/AAAAAAQAAAD+////AAAAAAMAAAD+/wAAAAAAAAQAAAD+/wEAAAAAAAMAAAD+/wIAAAAAAAQAAAD+/wMAAAAAAAUAAAD///3/AAABAAMAAAD///7/AAABAAQAAAAAAP3/AAACAAMAAAAAAP7/AAACAAQAAAD/////AAABAAMAAAD//wAAAAABAAQAAAAAAP//AAACAAMAAAAAAAAAAAACAAQAAAD//wEAAAABAAMAAAD//wIAAAABAAQAAAAAAAEAAAACAAMAAAAAAAIAAAACAAQAAAD///z/AAABAAIAAAAAAPz/AAACAAIAAAD//wMAAAABAAUAAAAAAAMAAAACAAUAAAABAPz/AAADAAIAAAABAP3/AAADAAMAAAABAP7/AAADAAQAAAABAP//AAADAAMAAAABAAAAAAADAAQAAAABAAEAAAADAAMAAAABAAIAAAADAAQAAAABAAMAAAADAAUAAAA=")
+tile_set = SubResource("TileSet_5sqx0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1358443269]
+shape = SubResource("RectangleShape2D_ybobt")

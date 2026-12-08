@@ -8,6 +8,8 @@ extends Entity
 @onready var baseCollisonLayer = collision_layer
 @onready var baseCollisonMask = collision_mask
 
+var land_sfx := preload("res://Assets/Sound/Selected SFX/FEETMisc_STEP-Boots on Grass_HY_PC-005.wav") 
+
 @export var currentAttack: String
 
 signal needMultiplier
@@ -40,8 +42,6 @@ enum State {ATTACK, DASH, GRAPPLE, JUMP, FALL, SLIDE, SHOWDOWN, TRICK, IDLE, HUR
 func _ready() -> void:
 	super._ready()
 	animNode = $AnimationPlayer
-	Global.data_capture.connect(on_save_capture)
-	Global.data_dispense.connect(on_save_dispense)
 	CombatManager.playerRecoil.connect(startRecoil)
 	setPendCard()
 	
@@ -68,7 +68,7 @@ func _physics_process(delta: float) -> void:
 		if is_on_floor():
 			airAction = true
 			if animNode.current_animation in ["Down_Attack", "Down_Attack_2", "SLIDE"]:
-				animNode.stop()
+				animNode.play("RESET")
 				switchState(State.IDLE)
 			if gravityCond:
 				activeJumps = MAX_JUMP_AVAILABLE
@@ -77,7 +77,7 @@ func checkAction() -> void:
 	match isActioning:
 		State.DASH:
 			direction.x = lastDirection.x
-			velocity.x = ceil(direction.x) * DASH_SPEED
+			velocity.x = signf(direction.x) * DASH_SPEED
 			gravityCond = false
 		State.JUMP:
 			if velocity.y < 0:
@@ -93,7 +93,8 @@ func checkAction() -> void:
 			velocity = Vector2.ZERO
 			helperCond = false
 		State.GRAPPLE:
-			helperCond = isStatus != STATUS.GRAPPLE
+			#helperCond = isStatus != STATUS.GRAPPLE
+			pass
 		State.SLIDE:
 			gScalar = WALL_SLIDE_MULT
 			airAction = true
@@ -166,6 +167,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "Down_Attack":
 		animNode.play("Down_Attack_2")
 		return
+	animNode.play("RESET")
 	switchState(State.IDLE)
 		
 func _on_combo_timer_timeout() -> void:
@@ -197,9 +199,9 @@ func movement(deltaTime: float) -> void:
 
 	if isActioning != State.DASH:
 		direction.x = Input.get_axis("Move_Left", "Move_Right")
-		lastDirection.y = Input.get_axis("Look_Up", "Look_Down")
+		lastDirection.y = signf(Input.get_axis("Look_Up", "Look_Down"))
 	if direction.x:
-		lastDirection.x = direction.x
+		lastDirection.x = signf(direction.x)
 		if isActioning == State.ATTACK:
 			velocity.x = move_toward(velocity.x, direction.x * attackSpeed, acceleration)
 		elif isActioning != State.DASH:
@@ -238,6 +240,7 @@ func movement(deltaTime: float) -> void:
 	
 	if Input.is_action_just_pressed("Trick") and isActioning in [State.IDLE, State.JUMP, State.FALL]:
 		if burnActive and (CardData.checkSpace(Global.playedNodes) < MAX_PLAYED_CARDS):
+			clearStatus()
 			BurnManager.mainManager("grap", self)
 			burnActive = false
 			animNode.play("GRAPPLE")
@@ -278,10 +281,13 @@ func movement(deltaTime: float) -> void:
 		healthNode.changeHealth(-1.0)
 		
 	if Input.is_action_just_pressed("Save Game"):
-		Global.saveGame()
+		Global.copyGame(self)
 	
-	if Input.is_action_just_pressed("Load Game" ):
-		Global.loadGame()
+	if Input.is_action_just_pressed("Load Game"):
+		Global.pasteGame(self)
+		
+	if Input.is_action_just_pressed("Pause Game"):
+		Global.mainNode.pause()
 		
 	if Input.is_action_just_pressed("DEBUG"):
 		toggleDEBUG()
@@ -298,7 +304,6 @@ func DEBUGMovement() -> void:
 		
 	if Input.is_action_just_pressed("DEBUG"):
 		toggleDEBUG()
-		
 
 func toggleDEBUG() -> void:
 	debugMode = !debugMode
@@ -326,29 +331,15 @@ func switchState(newState: State) -> void:
 			gScalar = 1.0
 		State.GRAPPLE:
 			grapple_signal.emit()
-	
-func on_save_capture(data: SaveData) -> void:
-	data.player_health = healthNode.health
-	data.player_location = global_position
-	data.player_projectiles = projNode.projectileCount
-	data.current_deck = deckNode.activeArray
-	data.pend_cards = CardData.exportCardList(Global.pendNodes)
-	data.played_cards = CardData.exportCardList(Global.playedNodes)
-	
-func on_save_dispense(data: SaveData) -> void:
-	healthNode.setHealth(data.player_health)
-	global_position = data.player_location
-	projNode.setProjectiles(data.player_projectiles)
-	deckNode.activeArray = data.current_deck
-	load_cards(data.pend_cards, Global.pendNodes)
-	load_cards(data.played_cards, Global.playedNodes)
-		
-func load_cards(cardArray: Array, cardNodes: Array) -> void:
-	CardData.removeCards(cardNodes)
-	for card in cardArray:
-		if card['rank'] != '' and card['suit'] != '':
-			CardData.setCards(card, cardNodes)
+		State.FALL:
+			if is_on_floor():
+				audioNode.stream = land_sfx
+				audioNode.play()
 			
 func unique_hit(damageType: String, damagePos: Vector2) -> void:
 	super.unique_hit(damageType, damagePos)
+	animNode.play("HURT")
 	switchState(State.HURT)
+	
+func death() -> void:
+	Global.mainNode.switchToMenu(Global.mainNode.gameover_screen)

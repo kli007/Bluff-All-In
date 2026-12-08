@@ -59,16 +59,17 @@ sources/1 = SubResource("TileSetAtlasSource_kal0y")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5sqx0"]
 size = Vector2(48, 16)
 
-[node name="TaPlatform" type="StaticBody2D" unique_id=409105782]
+[node name="TaPlatform" type="AnimatableBody2D" unique_id=1342530708]
 collision_layer = 11
 collision_mask = 0
 script = ExtResource("1_kal0y")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=943225390]
-tile_map_data = PackedByteArray(0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 3, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0)
+position = Vector2(-8, 0)
+tile_map_data = PackedByteArray(0, 0, 1, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 255, 255, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0)
 tile_set = SubResource("TileSet_5sqx0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1832933241]
-position = Vector2(40, 8)
+position = Vector2(0, 8)
 shape = SubResource("RectangleShape2D_5sqx0")
 one_way_collision = true

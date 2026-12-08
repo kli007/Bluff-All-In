@@ -1,0 +1,139 @@
+[gd_scene format=4 uid="uid://dm0k0frfk2y85"]
+
+[ext_resource type="PackedScene" uid="uid://c6sfcrlit8anc" path="res://Area/Killzone.tscn" id="1_4fbf1"]
+[ext_resource type="TileSet" uid="uid://dq1dgd0mavw5c" path="res://Area/TEST/grassland.tres" id="1_50dnj"]
+[ext_resource type="PackedScene" uid="uid://dlhy3k1qvlvma" path="res://Enemy/flyingEnemy.tscn" id="4_3yxdn"]
+[ext_resource type="PackedScene" uid="uid://devhx31jekt6r" path="res://Area/TEST/TABossArena.tscn" id="4_4fbf1"]
+[ext_resource type="PackedScene" uid="uid://bmb2lm4erhdp2" path="res://Area/SoftCheckpoint.tscn" id="4_50dnj"]
+[ext_resource type="PackedScene" uid="uid://bvkn86qm1oeip" path="res://Area/TEST/TAPlatform.tscn" id="5_3yxdn"]
+[ext_resource type="PackedScene" uid="uid://bfu6erksjquk6" path="res://Area/grapplePoint.tscn" id="7_tpjwb"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4fbf1"]
+normal = Vector2(1, 0)
+distance = 2.0
+
+[node name="TestArea2" type="Node2D" unique_id=1991167928]
+metadata/Limits = {
+"Bottom": 120,
+"Left": -750,
+"Right": 750,
+"Top": -9999999999
+}
+metadata/_edit_horizontal_guides_ = [108.0]
+
+[node name="KillzoneSensor" parent="." unique_id=188571064 instance=ExtResource("1_4fbf1")]
+visible = false
+position = Vector2(19, 120)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=145640936]
+tile_map_data = PackedByteArray("AAD9/wAAAAABAAAAAAD+/wAAAAABAAAAAAD//wAAAAABAAAAAAAAAAAAAAABAAAAAAABAAAAAAABAAAAAAACAAAAAAABAAAAAAADAAAAAAABAAAAAAAEAAAAAAABAAAAAAAFAAAAAAABAAAAAAAGAAAAAAABAAAAAAAHAAAAAAABAAAAAAAIAAAAAAABAAAAAAAJAAAAAAABAAAAAAAKAAAAAAABAAAAAAALAAAAAAABAAAAAAD1/wAAAAABAAAAAAD2/wAAAAABAAAAAAD3/wAAAAABAAAAAAD4/wAAAAABAAAAAAD5/wAAAAABAAAAAAD6/wAAAAABAAAAAAD7/wAAAAABAAAAAAD8/wAAAAABAAAAAAAMAAAAAAACAAAAAAD0/wAAAAAAAAAAAAD0/wEAAAAAAAEAAAD0/wIAAAAAAAEAAAD0/wMAAAAAAAEAAAD0/wQAAAAAAAEAAAD0/wUAAAAAAAEAAAD0/wYAAAAAAAEAAAAMAAEAAAACAAEAAAAMAAIAAAACAAEAAAAMAAMAAAACAAEAAAAMAAQAAAACAAEAAAAMAAUAAAACAAEAAAD1/wEAAAABAAEAAAD2/wEAAAABAAEAAAD3/wEAAAABAAEAAAD4/wEAAAABAAEAAAD5/wEAAAABAAEAAAD6/wEAAAABAAEAAAD7/wEAAAABAAEAAAD7/wIAAAABAAEAAAD8/wIAAAABAAEAAAD9/wIAAAABAAEAAAD+/wIAAAABAAEAAAD//wIAAAABAAEAAAAAAAIAAAABAAEAAAABAAIAAAABAAEAAAACAAIAAAABAAEAAAADAAIAAAABAAEAAAD1/wIAAAABAAEAAAD2/wIAAAABAAEAAAD3/wIAAAABAAEAAAD4/wIAAAABAAEAAAD5/wIAAAABAAEAAAD6/wIAAAABAAEAAAD+/wMAAAABAAEAAAD//wMAAAABAAEAAAAAAAMAAAABAAEAAAABAAMAAAABAAEAAAACAAMAAAABAAEAAAADAAMAAAABAAEAAAAEAAMAAAABAAEAAAAFAAMAAAABAAEAAAAFAAIAAAABAAEAAAAFAAEAAAABAAEAAAAEAAEAAAABAAEAAAADAAEAAAABAAEAAAACAAEAAAABAAEAAAABAAEAAAABAAEAAAAAAAEAAAABAAEAAAD//wEAAAABAAEAAAD+/wEAAAABAAEAAAD9/wEAAAABAAEAAAD8/wEAAAABAAEAAAAEAAIAAAABAAEAAAAGAAEAAAABAAEAAAAGAAIAAAABAAEAAAAGAAMAAAABAAEAAAAGAAQAAAABAAEAAAAFAAQAAAABAAEAAAAEAAQAAAABAAEAAAADAAQAAAABAAEAAAACAAQAAAABAAEAAAABAAQAAAABAAEAAAAAAAQAAAABAAEAAAD//wQAAAABAAEAAAD+/wQAAAABAAEAAAD9/wQAAAABAAEAAAD9/wMAAAABAAEAAAD8/wMAAAABAAEAAAD7/wMAAAABAAEAAAD6/wMAAAABAAEAAAD5/wMAAAABAAEAAAD4/wMAAAABAAEAAAD3/wMAAAABAAEAAAD2/wMAAAABAAEAAAD1/wMAAAABAAEAAAD1/wQAAAABAAEAAAD1/wUAAAABAAEAAAD1/wYAAAABAAEAAAD2/wYAAAABAAEAAAD2/wUAAAABAAEAAAD2/wQAAAABAAEAAAD3/wQAAAABAAEAAAD3/wUAAAABAAEAAAD3/wYAAAABAAEAAAD4/wYAAAABAAEAAAD4/wUAAAABAAEAAAD4/wQAAAABAAEAAAD5/wQAAAABAAEAAAD5/wUAAAABAAEAAAD5/wYAAAABAAEAAAD6/wYAAAABAAEAAAD6/wUAAAABAAEAAAD6/wQAAAABAAEAAAD7/wQAAAABAAEAAAD7/wUAAAABAAEAAAD7/wYAAAABAAEAAAD8/wYAAAABAAEAAAD8/wUAAAABAAEAAAD8/wQAAAABAAEAAAD9/wUAAAABAAEAAAD9/wYAAAABAAEAAAD+/wYAAAABAAEAAAD+/wUAAAABAAEAAAD//wUAAAABAAEAAAD//wYAAAABAAEAAAAAAAYAAAABAAEAAAAAAAUAAAABAAEAAAABAAUAAAABAAEAAAABAAYAAAABAAEAAAACAAYAAAABAAEAAAACAAUAAAABAAEAAAADAAUAAAABAAEAAAADAAYAAAABAAEAAAAEAAYAAAABAAEAAAAEAAUAAAABAAEAAAAFAAUAAAABAAEAAAAFAAYAAAABAAEAAAAGAAYAAAABAAEAAAAGAAUAAAABAAEAAAAHAAUAAAABAAEAAAAHAAQAAAABAAEAAAAHAAMAAAABAAEAAAAHAAIAAAABAAEAAAAHAAEAAAABAAEAAAAIAAEAAAABAAEAAAAIAAIAAAABAAEAAAAIAAMAAAABAAEAAAAIAAQAAAABAAEAAAAIAAUAAAABAAEAAAAIAAYAAAABAAEAAAAHAAYAAAABAAEAAAAJAAYAAAABAAEAAAAJAAUAAAABAAEAAAAJAAQAAAABAAEAAAAJAAMAAAABAAEAAAAJAAIAAAABAAEAAAAJAAEAAAABAAEAAAAKAAEAAAABAAEAAAAKAAIAAAABAAEAAAAKAAMAAAABAAEAAAAKAAQAAAABAAEAAAAKAAUAAAABAAEAAAAKAAYAAAABAAEAAAALAAYAAAABAAEAAAALAAUAAAABAAEAAAALAAQAAAABAAEAAAALAAMAAAABAAEAAAALAAIAAAABAAEAAAALAAEAAAABAAEAAAAMAAYAAAACAAEAAAA=")
+tile_set = ExtResource("1_50dnj")
+metadata/Limits = {
+"Bottom": 0,
+"Left": 0,
+"Right": 0,
+"Top": 0
+}
+
+[node name="PlayerSpawn" parent="." unique_id=1711238018 instance=ExtResource("4_50dnj")]
+visible = false
+position = Vector2(1, -29)
+
+[node name="Boundaries" type="Node2D" parent="." unique_id=1642356763]
+
+[node name="LeftBoundary" type="StaticBody2D" parent="Boundaries" unique_id=768584601]
+position = Vector2(-750, 0)
+collision_layer = 3
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/LeftBoundary" unique_id=1242878674]
+shape = SubResource("WorldBoundaryShape2D_4fbf1")
+
+[node name="BottomBoundary" type="StaticBody2D" parent="Boundaries" unique_id=740742096]
+position = Vector2(0, 200)
+collision_layer = 3
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/BottomBoundary" unique_id=2076948904]
+rotation = -1.5707964
+shape = SubResource("WorldBoundaryShape2D_4fbf1")
+
+[node name="RightBoundary" type="StaticBody2D" parent="Boundaries" unique_id=1596709109]
+position = Vector2(750, 0)
+collision_layer = 3
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/RightBoundary" unique_id=2134676299]
+rotation = -3.1415927
+shape = SubResource("WorldBoundaryShape2D_4fbf1")
+
+[node name="TopBoundary" type="StaticBody2D" parent="Boundaries" unique_id=729634012]
+position = Vector2(0, -1812)
+collision_layer = 3
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries/TopBoundary" unique_id=774855447]
+rotation = -4.712389
+shape = SubResource("WorldBoundaryShape2D_4fbf1")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=399572787]
+
+[node name="FlyingEnemy" parent="Enemies" unique_id=569175648 instance=ExtResource("4_3yxdn")]
+position = Vector2(195, -276)
+
+[node name="FlyingEnemy2" parent="Enemies" unique_id=1531438206 instance=ExtResource("4_3yxdn")]
+position = Vector2(-192, -172)
+
+[node name="Platforms" type="Node2D" parent="." unique_id=1779100090]
+
+[node name="TaPlatform" parent="Platforms" unique_id=1342530708 instance=ExtResource("5_3yxdn")]
+position = Vector2(-50, -100)
+moving = true
+range = 300.0
+direction = -1.0
+
+[node name="TaPlatform2" parent="Platforms" unique_id=717665692 instance=ExtResource("5_3yxdn")]
+position = Vector2(100, -200)
+moving = true
+speed = 120.0
+range = 125.0
+
+[node name="TaPlatform3" parent="Platforms" unique_id=1153818775 instance=ExtResource("5_3yxdn")]
+position = Vector2(0, -300)
+range = 300.0
+direction = -1.0
+
+[node name="TaPlatform4" parent="Platforms" unique_id=1795904795 instance=ExtResource("5_3yxdn")]
+position = Vector2(0, -1230)
+range = 300.0
+direction = -1.0
+
+[node name="TaBossArena" parent="." unique_id=554417199 instance=ExtResource("4_4fbf1")]
+position = Vector2(0, -1400)
+
+[node name="SoftCheckpoint" parent="." unique_id=180677777 instance=ExtResource("4_50dnj")]
+position = Vector2(0, -1258)
+
+[node name="GrapplePoints" type="Node2D" parent="." unique_id=220720086]
+position = Vector2(0, -300)
+
+[node name="GrapplePoint7" parent="GrapplePoints" unique_id=759854418 instance=ExtResource("7_tpjwb")]
+position = Vector2(50, -900)
+
+[node name="GrapplePoint6" parent="GrapplePoints" unique_id=1893803021 instance=ExtResource("7_tpjwb")]
+position = Vector2(-100, -750)
+
+[node name="GrapplePoint5" parent="GrapplePoints" unique_id=433983603 instance=ExtResource("7_tpjwb")]
+position = Vector2(100, -600)
+
+[node name="GrapplePoint4" parent="GrapplePoints" unique_id=1171394898 instance=ExtResource("7_tpjwb")]
+position = Vector2(-100, -450)
+
+[node name="GrapplePoint3" parent="GrapplePoints" unique_id=2060788949 instance=ExtResource("7_tpjwb")]
+position = Vector2(100, -300)
+
+[node name="GrapplePoint2" parent="GrapplePoints" unique_id=1324759534 instance=ExtResource("7_tpjwb")]
+position = Vector2(-100, -150)
+
+[node name="GrapplePoint" parent="GrapplePoints" unique_id=1324367067 instance=ExtResource("7_tpjwb")]
+position = Vector2(0, -10)

@@ -97,6 +97,7 @@ func shootProj() -> void:
 	direction = global_position.direction_to(targetBody.global_position)
 	new_projectile.global_position = global_position
 	new_projectile.lock_on_to_player(direction, self)
+	healthNode.health_empty.connect(new_projectile.queue_free)
 	Proj.call_deferred("add_child", new_projectile)
 
 func switchIdle(placeHolder: State = State.LOOK) -> void:

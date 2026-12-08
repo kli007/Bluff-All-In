@@ -4,44 +4,5 @@
 
 [resource]
 script = ExtResource("1_seo37")
-player_health = 94.0
-player_location = Vector2(544.2368, 36.925243)
-current_deck = ["Hearts4", "Spades4", "ClubsK", "Hearts5", "Spades6", "Clubs10", "ClubsA", "Clubs7", "SpadesK", "Clubs3", "DiamondsK", "HeartsQ", "Clubs9", "Hearts10", "Clubs8", "HeartsK", "Diamonds8", "Diamonds5", "Clubs2", "ClubsQ", "Hearts3", "Clubs4", "Clubs5", "Hearts9", "Hearts7", "Diamonds10", "Spades10", "Spades3", "Spades8", "Diamonds7", "SpadesA", "DiamondsA", "Diamonds4", "Spades2", "Diamonds6", "Spades7", "Spades5", "DiamondsJ", "Hearts2", "DiamondsQ"]
-pend_cards = [{
-"rank": "6",
-"suit": "Clubs"
-}, {
-"rank": "2",
-"suit": "Diamonds"
-}, {
-"rank": "J",
-"suit": "Hearts"
-}, {
-"rank": "3",
-"suit": "Diamonds"
-}, {
-"rank": "9",
-"suit": "Spades"
-}, {
-"rank": "6",
-"suit": "Hearts"
-}, {
-"rank": "8",
-"suit": "Hearts"
-}]
-played_cards = [{
-"rank": "Q",
-"suit": "Spades"
-}, {
-"rank": "9",
-"suit": "Diamonds"
-}, {
-"rank": "A",
-"suit": "Hearts"
-}, {
-"rank": "J",
-"suit": "Clubs"
-}, {
-"rank": "J",
-"suit": "Spades"
-}]
+current_room = "res://Area/TEST/TestArea2.tscn"
+player_checkpoint = Vector2(0, -1258)

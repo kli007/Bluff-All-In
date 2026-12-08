@@ -17,7 +17,7 @@ func _physics_process(delta: float) -> void:
 	position += direction * SPEED * delta
 
 func lock_on_to_player(player_dir: Vector2, playerNode:Node2D, projectileNode:Node) -> void:
-	direction = player_dir
+	direction = Vector2(signf(player_dir.x), signf(player_dir.y)).normalized()
 	player = playerNode
 	projNode = projectileNode
 	CombatManager.recoilBody("Player_Projectile", -direction, RECOIL)

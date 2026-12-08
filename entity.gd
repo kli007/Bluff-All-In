@@ -1,6 +1,7 @@
 class_name Entity
 extends CharacterBody2D
 
+@onready var conditionNode: AnimationPlayer = $ConditionPlayer
 @onready var effectNode: AnimationPlayer = $EffectsPlayer
 @onready var animNode: AnimationPlayer
 @onready var healthNode: Node = $HealthManager
@@ -8,7 +9,9 @@ extends CharacterBody2D
 @onready var visNode: Node2D = $VisualManager
 @onready var groundRay: RayCast2D = $GroundRay
 @onready var collision: CollisionShape2D = $Collision
-@onready var spawnLocation: Vector2 = global_position
+@onready var audioNode: AudioStreamPlayer2D = $AudioPlayer
+@onready var checkPoint: Vector2 = global_position
+@onready var anchor: Marker2D = $VisualManager/BodyAnchor
 
 @export var speed: float
 @export var acceleration: float
@@ -21,6 +24,7 @@ extends CharacterBody2D
 @export var spike_mult: float = 2
 @export var normal_g: float = 1.0
 @export var canGrapple: bool = true
+@export var canDrag: bool = true
 @export var priorityGrapple: bool = false
 @export var can_move = true
 
@@ -56,9 +60,10 @@ func physics(delta: float) -> void:
 	var friction: float
 	if not is_on_floor():
 		velocity += get_gravity() * delta * gScalar
-		friction = Global.air_friction
-	elif groundRay.is_colliding() and "friction" in groundRay.get_collider():
-		friction = groundRay.get_collider().friction
+		friction = Global.default_air_friction
+	else:
+		friction = getGroundFriction()
+		checkPlatform()
 	if not direction:
 		velocity.x = move_toward(velocity.x, 0, friction)
 	
@@ -91,24 +96,26 @@ func checkStatus(delta: float) -> void:
 func moveHelper() -> void:
 	flip_sprite()
 	move_and_slide()
-	effect_control()
+	condition_control()
 	
-func effect_control() -> void:
-	if not effectNode.is_playing():
-		if healthNode.isInvincible:
-			effectNode.play("Invincible")
+func condition_control() -> void:
+	if conditionNode.is_playing():
+		return
+	if healthNode.isInvincible:
+		conditionNode.play("Invincible")
+	elif conditionNode.assigned_animation != "RESET":
+		conditionNode.play("RESET")
 	
 func flip_sprite() -> void:
 	if direction.x < 0:
 		visNode.scale.x = -1
 	if direction.x > 0:
 		visNode.scale.x = 1
+	collision.global_position = anchor.global_position
 		
 func takeDamage(damage: float, damageType: String, damagePos: Vector2, origin: CharacterBody2D) -> void:
 	var knockback: Vector2 = CombatManager.ATTACKS[damageType]['knockback']
 	if healthNode.takeHit(-damage, damageType):
-		if animNode:
-			animNode.play("HURT")
 		takeKnockback(knockback, damagePos, origin)
 		unique_hit(damageType, damagePos)
 		
@@ -122,7 +129,7 @@ func takeKnockback(knockForce: Vector2, damagePos: Vector2, origin: CharacterBod
 		statusVelocity = offset.normalized() * knockForce.x
 		statusTimer.start(0.2)
 		isStatus = STATUS.KNOCKBACK
-	elif knockForce.y != 0.0:
+	elif knockForce.y != 0.0 and canDrag:
 		clearStatus()
 		dragBody = origin
 		isStatus = STATUS.DRAG
@@ -185,6 +192,26 @@ func respawn(new_location: Vector2) -> void:
 	global_position = new_location
 	healthNode.resetAllValues()
 	
+func getGroundFriction() -> float:
+	var result: float = Global.default_ground_friction 
+	if not groundRay.is_colliding():
+		return result
+	var collider: Object = groundRay.get_collider()
+	if collider is TileMapLayer:
+		var point: Vector2 = groundRay.get_collision_point() - groundRay.get_collision_normal()
+		var coords: Vector2i = collider.local_to_map(collider.to_local(point))
+		var data: TileData = collider.get_cell_tile_data(coords)
+		if data:
+			result = data.get_custom_data("Friction")
+	elif "Friction" in collider:
+		result = collider.Friction
+	return result
+	
+func checkPlatform() -> void:
+	'var platform: Object = groundRay.get_collider()
+	if ("moving" in platform and platform.moving):
+		velocity.x += platform.velocityX'
+	
 func death() -> void:
 	pass
 	
@@ -205,3 +232,9 @@ func movement(delta: float) -> void:
 	
 func hoverMovement(delta: float) -> void:
 	pass
+
+func _on_effects_player_animation_finished(anim_name: StringName) -> void:
+	pass # Replace with function body.
+
+func _on_condition_player_animation_finished(anim_name: StringName) -> void:
+	pass # Replace with function body.

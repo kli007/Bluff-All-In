@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="CopyData" format=3]
+
+[ext_resource type="Script" path="res://Save/copy_data.gd" id="1_mriwv"]
+
+[resource]
+script = ExtResource("1_mriwv")
+player_health = 24.0
+player_location = Vector2(266.90784, -1405.9733)
+current_deck = ["Clubs10", "Hearts7", "Hearts2", "Hearts5", "Hearts10", "DiamondsJ", "Diamonds3", "Clubs8", "Diamonds8", "HeartsK", "HeartsJ", "Hearts4", "DiamondsA", "SpadesJ", "Spades2", "Clubs6", "Clubs4", "Spades5", "DiamondsK", "Clubs5", "ClubsA", "Spades8", "ClubsJ", "ClubsQ", "Spades9", "DiamondsQ", "SpadesA", "Hearts6", "Hearts9", "Hearts8", "Clubs2", "SpadesQ", "Spades10", "Diamonds7", "SpadesK", "Diamonds10", "DiamondsQ", "Hearts7", "Diamonds8", "ClubsK", "Hearts3"]
+pend_cards = [{
+"rank": "K",
+"suit": "Clubs"
+}, {
+"rank": "7",
+"suit": "Clubs"
+}, {
+"rank": "3",
+"suit": "Spades"
+}, {
+"rank": "9",
+"suit": "Clubs"
+}, {
+"rank": "2",
+"suit": "Diamonds"
+}, {
+"rank": "A",
+"suit": "Hearts"
+}, {
+"rank": "5",
+"suit": "Diamonds"
+}]
+played_cards = [{
+"rank": "3",
+"suit": "Diamonds"
+}, {
+"rank": "",
+"suit": ""
+}, {
+"rank": "",
+"suit": ""
+}, {
+"rank": "",
+"suit": ""
+}, {
+"rank": "",
+"suit": ""
+}]
+current_room = "res://Area/TEST/TestArea2.tscn"

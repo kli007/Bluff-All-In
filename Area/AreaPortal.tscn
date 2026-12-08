@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://br0lluuyffa54"]
+
+[ext_resource type="Script" uid="uid://cmcj5gsslb5g6" path="res://Area/area_portal.gd" id="1_1ja0v"]
+[ext_resource type="Texture2D" uid="uid://22g1t3qk1gvl" path="res://Assets/TileMap/Props/Dimensional_Portal.png" id="1_edbxs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ja0v"]
+atlas = ExtResource("1_edbxs")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6xq6w"]
+atlas = ExtResource("1_edbxs")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_utwjq"]
+atlas = ExtResource("1_edbxs")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tn3bj"]
+atlas = ExtResource("1_edbxs")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlreu"]
+atlas = ExtResource("1_edbxs")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a1i56"]
+atlas = ExtResource("1_edbxs")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ptm0p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ja0v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6xq6w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_utwjq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tn3bj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nlreu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a1i56")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wfklh"]
+size = Vector2(20, 30)
+
+[node name="AreaPortal" type="Area2D" unique_id=1314676127]
+visible = false
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("1_1ja0v")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1459729943]
+sprite_frames = SubResource("SpriteFrames_ptm0p")
+frame_progress = 0.004098153
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=913758970]
+shape = SubResource("RectangleShape2D_wfklh")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
