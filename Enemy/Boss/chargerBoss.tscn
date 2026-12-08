@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b52ddwuv0jjm6" path="res://Assets/Sprite/Enemy/chargeEnemy.png" id="3_npswt"]
 [ext_resource type="AudioStream" uid="uid://crm1aj7xw1je8" path="res://Assets/Sound/Selected SFX/DSGNMisc_MELEE-Sword Slash_HY_PC-003.wav" id="4_3a1wd"]
 [ext_resource type="AudioStream" uid="uid://b12byry87omnh" path="res://Assets/Sound/Selected SFX/FGHTImpt_HIT-Strong Smack_HY_PC-005.wav" id="4_c7txt"]
-[ext_resource type="Shader" uid="uid://cl6gsa4b0tp7e" path="res://Shader/flash.gdshader" id="5_jqcdw"]
+[ext_resource type="Shader" uid="uid://cl6gsa4b0tp7e" path="res://Assets/Shader/flash.gdshader" id="5_jqcdw"]
 [ext_resource type="Texture2D" uid="uid://bgkb4j467icg2" path="res://Assets/Sprite/Effects/fx-stun.png" id="6_w5hry"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_heqot"]

@@ -37,7 +37,7 @@ const WALL_JUMP_PUSHBACK: float = 200.0
 const WALL_SLIDE_MULT: float = 0.1
 const DASH_SPEED: float = 600.0
 
-enum State {ATTACK, DASH, GRAPPLE, JUMP, FALL, SLIDE, SHOWDOWN, TRICK, IDLE, HURT}
+enum State {ATTACK, DASH, GRAPPLE, JUMP, FALL, SLIDE, SHOWDOWN, TRICK, IDLE, HURT, DEATH}
 
 func _ready() -> void:
 	super._ready()
@@ -297,6 +297,8 @@ func movement(deltaTime: float) -> void:
 		toggleDEBUG()
 
 func DEBUGMovement() -> void:
+	if animNode.current_animation == "Death": 
+		return
 	direction.x = Input.get_axis("Move_Left", "Move_Right")
 	direction.y = Input.get_axis("Look_Up", "Look_Down")
 	if direction:
@@ -339,6 +341,8 @@ func switchState(newState: State) -> void:
 			if is_on_floor():
 				audioNode.stream = land_sfx
 				audioNode.play()
+		State.DEATH:
+			velocity = Vector2.ZERO
 			
 func unique_hit(damageType: String, damagePos: Vector2) -> void:
 	super.unique_hit(damageType, damagePos)
@@ -346,4 +350,8 @@ func unique_hit(damageType: String, damagePos: Vector2) -> void:
 	switchState(State.HURT)
 	
 func death() -> void:
+	switchState(State.DEATH)
+	animNode.play("Death")
+
+func switchGO() -> void:
 	Global.mainNode.switchToMenu(Global.mainNode.gameover_screen)
