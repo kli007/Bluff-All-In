@@ -11,13 +11,13 @@ extends Entity
 var land_sfx := preload("res://Assets/Sound/Selected SFX/FEETMisc_STEP-Boots on Grass_HY_PC-005.wav") 
 
 @export var currentAttack: String
+@export var airAction: Dictionary = {"Attack": true, "Dash": true, "Grapple": true, "Trick": true, "Jump": false}
 
 signal needMultiplier
 
 var burnActive: bool = false
-var activeJumps: int = 3
 var attackSpeed: float = 75.0
-var airAction: bool
+#var airAction: bool
 var isActioning: State = State.IDLE
 var launchVelocity: float = -500.0
 var spikeVelocity: float = 500.0
@@ -66,12 +66,14 @@ func _physics_process(delta: float) -> void:
 		elif not is_on_wall() and isActioning == State.SLIDE:
 			switchState(State.IDLE)
 		if is_on_floor():
-			airAction = true
+			for key in airAction:
+				airAction[key] = true
 			if animNode.current_animation in ["Down_Attack", "Down_Attack_2", "SLIDE"]:
 				animNode.play("RESET")
 				switchState(State.IDLE)
 			if gravityCond:
-				activeJumps = MAX_JUMP_AVAILABLE
+				pass
+				#activeJumps = MAX_JUMP_AVAILABLE
 			
 func checkAction() -> void:
 	match isActioning:
@@ -97,7 +99,8 @@ func checkAction() -> void:
 			pass
 		State.SLIDE:
 			gScalar = WALL_SLIDE_MULT
-			airAction = true
+			for key in airAction:
+				airAction[key] = true
 		State.ATTACK:
 			gravityCond = false
 		State.IDLE:
@@ -109,6 +112,8 @@ func checkAction() -> void:
 				animNode.play('MOVE')
 			else:
 				animNode.play('IDLE')
+		State.DEATH:
+			velocity = Vector2.ZERO
 
 func setPendCard() -> void:
 	while CardData.checkSpace(Global.pendNodes) and not deckNode.checkDeck():
@@ -126,27 +131,31 @@ func showdownPlayedCards() -> void:
 	needMultiplier.emit()
 	CardData.removeCards(Global.playedNodes)
 	
-func slash_combo() -> void:
+func slash_combo() -> String:
+	var returnAttack: String = ""
 	if not is_on_floor():
-		airAction = false
-		if currentAttack == "A_Attack_1":
-			animNode.play("A_Attack_2")
-		else:
-			animNode.play("A_Attack_1")
+		if airAction["Attack"]:
+			airAction["Attack"] = false
+			if currentAttack == "A_Attack_1":
+				returnAttack = "A_Attack_2"
+			else:
+				returnAttack = "A_Attack_1"
 	else:
 		if currentAttack == "G_Attack_2":
-			animNode.play("G_Attack_3")
+			returnAttack = "G_Attack_3"
 		elif currentAttack == "G_Attack_1":
-			animNode.play("G_Attack_2")
+			returnAttack = "G_Attack_2"
 		else:
-			animNode.play("G_Attack_1")
-	comboTime.start()
+			returnAttack = "G_Attack_1"
+	if returnAttack != "":
+		comboTime.start()
+	return returnAttack
 	
 func drag(attack: String) -> void:
 	match attack:
 		"Launcher":
 			velocity.y = launchVelocity
-			airAction = false
+			airAction["Attack"] = false
 		"Spike":
 			clearStatus()
 			velocity.y = spikeVelocity
@@ -217,10 +226,11 @@ func movement(deltaTime: float) -> void:
 			var wall_normal: Vector2 = get_wall_normal()
 			velocity.y = WALL_JUMP_VELOCITY
 			velocity.x = WALL_JUMP_PUSHBACK * wall_normal.x
-		elif activeJumps > 0:
+		elif is_on_floor() or is_on_wall():
 			velocity.y = jump_velocity
+		'elif activeJumps > 0:
 			activeJumps -= 1
-			airAction = true
+			#airAction["Attack"] = true'
 		
 	if Input.is_action_just_pressed("Delete"):
 		deckNode.deleteDeck()
@@ -229,31 +239,38 @@ func movement(deltaTime: float) -> void:
 	isActioning in [State.IDLE, State.DASH, State.JUMP, State.FALL] and
 	animNode.current_animation != "BURN_DASH"):
 		if CardData.checkSpace(Global.playedNodes) and CardData.checkSpace(Global.pendNodes) < MAX_PEND_CARDS:
+			var nextAttack: String
 			if isActioning == State.DASH:
-				animNode.play("G_Attack_1")
-			if lastDirection.y < 0.0 and airAction:
-				animNode.play("Up_Attack")
+				nextAttack = "G_Attack_1"
+			if lastDirection.y < 0.0 and airAction["Attack"]:
+				nextAttack = "Up_Attack"
 			elif lastDirection.y > 0.0 and not is_on_floor():
-				animNode.play("Down_Attack")
+				nextAttack = "Down_Attack"
 			else:
-				slash_combo()
-			switchState(State.ATTACK)
+				nextAttack = slash_combo()
+			if nextAttack != "":
+				animNode.play(nextAttack)
+				switchState(State.ATTACK)
 					
 	
 	if Input.is_action_just_pressed("Trick") and isActioning in [State.IDLE, State.JUMP, State.FALL]:
 		if burnActive and (CardData.checkSpace(Global.playedNodes) < MAX_PLAYED_CARDS):
-			clearStatus()
-			BurnManager.mainManager("grap", self)
-			burnActive = false
-			animNode.play("GRAPPLE")
-			switchState(State.GRAPPLE)
-			if isStatus != STATUS.GRAPPLE:
-				startHovering()
+			if is_on_floor() or airAction["Grapple"]:
+				airAction["Grapple"] = false
+				clearStatus()
+				BurnManager.mainManager("grap", self)
+				burnActive = false
+				animNode.play("GRAPPLE")
+				switchState(State.GRAPPLE)
+				if isStatus != STATUS.GRAPPLE:
+					startHovering()
 		elif ((CardData.checkSpace(Global.pendNodes) < MAX_PEND_CARDS and 
 		CardData.checkSpace(Global.playedNodes) > 0) or projNode.projectileLanded < projNode.MAX_PROJ_LAND):
-			projNode.create_projectile(self, lastDirection, global_position)
-			animNode.play("SHOOT")
-			switchState(State.TRICK)
+			if is_on_floor() or airAction["Trick"]:
+				airAction["Trick"] = false
+				projNode.create_projectile(self, lastDirection, global_position)
+				animNode.play("SHOOT")
+				switchState(State.TRICK)
 
 	if Input.is_action_pressed('Burn'):
 		burnActive = true
@@ -261,13 +278,15 @@ func movement(deltaTime: float) -> void:
 		burnActive = false
 	
 	if Input.is_action_just_pressed("Dash") and isActioning in [State.IDLE, State.JUMP, State.FALL]:
-		if burnActive and CardData.checkSpace(Global.playedNodes) < MAX_PLAYED_CARDS:
-			BurnManager.mainManager('dash', self)
-			burnActive = false
-			animNode.play("BURN_DASH")
-		else:
-			animNode.play("DASH")
-		switchState(State.DASH)
+		if is_on_floor() or airAction["Dash"]:
+			airAction["Dash"] = false
+			if burnActive and CardData.checkSpace(Global.playedNodes) < MAX_PLAYED_CARDS:
+				BurnManager.mainManager('dash', self)
+				burnActive = false
+				animNode.play("BURN_DASH")
+			else:
+				animNode.play("DASH")
+			switchState(State.DASH)
 	
 	if Input.is_action_just_pressed("Showdown") and isActioning in [State.IDLE, State.JUMP, State.FALL]:
 		if burnActive:
@@ -341,8 +360,6 @@ func switchState(newState: State) -> void:
 			if is_on_floor():
 				audioNode.stream = land_sfx
 				audioNode.play()
-		State.DEATH:
-			velocity = Vector2.ZERO
 			
 func unique_hit(damageType: String, damagePos: Vector2) -> void:
 	super.unique_hit(damageType, damagePos)

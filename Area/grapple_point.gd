@@ -32,3 +32,6 @@ func _on_reset_timer_timeout() -> void:
 
 func startHovering() -> void:
 	isStatus = STATUS.NOTHING
+	
+func condition_control() -> void:
+	pass

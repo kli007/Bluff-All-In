@@ -122,6 +122,8 @@ func _playerHitEnemy(player: CharacterBody2D, attack: String) -> void:
 
 func playerAirReset(player: CharacterBody2D) -> void:
 	if not player.is_on_floor() and player.currentAttack != "Down_Attack":
-		player.airAction = true
+		player.airAction["Attack"] = true
+		player.airAction["Grapple"] = true
+		player.airAction["Trick"] = true
 		if player.isActioning != player.State.HURT:
 			player.startHovering()
