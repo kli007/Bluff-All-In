@@ -37,6 +37,12 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "Exit"
 
+[node name="Options" type="Button" parent="VBoxContainer" unique_id=1931833993]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Options"
+
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="pressed" from="VBoxContainer/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="VBoxContainer/Exit" to="." method="_on_exit_pressed"]

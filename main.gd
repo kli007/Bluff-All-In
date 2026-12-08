@@ -19,6 +19,7 @@ func _ready() -> void:
 		Global.continueGame()
 	else:
 		change_room("res://Area/TEST/TestArea.tscn")
+	preload("res://Menu/options_menu.gd").loadBindings()
 	
 func change_room(path: String) -> void:
 	freeALLGroups()

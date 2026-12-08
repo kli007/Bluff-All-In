@@ -9,6 +9,7 @@ const COPY_PATH := "res://Save/copygame.tres"
 const SAVE_PATH := "res://Save/savegame.tres"
 
 var load_condition: bool = false
+var prev_option_menu: String
 
 func saveGame(player: CharacterBody2D) -> void:
 	var newData := SaveData.new()
