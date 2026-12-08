@@ -13,6 +13,7 @@ enum State {IDLE, STUN, CHARGE, SLASH, LOOK}
 var isAction: State = State.LOOK
 var nextAction: State
 var targetPosition: float
+var lookCounter: int = 0
 
 func _ready() -> void:
 	super._ready()
@@ -48,6 +49,7 @@ func movement(_delta: float) -> void:
 			
 
 func changeState() -> void:
+	lookCounter = 0
 	velocity.x = 0
 	stateTimer.stop()
 	canGrapple = true
@@ -59,13 +61,6 @@ func changeState() -> void:
 		effectNode.play("RESET")
 	
 func detectPlayer() -> void:
-	if !direction:
-		direction = Vector2(1.0, 0.0)
-	else:
-		direction *= -1
-	flip_sprite()                     
-	playerCast.force_shapecast_update()
-	
 	var playerFound: bool = false
 	if playerCast.is_colliding():
 		for x in playerCast.get_collision_count():
@@ -75,8 +70,16 @@ func detectPlayer() -> void:
 	if playerFound:
 		nextAction = State.SLASH
 		changeState()
-	else:
+	elif lookCounter >= 1:
 		targetPlayer()
+	else:
+		if !direction:
+			direction = Vector2(1.0, 0.0)
+		else:
+			direction *= -1
+		flip_sprite()                     
+		playerCast.force_shapecast_update()
+		lookCounter += 1
 			
 func targetPlayer() -> void:
 	if stateTimer.is_stopped():

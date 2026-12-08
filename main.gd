@@ -50,7 +50,7 @@ func setCameraLimits(limits: Dictionary) -> void:
 	camera.limit_right = limits.Right
 	
 func switchToMenu(menu: Resource) -> void:
-	get_tree().change_scene_to_packed(menu)
+	get_tree().call_deferred('change_scene_to_packed', menu)
 	
 func loadCheckpoint(checkpoint: Vector2) -> void:
 	player.global_position = checkpoint

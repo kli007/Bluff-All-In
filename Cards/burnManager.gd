@@ -15,8 +15,6 @@ func dashBurn(playerNode: CharacterBody2D) -> void:
 	var burnCard: Node2D = Global.playedNodes.front()
 	CardData.hideCards(burnCard)
 	CardData.moveUpCards(Global.playedNodes)
-	playerNode.collision_layer = 2
-	playerNode.collision_mask = 2
 	
 func grapBurn(player: CharacterBody2D, grapple: Area2D) -> void:
 	var burnCard: Node2D

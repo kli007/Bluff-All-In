@@ -154,7 +154,7 @@ func drag(attack: String) -> void:
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "SHOWDOWN":
 		CombatManager.resetComboMult()
-	if anim_name == "DASH":
+	if anim_name == "BURN_DASH":
 		collision_layer = baseCollisonLayer
 		collision_mask = baseCollisonMask
 		velocity.x = 0
@@ -167,7 +167,6 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "Down_Attack":
 		animNode.play("Down_Attack_2")
 		return
-	animNode.play("RESET")
 	switchState(State.IDLE)
 		
 func _on_combo_timer_timeout() -> void:
@@ -189,7 +188,10 @@ func _on_hit_box_body_entered(body: Node2D) -> void:
 		State.SHOWDOWN:
 			damage = deckNode.lastPlayedHand
 		State.DASH:
-			damage = "Burn_Dash"
+			if animNode.current_animation == "BURN_DASH":
+				damage = "Burn_Dash"
+	if damage == '':
+		return
 	CombatManager.dealDamage(damage, body, global_position, self)
 
 func movement(deltaTime: float) -> void:
@@ -208,7 +210,8 @@ func movement(deltaTime: float) -> void:
 			velocity.x = move_toward(velocity.x, direction.x * speed, acceleration)
 	
 	if (Input.is_action_just_pressed("Move_Jump") and
-	isActioning in [State.IDLE, State.DASH, State.JUMP, State.FALL, State.SLIDE]):
+	isActioning in [State.IDLE, State.DASH, State.JUMP, State.FALL, State.SLIDE] and
+	animNode.current_animation != "BURN_DASH"):
 		switchState(State.IDLE)
 		if is_on_wall():
 			var wall_normal: Vector2 = get_wall_normal()
@@ -218,17 +221,16 @@ func movement(deltaTime: float) -> void:
 			velocity.y = jump_velocity
 			activeJumps -= 1
 			airAction = true
-			if isActioning == State.DASH:
-				pass
 		
 	if Input.is_action_just_pressed("Delete"):
 		deckNode.deleteDeck()
 		
 	if (Input.is_action_just_pressed("Attack") and airAction and 
-	isActioning in [State.IDLE, State.DASH, State.JUMP, State.FALL]):
+	isActioning in [State.IDLE, State.DASH, State.JUMP, State.FALL] and
+	animNode.current_animation != "BURN_DASH"):
 		if CardData.checkSpace(Global.playedNodes) and CardData.checkSpace(Global.pendNodes) < MAX_PEND_CARDS:
 			if isActioning == State.DASH:
-					animNode.play("G_Attack_1")
+				animNode.play("G_Attack_1")
 			if lastDirection.y < 0.0 and airAction:
 				animNode.play("Up_Attack")
 			elif lastDirection.y > 0.0 and not is_on_floor():
@@ -262,7 +264,9 @@ func movement(deltaTime: float) -> void:
 		if burnActive and CardData.checkSpace(Global.playedNodes) < MAX_PLAYED_CARDS:
 			BurnManager.mainManager('dash', self)
 			burnActive = false
-		animNode.play("DASH")
+			animNode.play("BURN_DASH")
+		else:
+			animNode.play("DASH")
 		switchState(State.DASH)
 	
 	if Input.is_action_just_pressed("Showdown") and isActioning in [State.IDLE, State.JUMP, State.FALL]:

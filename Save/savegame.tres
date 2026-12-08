@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_seo37")
-current_room = "res://Area/TEST/TestArea2.tscn"
-player_checkpoint = Vector2(0, -1258)
+current_room = "res://Area/TEST/TestArea.tscn"
+player_checkpoint = Vector2(-958, 20)
