@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://c8c8c2hjo8y3g"]
 
 [ext_resource type="Script" uid="uid://c1mxljhy7e6xf" path="res://Menu/options_menu.gd" id="1_e2ubn"]
+[ext_resource type="FontFile" uid="uid://b65y2s6ulwx28" path="res://Assets/Font/boldpixels.ttf" id="1_wcoiw"]
 
 [sub_resource type="Theme" id="Theme_3hajt"]
+default_font = ExtResource("1_wcoiw")
 default_font_size = 25
 
 [node name="OptionsMenu" type="MarginContainer" unique_id=452329328]

@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://c20nx66nj46kf"]
 
+[ext_resource type="FontFile" uid="uid://b65y2s6ulwx28" path="res://Assets/Font/boldpixels.ttf" id="1_5rlgv"]
 [ext_resource type="Script" uid="uid://4hxl1jq2lfur" path="res://Menu/credits.gd" id="1_ymcmg"]
+
+[sub_resource type="Theme" id="Theme_ja0og"]
+default_font = ExtResource("1_5rlgv")
 
 [node name="Credits" type="MarginContainer" unique_id=959578284]
 propagate_maximum_size = false
@@ -11,6 +15,7 @@ offset_right = 1.0
 offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_ja0og")
 script = ExtResource("1_ymcmg")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=387897179]
@@ -22,7 +27,7 @@ layout_mode = 2
 theme_override_colors/default_color = Color(0.25490198, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 15
-theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/normal_font_size = 100
 bbcode_enabled = true
 text = "[u color=#000000]Credits"
 fit_content = true
@@ -30,9 +35,9 @@ horizontal_alignment = 1
 
 [node name="Credit" type="RichTextLabel" parent="VBoxContainer" unique_id=1432380829]
 layout_mode = 2
-theme_override_constants/line_separation = -16
+theme_override_constants/line_separation = -12
 theme_override_constants/outline_size = 5
-theme_override_font_sizes/normal_font_size = 25
+theme_override_font_sizes/normal_font_size = 30
 text = "Developer: 
 
 Kevin Li 
@@ -47,7 +52,9 @@ Portal Sprite - Pixelnauta
 
 Dazed Effect Sprite - Skulitom 
 
-Grassland Tileset - Shackhal "
+Grassland Tileset - Shackhal 
+
+Pixel Fonts - YukiPixels"
 fit_content = true
 tab_size = 1
 horizontal_alignment = 1

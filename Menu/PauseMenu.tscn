@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://hxsja4s2nxld"]
 
+[ext_resource type="FontFile" uid="uid://b65y2s6ulwx28" path="res://Assets/Font/boldpixels.ttf" id="1_3ke7c"]
 [ext_resource type="Script" uid="uid://delpsyhr1asm4" path="res://Menu/pause_menu.gd" id="1_bg18o"]
+
+[sub_resource type="Theme" id="Theme_nmifv"]
+default_font = ExtResource("1_3ke7c")
 
 [node name="PauseMenu" type="MarginContainer" unique_id=1153887874]
 process_mode = 3
@@ -11,6 +15,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 6
 size_flags_vertical = 6
+theme = SubResource("Theme_nmifv")
 script = ExtResource("1_bg18o")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=227937499]

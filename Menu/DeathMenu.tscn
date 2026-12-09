@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://wu3s2oq3so1q"]
 
+[ext_resource type="FontFile" uid="uid://b65y2s6ulwx28" path="res://Assets/Font/boldpixels.ttf" id="1_teu27"]
 [ext_resource type="Script" uid="uid://cf452j6ilft0j" path="res://Menu/death_menu.gd" id="1_ymcmg"]
+
+[sub_resource type="Theme" id="Theme_tma8a"]
+default_font = ExtResource("1_teu27")
 
 [node name="DeathMenu" type="MarginContainer" unique_id=959578284]
 anchors_preset = 15
@@ -8,6 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_tma8a")
 script = ExtResource("1_ymcmg")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=387897179]

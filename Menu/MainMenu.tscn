@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://b7gy1f24ka67l"]
 
 [ext_resource type="Script" uid="uid://ded04ioab8ogt" path="res://Menu/main_menu.gd" id="1_e1xpn"]
+[ext_resource type="FontFile" uid="uid://b65y2s6ulwx28" path="res://Assets/Font/boldpixels.ttf" id="1_swd6r"]
+
+[sub_resource type="Theme" id="Theme_7n1tg"]
+default_font = ExtResource("1_swd6r")
 
 [node name="MainMenu" type="MarginContainer" unique_id=1589362793]
 anchors_preset = 15
@@ -8,6 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_7n1tg")
 theme_override_constants/margin_left = 120
 theme_override_constants/margin_top = 80
 theme_override_constants/margin_right = 120
