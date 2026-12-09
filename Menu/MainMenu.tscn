@@ -14,33 +14,46 @@ theme_override_constants/margin_right = 120
 theme_override_constants/margin_bottom = 80
 script = ExtResource("1_e1xpn")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1344499902]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1958455234]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1958455234]
+[node name="Title" type="RichTextLabel" parent="VBoxContainer" unique_id=1993629716]
 layout_mode = 2
+theme_override_colors/default_color = Color(0.25490198, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/normal_font_size = 120
+bbcode_enabled = true
+text = "[u color=#000000]ALL - IN"
+fit_content = true
+horizontal_alignment = 1
 
-[node name="Title" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1214004488]
+[node name="Continue" type="Button" parent="VBoxContainer" unique_id=1137855877]
 layout_mode = 2
-text = "ALL-IN"
-
-[node name="Continue" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1137855877]
-layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 30
 text = "Continue"
+icon_alignment = 1
 
-[node name="NewGame" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=165103862]
+[node name="NewGame" type="Button" parent="VBoxContainer" unique_id=165103862]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 30
 text = "New Game"
 
-[node name="Options" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=1624141566]
+[node name="Options" type="Button" parent="VBoxContainer" unique_id=1624141566]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 30
 text = "Options"
 
-[node name="Exit" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=716200984]
+[node name="Exit" type="Button" parent="VBoxContainer" unique_id=716200984]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 30
 text = "Exit"
 
-[connection signal="pressed" from="HBoxContainer/VBoxContainer/Continue" to="." method="_on_continue_pressed"]
-[connection signal="pressed" from="HBoxContainer/VBoxContainer/NewGame" to="." method="_on_new_game_pressed"]
-[connection signal="pressed" from="HBoxContainer/VBoxContainer/Options" to="." method="_on_options_pressed"]
-[connection signal="pressed" from="HBoxContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="VBoxContainer/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="VBoxContainer/NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="VBoxContainer/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="VBoxContainer/Exit" to="." method="_on_exit_pressed"]

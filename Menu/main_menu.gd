@@ -1,7 +1,7 @@
 extends MarginContainer
 var game_scene := preload("res://main.tscn")
 var option_scene := preload("res://Menu/OptionsMenu.tscn")
-@onready var firstButton: Button = $HBoxContainer/VBoxContainer/Continue
+@onready var firstButton: Button = $VBoxContainer/Continue
 
 func _ready() -> void:
 	firstButton.grab_focus()

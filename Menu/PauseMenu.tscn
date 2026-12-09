@@ -29,11 +29,13 @@ horizontal_alignment = 1
 
 [node name="Continue" type="Button" parent="VBoxContainer" unique_id=1927386775]
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 34
 text = "Continue"
 
 [node name="Exit" type="Button" parent="VBoxContainer" unique_id=1637061295]
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 34
 text = "Exit"
 

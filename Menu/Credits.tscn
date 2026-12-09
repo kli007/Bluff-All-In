@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://c20nx66nj46kf"]
+
+[ext_resource type="Script" uid="uid://4hxl1jq2lfur" path="res://Menu/credits.gd" id="1_ymcmg"]
+
+[node name="Credits" type="MarginContainer" unique_id=959578284]
+propagate_maximum_size = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ymcmg")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=387897179]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="RichTextLabel" parent="VBoxContainer" unique_id=680646798]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.25490198, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/normal_font_size = 50
+bbcode_enabled = true
+text = "[u color=#000000]Credits"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Credit" type="RichTextLabel" parent="VBoxContainer" unique_id=1432380829]
+layout_mode = 2
+theme_override_constants/line_separation = -16
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/normal_font_size = 25
+text = "Developer: 
+
+Kevin Li 
+
+Assets: 
+
+Player, Charging Enemy, Flying Enemy Sprites – Mattz Art 
+
+Sound Effects – Helton Yan 
+
+Portal Sprite - Pixelnauta 
+
+Dazed Effect Sprite - Skulitom 
+
+Grassland Tileset - Shackhal "
+fit_content = true
+tab_size = 1
+horizontal_alignment = 1
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=393473926]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 25
+text = "Quit"
+
+[node name="Timer" type="Timer" parent="." unique_id=2057079158]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -4,7 +4,10 @@
 [ext_resource type="Script" uid="uid://0bajq600173l" path="res://Enemy/Boss/charger_boss.gd" id="2_63v65"]
 [ext_resource type="Texture2D" uid="uid://b52ddwuv0jjm6" path="res://Assets/Sprite/Enemy/chargeEnemy.png" id="3_npswt"]
 [ext_resource type="AudioStream" uid="uid://crm1aj7xw1je8" path="res://Assets/Sound/Selected SFX/DSGNMisc_MELEE-Sword Slash_HY_PC-003.wav" id="4_3a1wd"]
+[ext_resource type="AudioStream" uid="uid://dojclx22idjar" path="res://Assets/Sound/Selected SFX/death.wav" id="6_m0yu5"]
 [ext_resource type="Texture2D" uid="uid://bgkb4j467icg2" path="res://Assets/Sprite/Effects/fx-stun.png" id="6_w5hry"]
+[ext_resource type="Shader" uid="uid://cl6gsa4b0tp7e" path="res://Assets/Shader/flash.gdshader" id="7_x1la1"]
+[ext_resource type="AudioStream" uid="uid://b12byry87omnh" path="res://Assets/Sound/Selected SFX/FGHTImpt_HIT-Strong Smack_HY_PC-005.wav" id="8_unc3b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_heqot"]
 
@@ -375,6 +378,175 @@ _data = {
 &"STUN": SubResource("Animation_5opgx")
 }
 
+[sub_resource type="Animation" id="Animation_tfj86"]
+resource_name = "Death"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualManager/Sprite:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("6_m0yu5")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/1/use_blend = true
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"boss_die"
+}]
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6rkd2"]
+resource_local_to_scene = true
+shader = ExtResource("7_x1la1")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.800000038
+
+[sub_resource type="Animation" id="Animation_r562b"]
+resource_name = "HURT"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualManager/Sprite:material")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(9000, 1),
+"update": 1,
+"values": [SubResource("ShaderMaterial_6rkd2"), null]
+}
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("8_unc3b")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/1/use_blend = true
+
+[sub_resource type="Animation" id="Animation_1k2nm"]
+resource_name = "Invincible"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualManager/Sprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25),
+"transitions": PackedFloat32Array(90000, 9000, 9000),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.34117648), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:collision_layer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:collision_mask")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+
+[sub_resource type="Animation" id="Animation_n7q1v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:collision_layer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:collision_mask")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [9]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VisualManager/Sprite:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uq5m4"]
+_data = {
+&"Death": SubResource("Animation_tfj86"),
+&"HURT": SubResource("Animation_r562b"),
+&"Invincible": SubResource("Animation_1k2nm"),
+&"RESET": SubResource("Animation_n7q1v")
+}
+
 [node name="ChargerBoss" unique_id=569175648 instance=ExtResource("1_48un0")]
 script = ExtResource("2_63v65")
 charge_speed = 200.0
@@ -437,6 +609,9 @@ libraries/ = SubResource("AnimationLibrary_c7txt")
 
 [node name="EffectsPlayer" parent="." index="5" unique_id=1752406426]
 libraries/ = SubResource("AnimationLibrary_s7isd")
+
+[node name="ConditionPlayer" parent="." index="6" unique_id=1719643516]
+libraries/ = SubResource("AnimationLibrary_uq5m4")
 
 [node name="StateTimer" type="Timer" parent="." index="7" unique_id=1374591170]
 one_shot = true

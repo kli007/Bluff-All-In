@@ -18,7 +18,7 @@ func _ready() -> void:
 	if Global.load_condition:
 		Global.continueGame()
 	else:
-		change_room("res://Area/TEST/TestArea.tscn")
+		change_room("res://Area/TEST/TestArea2.tscn")
 	preload("res://Menu/options_menu.gd").loadBindings()
 	
 func change_room(path: String) -> void:

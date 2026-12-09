@@ -1,8 +1,8 @@
 extends MarginContainer
 
 const SAVE_PATH := "user://controls.cfg"
-@onready var row1: VBoxContainer = $HBoxContainer/Row1
-@onready var row2: VBoxContainer = $HBoxContainer/Row2
+@onready var row1: VBoxContainer = $VBoxContainer/HBoxContainer/Row1
+@onready var row2: VBoxContainer = $VBoxContainer/HBoxContainer/Row2
 var waiting: Button
 var combinedRows: Array
 

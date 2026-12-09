@@ -305,7 +305,7 @@ func movement(deltaTime: float) -> void:
 	if Input.is_action_pressed("DeleteHealthDebug"):
 		healthNode.changeHealth(-1.0)
 		
-	if Input.is_action_just_pressed("Save Game"):
+	if Input.is_action_just_pressed("Copy Game"):
 		Global.copyGame(self)
 	
 	if Input.is_action_just_pressed("Load Game"):

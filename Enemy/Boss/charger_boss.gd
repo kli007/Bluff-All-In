@@ -1,4 +1,5 @@
 extends Enemy
+signal boss_defeat
 
 enum State {IDLE, STUN, CHARGE, SLASH, LOOK}
 @export var charge_speed: float = 200.0
@@ -29,9 +30,10 @@ func set_stats() -> void:
 	super.set_stats()
 	speed = 25
 	acceleration = 30
-	max_health = 300
+	max_health = 10
 	grappleType = "PUSH"
 	canDrag = false
+	cardDrop = 0
 
 func movement(_delta: float) -> void:
 	match isAction:
@@ -162,5 +164,7 @@ func unique_hit(damageType: String, damagePos: Vector2) -> void:
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	pass
 	
-
+func boss_die() -> void:
+	boss_defeat.emit()
+	queue_free()
 	
