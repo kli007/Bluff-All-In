@@ -3,9 +3,9 @@ signal boss_defeat
 
 enum State {IDLE, STUN, CHARGE, SLASH, LOOK}
 @export var charge_speed: float = 200.0
-@export var charge_damage: String = "enemy_medium_attack_dmg"
+@export var charge_damage: String = "Boss Charge"
 @export var charge_distance: float = 700.0
-@export var slash_damage: String = "enemy_small_attack_dmg"
+@export var slash_damage: String = "Boss Slash"
 
 @onready var playerCast: ShapeCast2D = $VisualManager/PlayerCast
 @onready var wallCast: ShapeCast2D = $VisualManager/WallCast
@@ -30,7 +30,7 @@ func set_stats() -> void:
 	super.set_stats()
 	speed = 25
 	acceleration = 30
-	max_health = 10
+	max_health = 300
 	grappleType = "PUSH"
 	canDrag = false
 	cardDrop = 0
@@ -79,8 +79,7 @@ func detectPlayer() -> void:
 				playerFound = true
 				break 
 	if playerFound:
-		nextAction = State.SLASH
-		changeState()
+		switchIdle(State.SLASH)
 	elif lookCounter >= 1:
 		targetPlayer()
 	else:

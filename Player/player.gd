@@ -70,7 +70,6 @@ func _physics_process(delta: float) -> void:
 			for key in airAction:
 				airAction[key] = true
 			if animNode.current_animation in ["Down_Attack", "Down_Attack_2", "SLIDE"]:
-				animNode.play("RESET")
 				switchState(State.IDLE)
 			if gravityCond:
 				pass
@@ -99,7 +98,8 @@ func checkAction() -> void:
 			#helperCond = isStatus != STATUS.GRAPPLE
 			pass
 		State.SLIDE:
-			gScalar = WALL_SLIDE_MULT
+			if velocity.y > 0.0:
+				gScalar = WALL_SLIDE_MULT
 			for key in airAction:
 				airAction[key] = true
 		State.ATTACK:

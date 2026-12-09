@@ -20,10 +20,6 @@ var ATTACKS: Dictionary = {
 	"Player_Projectile": _atk("Projectile Hit", values.player_proj_dmg, values.no_kb, 1, 0),
 	"Burn_Dash": _atk("Burn Dash", 0, values.no_kb, 100, 0),
 	"Burn_Grapple": _atk("Burn Grapple", 0, values.no_kb, 100, 0),
-	"enemy_small_contact_dmg": _atk("NA", values.enemy_small_contact_dmg, values.small_kb, 3, 0),
-	"enemy_small_attack_dmg":  _atk("NA", values.enemy_small_attack_dmg, values.medium_kb, 5, 0),
-	"enemy_medium_attack_dmg":  _atk("NA", values.enemy_medium_attack_dmg, values.medium_kb, 5, 0),
-	"Enemy_Projectile": _atk("NA", values.enemy_small_attack_dmg, values.small_kb, 5, 0),
 	"hand_HC_dmg": _atk("High Card", values.hand_HC_dmg, values.small_kb, 3, 0),
 	"hand_pair_dmg": _atk("Pair", values.hand_pair_dmg, values.small_kb, 3, 0),
 	"hand_2pair_dmg": _atk("Two Pair", values.hand_2pair_dmg, values.medium_kb, 5, 0),
@@ -34,6 +30,12 @@ var ATTACKS: Dictionary = {
 	"hand_4kind_dmg": _atk("4 of a Kind", values.hand_4kind_dmg, values.large_kb, 7, 0),
 	"hand_SF_dmg":  _atk("Straight Flush", values.hand_SF_dmg, values.large_kb, 7, 0),
 	"hand_RF_dmg":  _atk("Royal Flush", values.hand_RF_dmg, values.large_kb, 7, 0),
+	"enemy_small_contact_dmg": _atk("NA", values.enemy_small_contact_dmg, values.small_kb, 3, 0),
+	"enemy_small_attack_dmg":  _atk("NA", values.enemy_small_attack_dmg, values.medium_kb, 5, 0),
+	"enemy_medium_attack_dmg":  _atk("NA", values.enemy_medium_attack_dmg, values.medium_kb, 5, 0),
+	"Enemy_Projectile": _atk("NA", values.enemy_small_attack_dmg, values.small_kb, 5, 0),
+	"Boss Charge": _atk("NA", values.enemy_medium_attack_dmg, values.small_kb, 5, 0),
+	"Boss Slash":  _atk("NA", values.enemy_small_attack_dmg, values.exteme_kb, 5, 0),
 }
 
 func dealDamage(damageType: String, body: Node, pos: Vector2, origin: CharacterBody2D) -> void:

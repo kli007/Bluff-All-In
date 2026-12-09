@@ -209,7 +209,7 @@ func startHovering() -> void:
 	
 func respawn(new_location: Vector2) -> void:
 	global_position = new_location
-	healthNode.resetAllValues()
+	#healthNode.resetAllValues()
 	
 func getGroundFriction() -> float:
 	var result: float = Global.default_ground_friction 
