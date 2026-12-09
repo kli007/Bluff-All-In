@@ -5,8 +5,10 @@ extends Entity
 @onready var comboTime: Timer = $ComboTimer
 @onready var trickTime: Timer = $TrickTimer
 @onready var grapBox: Area2D = $VisualManager/Grapplebox
+@onready var grappleLine: Line2D = $GrappleLine
 @onready var baseCollisonLayer = collision_layer
 @onready var baseCollisonMask = collision_mask
+
 
 var land_sfx: Resource= preload("res://Assets/Sound/Selected SFX/FEETMisc_STEP-Boots on Grass_HY_PC-005.wav") 
 
@@ -17,7 +19,6 @@ signal needMultiplier
 
 var burnActive: bool = false
 var attackSpeed: float = 75.0
-#var airAction: bool
 var isActioning: State = State.IDLE
 var launchVelocity: float = -500.0
 var spikeVelocity: float = 500.0

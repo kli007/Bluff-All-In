@@ -12,6 +12,7 @@ extends CharacterBody2D
 @onready var audioNode: AudioStreamPlayer2D = $AudioPlayer
 @onready var checkPoint: Vector2 = global_position
 @onready var anchor: Marker2D = $VisualManager/BodyAnchor
+@onready var dmgCollision: CollisionShape2D = $VisualManager/HitBox/DamageCollision
 
 @export var speed: float
 @export var acceleration: float
@@ -138,13 +139,28 @@ func takeKnockback(knockForce: Vector2, damagePos: Vector2, origin: CharacterBod
 		
 func getGrapple(source: CharacterBody2D, distance: float, gSpeed: float):
 	if grappleType == "PULL":
-		grappleLocation = source.global_position + source.lastDirection * distance 
+		var dir: Vector2 = source.lastDirection
+		var edge := Vector2.ZERO
+		if self is Enemy: 
+			edge = edgeOffset(-dir)
+		elif source is Enemy: 
+			edge = source.edgeOffset(dir)
+		grappleLocation = source.global_position + dir * (Vector2(distance,distance) + edge)
 		grappleSpeed = gSpeed
+		statusTimer.start(global_position.distance_to(grappleLocation) / gSpeed + 0.1)
 	elif grappleType == "PUSH":
+		statusTimer.stop()
 		lastDirection = -source.lastDirection
 		source.getGrapple(self, distance, gSpeed)
 		source.grapple_signal.connect(finishGrapple, CONNECT_ONE_SHOT)
+	velocity = Vector2.ZERO
 	isStatus = STATUS.GRAPPLE
+	
+func edgeOffset(side: Vector2) -> Vector2:
+	var rect: Rect2 = dmgCollision.global_transform * dmgCollision.shape.get_rect()
+	return Vector2(
+		rect.end.x - global_position.x if side.x > 0 else global_position.x - rect.position.x,
+		rect.end.y - global_position.y if side.y > 0 else global_position.y - rect.position.y)
 	
 func finishGrapple() -> void:
 	isStatus = STATUS.NOTHING
@@ -160,6 +176,9 @@ func startRecoil(damagePos: Vector2, magnitude: float) -> void:
 	isStatus = STATUS.RECOIL
 
 func on_status_timer_timeout(_player: CharacterBody2D = null) -> void:
+	if isStatus == STATUS.GRAPPLE:
+		finishGrapple()
+		return
 	var prevStatus: STATUS = isStatus
 	clearStatus()
 	if not prevStatus in [STATUS.HOVER, STATUS.RECOIL]:

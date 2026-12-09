@@ -4,7 +4,6 @@ extends Entity
 var cards: Resource = preload("res://Cards/dropCard.tscn")
 
 @onready var hLabel: Label = $HealthControl/HealthLabel
-@onready var dmgCollision: Area2D = $VisualManager/HitBox
 
 @export var contact_damage: String = 'enemy_small_contact_dmg'
 @export var cardDrop: int = 5
@@ -32,8 +31,7 @@ func _on_enemy_health_changed() -> void:
 	hLabel.text = str("Health: ", healthNode.health)
 
 func death() -> void:
-	collision.set_deferred("disabled", true)
-	dmgCollision.monitoring = false
+	process_mode = PROCESS_MODE_DISABLED
 	conditionNode.play("Death")
 	
 func spawnCards() -> void:

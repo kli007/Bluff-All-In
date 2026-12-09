@@ -22,6 +22,7 @@
 [ext_resource type="AudioStream" uid="uid://btj32uxdjx2pf" path="res://Assets/Sound/Selected SFX/DSGNMisc_MELEE-Sword Slash_HY_PC-004.wav" id="16_3nb2p"]
 [ext_resource type="Texture2D" uid="uid://d101epwdgq5y8" path="res://Assets/Sprite/Effects/showdown.png" id="19_roy6y"]
 [ext_resource type="Texture2D" uid="uid://bgkb4j467icg2" path="res://Assets/Sprite/Effects/fx-stun.png" id="22_u5tep"]
+[ext_resource type="Script" uid="uid://dm3i7si3fga6i" path="res://Projectiles/Player/grapple.gd" id="23_ps8ct"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wfklh"]
 size = Vector2(19, 19.76)
@@ -1432,6 +1433,11 @@ one_shot = true
 [node name="TrickTimer" type="Timer" parent="." index="11" unique_id=492310548]
 wait_time = 0.2
 one_shot = true
+
+[node name="GrappleLine" type="Line2D" parent="." index="13" unique_id=1766579906]
+width = 2.0
+default_color = Color(1, 0, 0.21960784, 1)
+script = ExtResource("23_ps8ct")
 
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="timeout" from="ComboTimer" to="." method="_on_combo_timer_timeout"]

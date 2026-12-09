@@ -1,5 +1,5 @@
 extends Node
-@export var grappleDistance: float = 30.0
+@export var grappleDistance: float = 20.0
 @export var grapSpeed: float = 700.0
 
 func mainManager(action: String, player: CharacterBody2D) -> void:
@@ -33,6 +33,8 @@ func grapBurn(player: CharacterBody2D, grapple: Area2D) -> void:
 			return
 		target.getGrapple(player, grappleDistance, grapSpeed)
 		CombatManager.dealDamage("Burn_Grapple", target, player.global_position, player)
+		player.grappleLine.attach(target)
+		target.grapple_signal.connect(player.grappleLine.detach, CONNECT_ONE_SHOT)
 		CardData.hideCards(burnCard)	
 	
 func healBurn() -> void:
