@@ -15,6 +15,9 @@ var nextAction: State
 var targetPosition: float
 var lookCounter: int = 0
 
+var charge_sfx: Resource = preload("res://Assets/Sound/Selected SFX/DSGNMisc_HIT-Speedcore_HY_PC-001.wav")
+var stun_sfx: Resource = preload("res://Assets/Sound/Selected SFX/DSGNSynth_BUFF-Mecha Barrier Fail_HY_PC-004.wav")
+
 func _ready() -> void:
 	super._ready()
 	animNode = $AnimationPlayer
@@ -42,6 +45,9 @@ func movement(_delta: float) -> void:
 		State.IDLE:
 			animNode.play("IDLE")
 		State.STUN:
+			if !audioNode.playing:
+				audioNode.stream = stun_sfx
+				audioNode.play()
 			grappleType = "PULL"
 			canDrag = true
 		State.SLASH:
@@ -59,6 +65,9 @@ func changeState() -> void:
 	animNode.play("RESET")
 	if isAction != State.STUN:
 		effectNode.play("RESET")
+	if isAction == State.CHARGE:
+		audioNode.stream = charge_sfx
+		audioNode.play()
 	
 func detectPlayer() -> void:
 	var playerFound: bool = false

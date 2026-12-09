@@ -12,6 +12,8 @@ enum State {IDLE, WALK, CHARGE, LOOK, HURT}
 @onready var walkTimer: Timer = $WalkTimer
 @onready var lookTimer: Timer = $LookTimer
 
+var charge_sfx: Resource = preload("res://Assets/Sound/Selected SFX/DSGNMisc_HIT-Speedcore_HY_PC-001.wav")
+
 var isAction: State = State.LOOK
 var nextAction: State
 var lookingCounter: int = 0
@@ -70,6 +72,9 @@ func changeState() -> void:
 	isAction = nextAction
 	if isAction != State.HURT:
 		animNode.play("RESET")
+	if isAction == State.CHARGE:
+		audioNode.stream = charge_sfx
+		audioNode.play()
 	
 func detectPlayer() -> void:
 	if playerRay.is_colliding() and floorRay.is_colliding():

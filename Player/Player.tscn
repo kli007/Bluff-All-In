@@ -21,6 +21,7 @@
 [ext_resource type="AudioStream" uid="uid://cwofrf5gxfvt6" path="res://Assets/Sound/Selected SFX/Explosion.wav" id="14_7v5gs"]
 [ext_resource type="AudioStream" uid="uid://btj32uxdjx2pf" path="res://Assets/Sound/Selected SFX/DSGNMisc_MELEE-Sword Slash_HY_PC-004.wav" id="16_3nb2p"]
 [ext_resource type="Texture2D" uid="uid://d101epwdgq5y8" path="res://Assets/Sprite/Effects/showdown.png" id="19_roy6y"]
+[ext_resource type="Texture2D" uid="uid://cxvsgbxykgmc6" path="res://Assets/Sprite/Effects/healing.png" id="22_7uipr"]
 [ext_resource type="Texture2D" uid="uid://bgkb4j467icg2" path="res://Assets/Sprite/Effects/fx-stun.png" id="22_u5tep"]
 [ext_resource type="Script" uid="uid://dm3i7si3fga6i" path="res://Projectiles/Player/grapple.gd" id="23_ps8ct"]
 
@@ -1264,6 +1265,58 @@ tracks/3/keys = {
 "values": [0, 1, 2, 3]
 }
 
+[sub_resource type="Animation" id="Animation_s0mko"]
+resource_name = "Heal"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualManager/Effect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("22_7uipr"), null]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VisualManager/Effect:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VisualManager/Effect:vframes")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VisualManager/Effect:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
 [sub_resource type="Animation" id="Animation_7uipr"]
 length = 0.001
 tracks/0/type = "value"
@@ -1370,6 +1423,7 @@ tracks/3/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_s0mko"]
 _data = {
 &"EXPLOSION": SubResource("Animation_ps8ct"),
+&"Heal": SubResource("Animation_s0mko"),
 &"RESET": SubResource("Animation_7uipr"),
 &"STUN": SubResource("Animation_yifbt")
 }
@@ -1384,6 +1438,7 @@ airAction = {
 "Jump": false,
 "Trick": true
 }
+metadata/_edit_horizontal_guides_ = [-35.0]
 
 [node name="DeckManager" type="Node" parent="." index="1" unique_id=1004625260]
 script = ExtResource("3_kne1u")

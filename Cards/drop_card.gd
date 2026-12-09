@@ -1,4 +1,6 @@
 extends Area2D
+@onready var animNode: AnimationPlayer = $AnimationPlayer
+@onready var audioPlayer: AudioStreamPlayer2D = $AudioPlayer
 
 var cardList: Array
 
@@ -10,4 +12,7 @@ func _on_body_entered(body: Node2D) -> void:
 		print('New Cards: ', cardList)
 		body.deckNode.addCards(cardList)
 		body.setPendCard()
-		queue_free()
+		animNode.play("Pickup")
+		
+func _on_countdown_timeout() -> void:
+	animNode.play("Blink")

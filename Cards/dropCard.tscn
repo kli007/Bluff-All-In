@@ -2,11 +2,109 @@
 
 [ext_resource type="Texture2D" uid="uid://dr32x1m2hcl24" path="res://Assets/Sprite/Card/cardBlank.png" id="1_7yu63"]
 [ext_resource type="Script" uid="uid://rpjkoyv21r5" path="res://Cards/drop_card.gd" id="1_lqtlr"]
+[ext_resource type="AudioStream" uid="uid://dieaoyogrsn0h" path="res://Assets/Sound/Selected SFX/DSGNTonl_USABLE-Generic Item_HY_PC-006.wav" id="3_eo6ex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5sqx0"]
 size = Vector2(25, 35)
 
+[sub_resource type="Animation" id="Animation_lqtlr"]
+resource_name = "Blink"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true, false, true, false, true]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_6k6qq"]
+resource_name = "Pickup"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioPlayer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("3_eo6ex")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/2/use_blend = true
+
+[sub_resource type="Animation" id="Animation_eo6ex"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6k6qq"]
+_data = {
+&"Blink": SubResource("Animation_lqtlr"),
+&"Pickup": SubResource("Animation_6k6qq"),
+&"RESET": SubResource("Animation_eo6ex")
+}
+
 [node name="DropCard" type="Area2D" unique_id=485831532]
+scale = Vector2(0.5, 0.5)
 script = ExtResource("1_lqtlr")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=466205293]
@@ -16,4 +114,14 @@ texture = ExtResource("1_7yu63")
 position = Vector2(0.5, 0.5)
 shape = SubResource("RectangleShape2D_5sqx0")
 
+[node name="Countdown" type="Timer" parent="." unique_id=795541090]
+wait_time = 10.0
+autostart = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1480960526]
+libraries/ = SubResource("AnimationLibrary_6k6qq")
+
+[node name="AudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=2063540952]
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Countdown" to="." method="_on_countdown_timeout"]
