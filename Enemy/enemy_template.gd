@@ -33,6 +33,7 @@ func _on_enemy_health_changed() -> void:
 func death() -> void:
 	process_mode = PROCESS_MODE_DISABLED
 	conditionNode.play("Death")
+	effectNode.play("RESET")
 	
 func spawnCards() -> void:
 	var newCards: Array

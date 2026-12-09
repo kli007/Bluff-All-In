@@ -15,6 +15,7 @@ var isAction: State = State.LOOK
 var nextAction: State
 var targetPosition: float
 var lookCounter: int = 0
+var justEnter: bool = false
 
 var charge_sfx: Resource = preload("res://Assets/Sound/Selected SFX/DSGNMisc_HIT-Speedcore_HY_PC-001.wav")
 var stun_sfx: Resource = preload("res://Assets/Sound/Selected SFX/DSGNSynth_BUFF-Mecha Barrier Fail_HY_PC-004.wav")
@@ -47,16 +48,18 @@ func movement(_delta: float) -> void:
 		State.IDLE:
 			animNode.play("IDLE")
 		State.STUN:
-			if !audioNode.playing:
+			if audioNode.stream != stun_sfx and justEnter:
 				audioNode.stream = stun_sfx
 				audioNode.play()
 			grappleType = "PULL"
 			canDrag = true
 		State.SLASH:
 			animNode.play("SLASH")
+	justEnter = false
 			
 
 func changeState() -> void:
+	justEnter = true
 	lookCounter = 0
 	velocity.x = 0
 	stateTimer.stop()
@@ -70,6 +73,7 @@ func changeState() -> void:
 	if isAction == State.CHARGE:
 		audioNode.stream = charge_sfx
 		audioNode.play()
+	
 	
 func detectPlayer() -> void:
 	var playerFound: bool = false
@@ -166,4 +170,5 @@ func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 func boss_die() -> void:
 	boss_defeat.emit()
 	queue_free()
+	
 	
