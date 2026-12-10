@@ -1506,14 +1506,12 @@ collision_layer = 0
 collision_mask = 4
 
 [node name="GrappleCollsion" type="CollisionShape2D" parent="VisualManager/Grapplebox" index="0" unique_id=481689833]
+visible = false
 position = Vector2(105, -1.4999986)
 scale = Vector2(10, 12.5)
 shape = SubResource("RectangleShape2D_wfklh")
 
-[node name="HitBox" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="3" unique_id=443541335]
-visible = true
-
-[node name="DamageCollision" parent="VisualManager/HitBox" index="0" unique_id=4510622]
+[node name="DamageCollision" parent="VisualManager/HitBox" parent_id_path=PackedInt32Array(443541335) index="0" unique_id=4510622]
 position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_5sqx0")
 disabled = true

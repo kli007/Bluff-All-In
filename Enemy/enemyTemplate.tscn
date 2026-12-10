@@ -190,6 +190,7 @@ cardDrop = 5
 texture = ExtResource("3_x3b2x")
 
 [node name="HealthControl" type="Control" parent="." index="3" unique_id=1706049995]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0

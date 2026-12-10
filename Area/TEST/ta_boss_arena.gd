@@ -6,6 +6,7 @@ extends Node2D
 
 var chargerBoss: Resource = preload("res://Enemy/Boss/chargerBoss.tscn")
 var credits: Resource = preload("res://Menu/Credits.tscn")
+var cameraLimits: Dictionary = {'Bottom': -1350, 'Left': -550 , 'Top': - 1750, 'Right': 550}
 
 func  _ready() -> void:
 	door.enabled = false
@@ -29,5 +30,7 @@ func _on_player_pass_body_exited(body: Node2D) -> void:
 		door.enabled = true
 		door.visible = true
 		spawnBoss()
+		Global.mainNode.setCameraLimits(cameraLimits)
 		detector.set_deferred('monitoring', false)
 		threshold.set_deferred('monitoring', false)
+		

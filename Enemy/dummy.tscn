@@ -117,8 +117,6 @@ _data = {
 }
 
 [node name="Dummy" unique_id=569175648 instance=ExtResource("1_nscuj")]
-collision_layer = 4
-collision_mask = 8
 script = ExtResource("2_jnbtn")
 
 [node name="DamageCollision" parent="VisualManager/HitBox" parent_id_path=PackedInt32Array(443541335) index="0" unique_id=4510622]

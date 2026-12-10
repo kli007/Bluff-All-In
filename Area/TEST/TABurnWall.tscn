@@ -44,4 +44,5 @@ tile_map_data = PackedByteArray("AAD+//z/AAAAAAIAAAD+//3/AAAAAAMAAAD+//7/AAAAAAQ
 tile_set = SubResource("TileSet_5sqx0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1358443269]
+visible = false
 shape = SubResource("RectangleShape2D_ybobt")

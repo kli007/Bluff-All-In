@@ -129,12 +129,12 @@ vframes = 4
 scale = Vector2(1.2, 0.6)
 
 [node name="PlayerArea" type="Area2D" parent="." index="3" unique_id=181755791]
-visible = false
 scale = Vector2(20, 20)
 collision_layer = 0
 collision_mask = 5
 
 [node name="TrackCollision" type="CollisionShape2D" parent="PlayerArea" index="0" unique_id=1743099216]
+visible = false
 shape = SubResource("CircleShape2D_5sqx0")
 
 [node name="AnimationPlayer" parent="." index="5" unique_id=423126123]

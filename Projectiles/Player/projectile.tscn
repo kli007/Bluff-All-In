@@ -14,6 +14,7 @@ script = ExtResource("1_ggq0q")
 texture = ExtResource("2_08w86")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=409154479]
+visible = false
 shape = SubResource("RectangleShape2D_5sqx0")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1185933287]

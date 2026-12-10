@@ -224,17 +224,18 @@ hframes = 8
 vframes = 12
 
 [node name="HitBox" type="Area2D" parent="VisualManager" unique_id=443541335]
-visible = false
 collision_layer = 0
 collision_mask = 4
 
 [node name="DamageCollision" type="CollisionShape2D" parent="VisualManager/HitBox" unique_id=4510622]
+visible = false
 position = Vector2(-0.5, -2)
 shape = SubResource("RectangleShape2D_6rkd2")
 
 [node name="BodyAnchor" type="Marker2D" parent="VisualManager" unique_id=1475574874]
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=775821313]
+visible = false
 position = Vector2(-0.5, 3)
 shape = SubResource("RectangleShape2D_ctcih")
 

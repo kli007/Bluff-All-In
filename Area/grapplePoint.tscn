@@ -14,6 +14,9 @@ script = ExtResource("2_ur6ah")
 [node name="Sprite" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="0" unique_id=97275318]
 texture = ExtResource("3_nfjkb")
 
+[node name="Effect" parent="VisualManager" parent_id_path=PackedInt32Array(1465317720) index="1" unique_id=865930906]
+visible = false
+
 [node name="Collision" parent="." index="2" unique_id=775821313]
 position = Vector2(0, 0)
 scale = Vector2(1, -0.5)
