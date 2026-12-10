@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bhnlfcusgamrj" path="res://entity.gd" id="1_ql5c0"]
 [ext_resource type="PackedScene" uid="uid://dv27ekmvqvaal" path="res://Health/health_manager.tscn" id="2_ctcih"]
-[ext_resource type="Shader" uid="uid://cl6gsa4b0tp7e" path="res://Shader/flash.gdshader" id="3_6rkd2"]
+[ext_resource type="Shader" uid="uid://cl6gsa4b0tp7e" path="res://Assets/Shader/flash.gdshader" id="3_6rkd2"]
 [ext_resource type="Texture2D" uid="uid://bgkb4j467icg2" path="res://Assets/Sprite/Effects/fx-stun.png" id="4_00gj0"]
 [ext_resource type="AudioStream" uid="uid://b12byry87omnh" path="res://Assets/Sound/Selected SFX/FGHTImpt_HIT-Strong Smack_HY_PC-005.wav" id="4_16wj8"]
 
@@ -176,6 +176,30 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_mgf5s"]
 length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualManager/Sprite:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VisualManager/Sprite:material")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qylgj"]
 _data = {
@@ -200,17 +224,18 @@ hframes = 8
 vframes = 12
 
 [node name="HitBox" type="Area2D" parent="VisualManager" unique_id=443541335]
-visible = false
 collision_layer = 0
 collision_mask = 4
 
 [node name="DamageCollision" type="CollisionShape2D" parent="VisualManager/HitBox" unique_id=4510622]
+visible = false
 position = Vector2(-0.5, -2)
 shape = SubResource("RectangleShape2D_6rkd2")
 
 [node name="BodyAnchor" type="Marker2D" parent="VisualManager" unique_id=1475574874]
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=775821313]
+visible = false
 position = Vector2(-0.5, 3)
 shape = SubResource("RectangleShape2D_ctcih")
 

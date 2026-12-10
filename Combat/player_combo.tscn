@@ -1,21 +1,31 @@
 [gd_scene format=3 uid="uid://c6gwf1rure1a0"]
 
 [ext_resource type="Script" uid="uid://c78x4guohu2ek" path="res://Combat/player_combo.gd" id="1_1qgdp"]
+[ext_resource type="FontFile" uid="uid://b65y2s6ulwx28" path="res://Assets/Font/boldpixels.ttf" id="2_k62dj"]
+
+[sub_resource type="Theme" id="Theme_k62dj"]
+default_font = ExtResource("2_k62dj")
+
+[sub_resource type="Theme" id="Theme_5rlgv"]
+default_font = ExtResource("2_k62dj")
 
 [node name="PlayerCombo" type="Label" unique_id=2032755852]
 offset_left = 239.0
 offset_top = 112.0
 offset_right = 369.0
 offset_bottom = 287.0
+theme = SubResource("Theme_k62dj")
 autowrap_mode = 3
 script = ExtResource("1_1qgdp")
 
 [node name="RankLabel" type="Label" parent="." unique_id=196055115]
 layout_mode = 0
-offset_left = 85.0
-offset_top = -37.0
-offset_right = 125.0
-offset_bottom = -14.0
+offset_left = 4.0
+offset_top = -38.0
+offset_right = 44.0
+offset_bottom = -15.0
+theme = SubResource("Theme_5rlgv")
+text = "Rank"
 
 [node name="ComboTimeBar" type="ProgressBar" parent="." unique_id=64927081]
 layout_mode = 0

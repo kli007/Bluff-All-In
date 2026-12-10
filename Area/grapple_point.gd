@@ -13,7 +13,6 @@ func unique_ready() -> void:
 	normal_g = 0.0
 	gScalar = normal_g
 	
-	
 func takeDamage(damage: float, damageType: String, damagePos: Vector2, origin: CharacterBody2D) -> void:
 	if origin.name == "Player":
 		CombatManager.enemy_hit.emit(damageType)
@@ -33,3 +32,6 @@ func _on_reset_timer_timeout() -> void:
 
 func startHovering() -> void:
 	isStatus = STATUS.NOTHING
+	
+func condition_control() -> void:
+	pass

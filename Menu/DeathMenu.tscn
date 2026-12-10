@@ -1,28 +1,44 @@
-[gd_scene format=3 uid="uid://c20nx66nj46kf"]
+[gd_scene format=3 uid="uid://wu3s2oq3so1q"]
 
-[ext_resource type="Script" uid="uid://cf452j6ilft0j" path="res://Menu/death_menu.gd" id="1_6fwv2"]
+[ext_resource type="FontFile" uid="uid://b65y2s6ulwx28" path="res://Assets/Font/boldpixels.ttf" id="1_teu27"]
+[ext_resource type="Script" uid="uid://cf452j6ilft0j" path="res://Menu/death_menu.gd" id="1_ymcmg"]
+
+[sub_resource type="Theme" id="Theme_tma8a"]
+default_font = ExtResource("1_teu27")
 
 [node name="DeathMenu" type="MarginContainer" unique_id=959578284]
-offset_right = 1179.0
-offset_bottom = 751.0
-script = ExtResource("1_6fwv2")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_tma8a")
+script = ExtResource("1_ymcmg")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=387897179]
 layout_mode = 2
-alignment = 1
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=1191490698]
+[node name="Label" type="RichTextLabel" parent="VBoxContainer" unique_id=322611339]
 layout_mode = 2
-text = "U DIED"
+theme_override_colors/default_color = Color(0.4362717, 0.13162538, 0.018272784, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/normal_font_size = 120
+bbcode_enabled = true
+text = "[u color=#000000]Game Over"
+fit_content = true
 horizontal_alignment = 1
 
-[node name="Restart" type="Button" parent="VBoxContainer" unique_id=243717143]
+[node name="Continue" type="Button" parent="VBoxContainer" unique_id=243717143]
 layout_mode = 2
-text = "RESTART"
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 30
+text = "Continue"
 
 [node name="Quit" type="Button" parent="VBoxContainer" unique_id=393473926]
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 30
 text = "Quit"
 
-[connection signal="pressed" from="VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="VBoxContainer/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

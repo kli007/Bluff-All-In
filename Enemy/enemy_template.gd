@@ -8,6 +8,7 @@ var cards: Resource = preload("res://Cards/dropCard.tscn")
 @export var contact_damage: String = 'enemy_small_contact_dmg'
 @export var cardDrop: int = 5
 
+
 func set_stats() -> void:
 	speed = 150.0
 	jump_velocity = -400.0
@@ -30,8 +31,9 @@ func _on_enemy_health_changed() -> void:
 	hLabel.text = str("Health: ", healthNode.health)
 
 func death() -> void:
-	spawnCards()
-	queue_free()
+	process_mode = PROCESS_MODE_DISABLED
+	conditionNode.play("Death")
+	effectNode.play("RESET")
 	
 func spawnCards() -> void:
 	var newCards: Array

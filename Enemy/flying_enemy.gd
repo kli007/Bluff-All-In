@@ -17,6 +17,7 @@ enum State {FLY, IDLE, LOOK, CHASE, SHOOT, HURT}
 @export var chasing_range: float = 350.0
 
 var projectile: PackedScene = preload("res://Projectiles/Enemy/FlyEnProj.tscn")
+var fire_sfx: Resource = preload("res://Assets/Sound/Selected SFX/fireball.wav")
 
 func _ready() -> void:
 	super._ready()
@@ -122,6 +123,8 @@ func _on_state_timer_timeout() -> void:
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "SHOOT":
 		shootProj()
+		audioNode.stream = fire_sfx
+		audioNode.play()
 		animNode.play("RELOAD")
 	if anim_name == "RELOAD":
 		switchIdle(State.LOOK)

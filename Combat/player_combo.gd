@@ -37,7 +37,7 @@ func _on_player_combo_changed(attack: String) -> void:
 	
 func _on_combo_timer_timeout() -> void:
 	text = 'Combo: '
-	rankLabel.text = ''
+	rankLabel.text = 'Rank'
 	CombatManager.resetAccumDmg()
 	lastActions.clear()
 
@@ -53,5 +53,5 @@ func increaseChain() -> void:
 	
 func _check_rank() -> void: 
 	var newRank: String = CombatManager.getRankText()
-	rankLabel.text = newRank
+	rankLabel.text =  'Rank - ' + newRank
 	rankMultiplier = CombatManager.getRankMultiplier(newRank)

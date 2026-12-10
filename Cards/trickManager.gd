@@ -5,7 +5,7 @@ const RANKMIN: int = 0
 const SUITEND: int = 3
 const SUITBEG: int = 0
 
-var currentTrick: Dictionary = {'rank': '3', 'suit': ''}
+var currentTrick: Dictionary = {'rank': 'Increase', 'suit': ''}
 
 func mainManager() -> void:
 	var cardNode: Node2D = Global.pendNodes.front()

@@ -4,9 +4,10 @@
 [ext_resource type="Script" uid="uid://0bajq600173l" path="res://Enemy/Boss/charger_boss.gd" id="2_63v65"]
 [ext_resource type="Texture2D" uid="uid://b52ddwuv0jjm6" path="res://Assets/Sprite/Enemy/chargeEnemy.png" id="3_npswt"]
 [ext_resource type="AudioStream" uid="uid://crm1aj7xw1je8" path="res://Assets/Sound/Selected SFX/DSGNMisc_MELEE-Sword Slash_HY_PC-003.wav" id="4_3a1wd"]
-[ext_resource type="AudioStream" uid="uid://b12byry87omnh" path="res://Assets/Sound/Selected SFX/FGHTImpt_HIT-Strong Smack_HY_PC-005.wav" id="4_c7txt"]
-[ext_resource type="Shader" uid="uid://cl6gsa4b0tp7e" path="res://Shader/flash.gdshader" id="5_jqcdw"]
+[ext_resource type="AudioStream" uid="uid://dojclx22idjar" path="res://Assets/Sound/Selected SFX/death.wav" id="6_m0yu5"]
 [ext_resource type="Texture2D" uid="uid://bgkb4j467icg2" path="res://Assets/Sprite/Effects/fx-stun.png" id="6_w5hry"]
+[ext_resource type="Shader" uid="uid://cl6gsa4b0tp7e" path="res://Assets/Shader/flash.gdshader" id="7_x1la1"]
+[ext_resource type="AudioStream" uid="uid://b12byry87omnh" path="res://Assets/Sound/Selected SFX/FGHTImpt_HIT-Strong Smack_HY_PC-005.wav" id="8_unc3b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_heqot"]
 
@@ -62,7 +63,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1, 1)]
+"values": [Vector2(1.1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_l7mol"]
@@ -80,6 +81,42 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [16, 17, 18, 19, 20, 21]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VisualManager/HitBox:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-8, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VisualManager/HitBox:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.8, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VisualManager/Sprite:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(25, -45)]
 }
 
 [sub_resource type="Animation" id="Animation_umc6k"]
@@ -220,152 +257,75 @@ _data = {
 &"SLASH": SubResource("Animation_heqot")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6rkd2"]
-resource_local_to_scene = true
-shader = ExtResource("5_jqcdw")
-shader_parameter/flash_color = Color(1, 1, 1, 1)
-shader_parameter/flash_amount = 0.800000038
-
-[sub_resource type="Animation" id="Animation_jqcdw"]
-resource_name = "HURT"
-length = 0.3
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("VisualManager/Sprite:material")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.15),
-"transitions": PackedFloat32Array(9000, 1),
-"update": 1,
-"values": [SubResource("ShaderMaterial_6rkd2"), null]
-}
-tracks/1/type = "audio"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("AudioPlayer")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"clips": [{
-"end_offset": 0.0,
-"start_offset": 0.0,
-"stream": ExtResource("4_c7txt")
-}],
-"times": PackedFloat32Array(0)
-}
-tracks/1/use_blend = true
-
-[sub_resource type="Animation" id="Animation_w5hry"]
-resource_name = "Invincible"
-length = 0.25
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("VisualManager/Sprite:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.125, 0.25),
-"transitions": PackedFloat32Array(90000, 9000, 9000),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.34117648), Color(1, 1, 1, 1)]
-}
-
 [sub_resource type="Animation" id="Animation_glod5"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("VisualManager/Sprite:modulate")
+tracks/0/path = NodePath("VisualManager/Effect:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
+"update": 1,
+"values": [null]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("VisualManager/Sprite:material")
+tracks/1/path = NodePath("VisualManager/Effect:hframes")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [null]
+"values": [1]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("VisualManager/Effect:texture")
+tracks/2/path = NodePath("VisualManager/Effect:vframes")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [null]
+"values": [1]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("VisualManager/Effect:hframes")
+tracks/3/path = NodePath("VisualManager/Effect:frame")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [1]
+"values": [0]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("VisualManager/Effect:vframes")
+tracks/4/path = NodePath("VisualManager/Effect:scale")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [1]
+"update": 0,
+"values": [Vector2(1, 1)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("VisualManager/Effect:frame")
+tracks/5/path = NodePath("VisualManager/Effect:position")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("VisualManager/Effect:scale")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 1)]
-}
-tracks/7/type = "value"
-tracks/7/imported = false
-tracks/7/enabled = true
-tracks/7/path = NodePath("VisualManager/Effect:position")
-tracks/7/interp = 1
-tracks/7/loop_wrap = true
-tracks/7/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -450,10 +410,141 @@ tracks/5/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_s7isd"]
 _data = {
-&"HURT": SubResource("Animation_jqcdw"),
-&"Invincible": SubResource("Animation_w5hry"),
 &"RESET": SubResource("Animation_glod5"),
 &"STUN": SubResource("Animation_5opgx")
+}
+
+[sub_resource type="Animation" id="Animation_tfj86"]
+resource_name = "Death"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualManager/Sprite:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("6_m0yu5")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/1/use_blend = true
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"boss_die"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VisualManager/Effect:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6rkd2"]
+resource_local_to_scene = true
+shader = ExtResource("7_x1la1")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.800000038
+
+[sub_resource type="Animation" id="Animation_r562b"]
+resource_name = "HURT"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualManager/Sprite:material")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(9000, 1),
+"update": 1,
+"values": [SubResource("ShaderMaterial_6rkd2"), null]
+}
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("8_unc3b")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/1/use_blend = true
+
+[sub_resource type="Animation" id="Animation_1k2nm"]
+resource_name = "Invincible"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualManager/Sprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25),
+"transitions": PackedFloat32Array(90000, 9000, 9000),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.34117648), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_n7q1v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualManager/Sprite:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uq5m4"]
+_data = {
+&"Death": SubResource("Animation_tfj86"),
+&"HURT": SubResource("Animation_r562b"),
+&"Invincible": SubResource("Animation_1k2nm"),
+&"RESET": SubResource("Animation_n7q1v")
 }
 
 [node name="ChargerBoss" unique_id=569175648 instance=ExtResource("1_48un0")]
@@ -462,21 +553,6 @@ charge_speed = 200.0
 charge_damage = "enemy_medium_attack_dmg"
 charge_distance = 700.0
 slash_damage = "enemy_small_attack_dmg"
-contact_damage = "enemy_small_contact_dmg"
-cardDrop = 5
-speed = 0.0
-acceleration = 0.0
-jump_velocity = 0.0
-max_health = 0.0
-max_hit_threshold = 0
-invincibility_time = 0.0
-hover_mult = 0.05
-max_hover_fall = 15.0
-spike_mult = 2.0
-normal_g = 1.0
-canGrapple = true
-priorityGrapple = false
-can_move = true
 
 [node name="VisualManager" parent="." index="1" unique_id=1465317720]
 position = Vector2(15, 18)
@@ -504,18 +580,16 @@ collision_mask = 4
 [node name="WallCast" type="ShapeCast2D" parent="VisualManager" index="3" unique_id=1742729432]
 visible = false
 position = Vector2(0, -17)
-scale = Vector2(0.75, 5)
+scale = Vector2(1, 5)
 enabled = false
 shape = SubResource("RectangleShape2D_ptm0p")
-target_position = Vector2(49.5, 0)
+target_position = Vector2(40, 0)
 
 [node name="HitBox" parent="VisualManager" index="4" unique_id=443541335]
-visible = true
 position = Vector2(-8, 0)
 scale = Vector2(0.8, 1)
 
 [node name="DamageCollision" parent="VisualManager/HitBox" index="0" unique_id=4510622]
-visible = false
 position = Vector2(-12, -23)
 scale = Vector2(3.5, 2)
 debug_color = Color(0.8793816, 0.30849773, 0.38009343, 0.41960785)
@@ -525,14 +599,16 @@ visible = false
 position = Vector2(-15.5, -15)
 
 [node name="Collision" parent="." index="2" unique_id=775821313]
-visible = false
-scale = Vector2(3.8, 2)
+scale = Vector2(5, 2)
 
 [node name="AnimationPlayer" parent="." index="4" unique_id=423126123]
 libraries/ = SubResource("AnimationLibrary_c7txt")
 
 [node name="EffectsPlayer" parent="." index="5" unique_id=1752406426]
 libraries/ = SubResource("AnimationLibrary_s7isd")
+
+[node name="ConditionPlayer" parent="." index="6" unique_id=1719643516]
+libraries/ = SubResource("AnimationLibrary_uq5m4")
 
 [node name="StateTimer" type="Timer" parent="." index="7" unique_id=1374591170]
 one_shot = true

@@ -70,6 +70,7 @@ tile_map_data = PackedByteArray(0, 0, 1, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 255, 2
 tile_set = SubResource("TileSet_5sqx0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1832933241]
+visible = false
 position = Vector2(0, 8)
 shape = SubResource("RectangleShape2D_5sqx0")
 one_way_collision = true

@@ -2,26 +2,125 @@
 
 [ext_resource type="PackedScene" uid="uid://dqswf1f3rgufw" path="res://Enemy/enemyTemplate.tscn" id="1_nscuj"]
 [ext_resource type="Script" uid="uid://kf4v47kgufa6" path="res://Enemy/dummy.gd" id="2_jnbtn"]
+[ext_resource type="Shader" uid="uid://cl6gsa4b0tp7e" path="res://Assets/Shader/flash.gdshader" id="3_ed10l"]
+[ext_resource type="AudioStream" uid="uid://b12byry87omnh" path="res://Assets/Sound/Selected SFX/FGHTImpt_HIT-Strong Smack_HY_PC-005.wav" id="4_cvdfk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6rkd2"]
+resource_local_to_scene = true
+shader = ExtResource("3_ed10l")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.800000038
+
+[sub_resource type="Animation" id="Animation_up7xp"]
+resource_name = "HURT"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualManager/Sprite:material")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(9000, 1),
+"update": 1,
+"values": [SubResource("ShaderMaterial_6rkd2"), null]
+}
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AudioPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("4_cvdfk")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/1/use_blend = true
+
+[sub_resource type="Animation" id="Animation_e6qbn"]
+resource_name = "Invincible"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualManager/Sprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25),
+"transitions": PackedFloat32Array(90000, 9000, 9000),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.34117648), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:collision_layer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:collision_mask")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+
+[sub_resource type="Animation" id="Animation_i7113"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:collision_layer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [4]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:collision_mask")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pte21"]
+_data = {
+&"HURT": SubResource("Animation_up7xp"),
+&"Invincible": SubResource("Animation_e6qbn"),
+&"RESET": SubResource("Animation_i7113")
+}
 
 [node name="Dummy" unique_id=569175648 instance=ExtResource("1_nscuj")]
-collision_layer = 4
-collision_mask = 8
 script = ExtResource("2_jnbtn")
-contact_damage = "enemy_small_contact_dmg"
-cardDrop = 5
-speed = 0.0
-acceleration = 0.0
-jump_velocity = 0.0
-max_health = 0.0
-max_hit_threshold = 0
-invincibility_time = 0.0
-hover_mult = 0.05
-max_hover_fall = 15.0
-spike_mult = 2.0
-normal_g = 1.0
-canGrapple = true
-priorityGrapple = false
-can_move = true
 
 [node name="DamageCollision" parent="VisualManager/HitBox" parent_id_path=PackedInt32Array(443541335) index="0" unique_id=4510622]
 disabled = true
+
+[node name="ConditionPlayer" parent="." index="6" unique_id=1719643516]
+libraries/ = SubResource("AnimationLibrary_pte21")

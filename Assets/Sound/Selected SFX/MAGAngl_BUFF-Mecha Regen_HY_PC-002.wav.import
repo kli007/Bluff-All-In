@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cj18e2bi5tdja"
+path="res://.godot/imported/MAGAngl_BUFF-Mecha Regen_HY_PC-002.wav-d5a24cf737788951c8586e1ab2d8329c.sample"
+
+[deps]
+
+source_file="res://Assets/Sound/Selected SFX/MAGAngl_BUFF-Mecha Regen_HY_PC-002.wav"
+dest_files=["res://.godot/imported/MAGAngl_BUFF-Mecha Regen_HY_PC-002.wav-d5a24cf737788951c8586e1ab2d8329c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

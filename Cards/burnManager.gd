@@ -1,6 +1,8 @@
 extends Node
-@export var grappleDistance: float = 30.0
+@export var grappleDistance: float = 20.0
 @export var grapSpeed: float = 700.0
+
+var heal_sfx = preload("res://Assets/Sound/Selected SFX/MAGAngl_BUFF-Mecha Regen_HY_PC-002.wav")
 
 func mainManager(action: String, player: CharacterBody2D) -> void:
 	match action:
@@ -9,14 +11,12 @@ func mainManager(action: String, player: CharacterBody2D) -> void:
 		'grap':
 			grapBurn(player, player.grapBox)
 		'heal':
-			healBurn()
+			healBurn(player)
 
 func dashBurn(playerNode: CharacterBody2D) -> void:
 	var burnCard: Node2D = Global.playedNodes.front()
 	CardData.hideCards(burnCard)
 	CardData.moveUpCards(Global.playedNodes)
-	playerNode.collision_layer = 2
-	playerNode.collision_mask = 2
 	
 func grapBurn(player: CharacterBody2D, grapple: Area2D) -> void:
 	var burnCard: Node2D
@@ -35,9 +35,11 @@ func grapBurn(player: CharacterBody2D, grapple: Area2D) -> void:
 			return
 		target.getGrapple(player, grappleDistance, grapSpeed)
 		CombatManager.dealDamage("Burn_Grapple", target, player.global_position, player)
+		player.grappleLine.attach(target)
+		target.grapple_signal.connect(player.grappleLine.detach, CONNECT_ONE_SHOT)
 		CardData.hideCards(burnCard)	
 	
-func healBurn() -> void:
+func healBurn(player: CharacterBody2D) -> void:
 	var burnCards: Array
 	if CardData.checkSpace(Global.playedNodes) > 1:
 		burnCards = Global.playedNodes.slice(0,3)
@@ -45,6 +47,9 @@ func healBurn() -> void:
 		burnCards = Global.playedNodes.slice(1,4)
 	for card in burnCards:
 		CardData.hideCards(card)
+	player.effectNode.play("Heal")
+	player.audioNode.stream = heal_sfx
+	player.audioNode.play()
 	CardData.moveUpCards(Global.playedNodes)
 	
 func getBody(bodies: Array, player: CharacterBody2D) -> CharacterBody2D:

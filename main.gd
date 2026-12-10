@@ -19,6 +19,7 @@ func _ready() -> void:
 		Global.continueGame()
 	else:
 		change_room("res://Area/TEST/TestArea.tscn")
+	preload("res://Menu/options_menu.gd").loadBindings()
 	
 func change_room(path: String) -> void:
 	freeALLGroups()
@@ -50,7 +51,7 @@ func setCameraLimits(limits: Dictionary) -> void:
 	camera.limit_right = limits.Right
 	
 func switchToMenu(menu: Resource) -> void:
-	get_tree().change_scene_to_packed(menu)
+	get_tree().call_deferred('change_scene_to_packed', menu)
 	
 func loadCheckpoint(checkpoint: Vector2) -> void:
 	player.global_position = checkpoint

@@ -1,0 +1,223 @@
+[gd_scene format=3 uid="uid://c8c8c2hjo8y3g"]
+
+[ext_resource type="Script" uid="uid://c1mxljhy7e6xf" path="res://Menu/options_menu.gd" id="1_e2ubn"]
+[ext_resource type="FontFile" uid="uid://b65y2s6ulwx28" path="res://Assets/Font/boldpixels.ttf" id="1_wcoiw"]
+
+[sub_resource type="Theme" id="Theme_3hajt"]
+default_font = ExtResource("1_wcoiw")
+default_font_size = 25
+
+[node name="OptionsMenu" type="MarginContainer" unique_id=452329328]
+custom_minimum_size = Vector2(170, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_3hajt")
+script = ExtResource("1_e2ubn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1536731378]
+layout_mode = 2
+
+[node name="Controls" type="RichTextLabel" parent="VBoxContainer" unique_id=1230957625]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.25490198, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/normal_font_size = 120
+bbcode_enabled = true
+text = "[u color=#000000]Controls"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=448956460]
+custom_minimum_size = Vector2(250, 0)
+clip_contents = true
+layout_mode = 2
+alignment = 1
+
+[node name="Row1" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=1424587720]
+layout_mode = 2
+
+[node name="Move_Left" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/Row1" unique_id=2005067437]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Row1/Move_Left" unique_id=1111578648]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Move Left"
+
+[node name="Key" type="Button" parent="VBoxContainer/HBoxContainer/Row1/Move_Left" unique_id=827155508]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Input"
+clip_text = true
+
+[node name="Move_Right" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/Row1" unique_id=1559816336]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Row1/Move_Right" unique_id=692166884]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Move Right"
+
+[node name="Key" type="Button" parent="VBoxContainer/HBoxContainer/Row1/Move_Right" unique_id=1262770120]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Input"
+clip_text = true
+
+[node name="Look_Up" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/Row1" unique_id=1059858696]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Row1/Look_Up" unique_id=379589182]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Look Up"
+
+[node name="Key" type="Button" parent="VBoxContainer/HBoxContainer/Row1/Look_Up" unique_id=1650165178]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Input"
+clip_text = true
+
+[node name="Look_Down" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/Row1" unique_id=226115887]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Row1/Look_Down" unique_id=1544910881]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Look Down"
+
+[node name="Key" type="Button" parent="VBoxContainer/HBoxContainer/Row1/Look_Down" unique_id=1324505184]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Input"
+clip_text = true
+
+[node name="Move_Jump" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/Row1" unique_id=4944397]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Row1/Move_Jump" unique_id=906350768]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Jump"
+
+[node name="Key" type="Button" parent="VBoxContainer/HBoxContainer/Row1/Move_Jump" unique_id=1529039863]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Input"
+clip_text = true
+
+[node name="Dash" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/Row1" unique_id=937181101]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Row1/Dash" unique_id=1819144343]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Dash"
+
+[node name="Key" type="Button" parent="VBoxContainer/HBoxContainer/Row1/Dash" unique_id=1420312016]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Input"
+clip_text = true
+
+[node name="Row2" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=1199513170]
+layout_mode = 2
+
+[node name="Attack" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/Row2" unique_id=1895813561]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Row2/Attack" unique_id=404049801]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Attack"
+
+[node name="Key" type="Button" parent="VBoxContainer/HBoxContainer/Row2/Attack" unique_id=1020127139]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Input"
+clip_text = true
+
+[node name="Trick" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/Row2" unique_id=694880296]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Row2/Trick" unique_id=1261856]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Trick"
+
+[node name="Key" type="Button" parent="VBoxContainer/HBoxContainer/Row2/Trick" unique_id=43759535]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Input"
+clip_text = true
+
+[node name="Burn" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/Row2" unique_id=804686164]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Row2/Burn" unique_id=1758061206]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Burn"
+
+[node name="Key" type="Button" parent="VBoxContainer/HBoxContainer/Row2/Burn" unique_id=513584808]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Input"
+clip_text = true
+
+[node name="Showdown" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/Row2" unique_id=1429415860]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Row2/Showdown" unique_id=1578123570]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Showdown"
+
+[node name="Key" type="Button" parent="VBoxContainer/HBoxContainer/Row2/Showdown" unique_id=838099412]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Input"
+clip_text = true
+
+[node name="Pause Game" type="HBoxContainer" parent="VBoxContainer/HBoxContainer/Row2" unique_id=802249122]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Row2/Pause Game" unique_id=1579278208]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Pause"
+
+[node name="Key" type="Button" parent="VBoxContainer/HBoxContainer/Row2/Pause Game" unique_id=906566484]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Input"
+clip_text = true
+
+[node name="Row3" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=268586918]
+layout_mode = 2
+
+[node name="Reset" type="Button" parent="VBoxContainer/HBoxContainer/Row3" unique_id=1471861462]
+layout_mode = 2
+text = "Reset"
+
+[node name="Back" type="Button" parent="VBoxContainer/HBoxContainer/Row3" unique_id=398511578]
+layout_mode = 2
+text = "Back"
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Row3/Reset" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Row3/Back" to="." method="_on_back_pressed"]

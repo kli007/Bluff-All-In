@@ -67,6 +67,7 @@ sprite_frames = SubResource("SpriteFrames_ptm0p")
 frame_progress = 0.004098153
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=913758970]
+visible = false
 shape = SubResource("RectangleShape2D_wfklh")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
