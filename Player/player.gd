@@ -223,7 +223,7 @@ func movement(deltaTime: float) -> void:
 	isActioning in [State.IDLE, State.DASH, State.JUMP, State.FALL, State.SLIDE] and
 	animNode.current_animation != "BURN_DASH"):
 		switchState(State.IDLE)
-		if is_on_wall():
+		if is_on_wall_only():
 			var wall_normal: Vector2 = get_wall_normal()
 			velocity.y = WALL_JUMP_VELOCITY
 			velocity.x = WALL_JUMP_PUSHBACK * wall_normal.x
@@ -365,6 +365,8 @@ func switchState(newState: State) -> void:
 		State.DASH:
 			if velocity.y >= 0:
 				velocity.x = 0
+			set_deferred("collision_layer", baseCollisonLayer)
+			set_deferred("collision_mask", baseCollisonMask)
 			
 func unique_hit(damageType: String, damagePos: Vector2) -> void:
 	super.unique_hit(damageType, damagePos)

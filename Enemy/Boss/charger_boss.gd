@@ -31,7 +31,7 @@ func set_stats() -> void:
 	super.set_stats()
 	speed = 25
 	acceleration = 30
-	max_health = 300
+	max_health = 200
 	grappleType = "PUSH"
 	canDrag = false
 	cardDrop = 0
@@ -161,7 +161,8 @@ func unique_hit(damageType: String, damagePos: Vector2) -> void:
 	super.unique_hit(damageType, damagePos)
 	if CombatManager.ATTACKS[damageType]['damage'] >= 45.0:
 		hitsWall(false)
-	conditionNode.play("HURT")
+	if healthNode.health > 0:
+		conditionNode.play("HURT")
 	
 	
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:

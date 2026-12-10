@@ -3,6 +3,7 @@ extends Node2D
 @onready var marker: Node2D = $Marker2D
 @onready var detector: Area2D = $PlayerDetect
 @onready var threshold: Area2D = $PlayerPass
+@onready var creditTimer: Timer = $CreditTimer
 
 var chargerBoss: Resource = preload("res://Enemy/Boss/chargerBoss.tscn")
 var credits: Resource = preload("res://Menu/Credits.tscn")
@@ -18,7 +19,7 @@ func spawnBoss() -> void:
 	var boss: Node = chargerBoss.instantiate()
 	Global.mainNode.freeGroup(group)
 	boss.position = marker.global_position
-	boss.boss_defeat.connect(endDEMO, CONNECT_ONE_SHOT)
+	boss.boss_defeat.connect(creditTimer.start, CONNECT_ONE_SHOT)
 	group.call_deferred("add_child", boss)
 	
 	
@@ -34,3 +35,7 @@ func _on_player_pass_body_exited(body: Node2D) -> void:
 		detector.set_deferred('monitoring', false)
 		threshold.set_deferred('monitoring', false)
 		
+
+
+func _on_credit_timer_timeout() -> void:
+	endDEMO()

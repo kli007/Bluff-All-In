@@ -49,6 +49,7 @@ visible = false
 position = Vector2(1, -29)
 
 [node name="Boundaries" type="Node2D" parent="." unique_id=1642356763]
+visible = false
 
 [node name="LeftBoundary" type="StaticBody2D" parent="Boundaries" unique_id=768584601]
 position = Vector2(-750, 0)
@@ -124,7 +125,6 @@ position = Vector2(0, -1400)
 position = Vector2(0, -1258)
 
 [node name="GrapplePoints" type="Node2D" parent="." unique_id=220720086]
-visible = false
 position = Vector2(0, -300)
 
 [node name="GrapplePoint7" parent="GrapplePoints" unique_id=759854418 instance=ExtResource("7_tpjwb")]

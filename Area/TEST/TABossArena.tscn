@@ -58,5 +58,10 @@ position = Vector2(0, -200)
 [node name="GrapplePoint3" parent="GrapplePoints" unique_id=1447348246 instance=ExtResource("2_sfl71")]
 position = Vector2(-300, -200)
 
+[node name="CreditTimer" type="Timer" parent="." unique_id=1406523144]
+wait_time = 5.0
+one_shot = true
+
 [connection signal="body_entered" from="PlayerDetect" to="." method="_on_player_detect_body_entered"]
 [connection signal="body_exited" from="PlayerPass" to="." method="_on_player_pass_body_exited"]
+[connection signal="timeout" from="CreditTimer" to="." method="_on_credit_timer_timeout"]

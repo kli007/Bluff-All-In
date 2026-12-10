@@ -5,8 +5,8 @@ var playedNodes: Array = []
 var default_air_friction: float = 10.0
 var default_ground_friction: float = 50.0
 
-const COPY_PATH := "res://Save/copygame.tres"
-const SAVE_PATH := "res://Save/savegame.tres"
+const COPY_PATH := "user://copygame.tres"
+const SAVE_PATH := "user://savegame.tres"
 
 var load_condition: bool = false
 var prev_option_menu: String
